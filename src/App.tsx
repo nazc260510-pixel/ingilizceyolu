@@ -155,7 +155,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200/80 bg-white py-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:px-6">
-          <div className="font-semibold text-slate-700">İngilizceYolu</div>
+          <div className="font-semibold text-slate-700">İngilizce Akademi</div>
           <div>MEB 2–8. Sınıf İngilizce müfredatına uyumlu · İlerleme tarayıcında otomatik saklanır.</div>
         </div>
       </footer>

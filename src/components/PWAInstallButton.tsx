@@ -15,7 +15,7 @@ export function PWAInstallButton() {
       <button
         type="button"
         onClick={install}
-        title="İngilizceYolu'nu cihazına yükle"
+        title="İngilizce Akademi'yi cihazına yükle"
         aria-label="Uygulamayı Yükle"
         className="btn-tactile flex items-center gap-1.5 rounded-xl bg-emerald-600 px-2.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 whitespace-nowrap shrink-0 cursor-pointer sm:px-3"
       >
@@ -55,7 +55,7 @@ export function PWAInstallButton() {
                 <div className="flex items-center gap-3">
                   <img
                     src="/pwa-192x192.png"
-                    alt="İngilizceYolu ikonu"
+                    alt="İngilizce Akademi ikonu"
                     className="h-12 w-12 rounded-2xl border border-emerald-100 shadow-sm"
                   />
                   <div>

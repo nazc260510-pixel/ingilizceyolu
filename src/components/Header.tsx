@@ -44,7 +44,7 @@ export function Header({ progress, onGoHome, onSelectUnit, onOpenBadges }: Heade
           onClick={onGoHome}
           className="font-display text-xl font-bold tracking-tight text-slate-900 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 cursor-pointer"
         >
-          İngilizce<span className="text-emerald-600">Yolu</span>
+          İngilizce <span className="text-emerald-600">Akademi</span>
         </button>
 
         {/* Zone 2: Quick curriculum & vocabulary search */}

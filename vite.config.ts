@@ -22,8 +22,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'İngilizceYolu',
-          short_name: 'İngYolu',
+          name: 'İngilizce Akademi',
+          short_name: 'İng. Akademi',
           description:
             'MEB 2-8. sınıf İngilizce müfredatına uyumlu, sesli ve oyunlaştırılmış interaktif İngilizce öğrenme uygulaması.',
           lang: 'tr',
