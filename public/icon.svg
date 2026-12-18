@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="İngilizceYolu">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#04593e" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <!-- Winding stepping-stone path -->
+  <path d="M126 392 L222 392 L262 356 L192 346 Z" fill="#ffffff" />
+  <path d="M214 334 L274 342 L310 304 L240 296 Z" fill="#ffffff" />
+  <path d="M242 284 L310 288 L286 250 L226 254 Z" fill="#ffffff" />
+  <path d="M208 242 L268 238 L228 206 L176 218 Z" fill="#ffffff" />
+  <path d="M172 206 L220 198 L244 176 L196 178 Z" fill="#ffffff" />
+  <path d="M208 168 L246 168 L266 152 L230 152 Z" fill="#ffffff" />
+  <!-- Open book -->
+  <path d="M242 222 C272 192 308 182 346 184 L346 266 C308 264 274 272 242 292 Z" fill="#ffffff" />
+  <path d="M358 184 L374 184 L374 272 C340 270 306 278 274 298 C306 272 332 262 358 260 Z" fill="#e6f7ef" />
+  <path d="M286 210 C306 202 324 198 338 198" stroke="#059669" stroke-width="9" stroke-linecap="round" fill="none" />
+  <path d="M286 236 C306 228 324 224 338 224" stroke="#059669" stroke-width="9" stroke-linecap="round" fill="none" />
+  <!-- Golden spark -->
+  <path d="M254 114 L261 133 L280 140 L261 147 L254 166 L247 147 L228 140 L247 133 Z" fill="#F59E0B" />
+</svg>
