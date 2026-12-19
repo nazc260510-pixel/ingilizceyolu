@@ -11,6 +11,7 @@ import { OfflineIndicator } from '@/src/components/OfflineIndicator';
 import { LegalModal, type LegalPageId } from '@/src/components/LegalModal';
 import { CookieConsentBar } from '@/src/components/CookieConsentBar';
 import type { GradeLevel, ModuleId, UserProgress } from '@/src/types/curriculum';
+import { initConsentOnBoot } from '@/src/utils/consent';
 import { playTone } from '@/src/utils/soundFx';
 import {
   getBadgeById,
@@ -39,8 +40,13 @@ export default function App() {
   const [view, setView] = useState<ViewState>({ kind: 'home' });
   const [badgesOpen, setBadgesOpen] = useState(false);
   const [activeLegal, setActiveLegal] = useState<LegalPageId | null>(null);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [confettiKey, setConfettiKey] = useState(0);
   const [toast, setToast] = useState<ToastInfo | null>(null);
+
+  useEffect(() => {
+    initConsentOnBoot();
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -227,10 +233,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveLegal('cookies')}
+              className="transition-colors hover:text-emerald-700 cursor-pointer"
+            >
+              Çerez Politikası
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveLegal('terms')}
               className="transition-colors hover:text-emerald-700 cursor-pointer"
             >
-              Kullanım Koşulları ve Telif Hakları
+              Kullanım Koşulları
             </button>
             <button
               type="button"
@@ -238,6 +251,13 @@ export default function App() {
               className="transition-colors hover:text-emerald-700 cursor-pointer"
             >
               İletişim
+            </button>
+            <button
+              type="button"
+              onClick={() => setCookieSettingsOpen(true)}
+              className="transition-colors hover:text-emerald-700 cursor-pointer"
+            >
+              Çerez Tercihleri
             </button>
           </nav>
         </div>
@@ -276,9 +296,14 @@ export default function App() {
       <LegalModal
         activePage={activeLegal}
         onSelectPage={setActiveLegal}
+        onOpenCookieSettings={() => setCookieSettingsOpen(true)}
         onClose={() => setActiveLegal(null)}
       />
-      <CookieConsentBar onOpenPrivacy={() => setActiveLegal('privacy')} />
+      <CookieConsentBar
+        forceOpen={cookieSettingsOpen}
+        onDismissForceOpen={() => setCookieSettingsOpen(false)}
+        onOpenCookiesPolicy={() => setActiveLegal('cookies')}
+      />
       <OfflineIndicator />
     </div>
   );

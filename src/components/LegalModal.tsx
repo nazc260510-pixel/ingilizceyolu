@@ -1,11 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { BookOpen, CheckCircle2, FileText, Loader2, Mail, Send, ShieldCheck, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, Cookie, FileText, Loader2, Mail, Send, ShieldCheck, X } from 'lucide-react';
 
-export type LegalPageId = 'about' | 'privacy' | 'terms' | 'contact';
+export type LegalPageId = 'about' | 'privacy' | 'cookies' | 'terms' | 'contact';
 
 interface LegalModalProps {
   activePage: LegalPageId | null;
   onSelectPage: (page: LegalPageId) => void;
+  onOpenCookieSettings?: () => void;
   onClose: () => void;
 }
 
@@ -56,96 +57,138 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
     id: 'privacy',
     title: 'Gizlilik Politikası ve KVKK Aydınlatma Metni',
-    shortLabel: 'Gizlilik ve KVKK',
+    shortLabel: 'KVKK ve Gizlilik',
     updatedAt: 'Son güncelleme: 2026',
     icon: ShieldCheck,
     sections: [
       {
-        heading: '1. Veri Sorumlusu ve Kapsam',
+        heading: '1. Veri Sorumlusu ve İletişim Kanalı',
         paragraphs: [
-          'İşbu Gizlilik Politikası ve Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) m. 10, Çocukların Çevrimiçi Gizliliğini Koruma Yasası (“COPPA”) ilkeleri ve Google AdSense çocuklara yönelik içerik politikaları kapsamında İngilizce Akademi ziyaretçilerini, öğrencileri ve velilerini bilgilendirmek amacıyla hazırlanmıştır.',
+          'İşbu Gizlilik Politikası ve Aydınlatma Metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) m. 10, Çocukların Çevrimiçi Gizliliğini Koruma Yasası (“COPPA”) ilkeleri ve Google AdSense politikaları kapsamında ziyaretçileri bilgilendirmek amacıyla hazırlanmıştır.',
+          'Veri sorumlusu İngilizce Akademi’dir. Ziyaretçilerimiz, soru, görüş, öneri ve KVKK kapsamındaki tüm başvurularını doğrudan web sitemizde yer alan İletişim / Görüş Formu üzerinden iletebilir.',
         ],
       },
       {
-        heading: '2. Toplanan Veriler ve Yerel Depolama (localStorage)',
+        heading: '2. Üyelik Sistemi Olmaması ve Yerel Depolama',
         paragraphs: [
-          'İngilizce Akademi’de üyelik veya kayıt sistemi bulunmamaktadır. Ad, soyad, e-posta, telefon numarası, T.C. kimlik numarası veya kesin konum gibi doğrudan kimlik belirleyici kişisel veriler platformumuz tarafından talep edilmez ve kendi sunucularımızda saklanmaz.',
+          'Sitemizde üyelik veya kullanıcı hesabı sistemi bulunmamaktadır. Ziyaretçilerden T.C. kimlik numarası, şifre, ev adresi veya kredi kartı bilgisi kesinlikle talep edilmez ve kendi sunucularımızda kişisel veri depolanmaz.',
         ],
         bullets: [
-          'Ders ilerlemesi, XP puanları, günlük çalışma serisi, rozetler, öğrenilen kelimeler ve çerez bilgilendirme tercihi yalnızca kullanıcının kendi cihazında tarayıcı yerel depolama alanında (localStorage) tutulur.',
-          'Konuşma pratiği modülünde istenen mikrofon izni, yalnızca kullanıcının kendi açık onayıyla telaffuz kontrolü amacıyla tarayıcı içi SpeechRecognition API üzerinden anlık olarak kullanılır; ses kayıtları sunucularımıza gönderilmez, depolanmaz veya üçüncü kişilerle paylaşılmaz.',
-          'Kullanıcılar diledikleri zaman tarayıcı ayarlarından veya uygulama içi “Rozetler > İlerlemeyi Sıfırla” seçeneğinden yerel olarak saklanan tüm ilerleme verilerini kalıcı olarak silebilir.',
+          'Ders ilerlemesi, XP puanları, günlük çalışma serisi, rozetler, öğrenilen kelimeler ve çerez onay tercihleri yalnızca kullanıcının kendi cihazındaki tarayıcı depolama alanında (localStorage) tutulur.',
+          'Konuşma pratiği modülünde istenen mikrofon izni, yalnızca kullanıcının açık onayıyla telaffuz kontrolü amacıyla tarayıcı içinde anlık olarak işlenir; ses kayıtları sunucularımıza gönderilmez veya kaydedilmez.',
+          'Kullanıcılar diledikleri zaman tarayıcı ayarlarından veya uygulama içi “Rozetler > İlerlemeyi Sıfırla” seçeneğinden yerel verilerini kalıcı olarak silebilir.',
         ],
       },
       {
-        heading: '3. Çocukların Çevrimiçi Gizliliği (COPPA Uyumluluğu)',
+        heading: '3. İletişim / Görüş Formu ve Web3Forms Altyapısı',
         paragraphs: [
-          'Platformumuz 2–8. sınıf öğrencilerine yönelik eğitim materyalleri sunduğundan 13 yaş altı çocukların gizliliği konusunda azami hassasiyet gösterilir. COPPA standartları doğrultusunda:',
+          'Web sitemizdeki iletişim / görüş formuna kullanıcı tarafından isteğe bağlı olarak girilen ad ve mesaj / öneri bilgileri, yalnızca geri bildirimleri değerlendirmek ve destek taleplerini yanıtlamak amacıyla işlenir. Form mesajlarının güvenli iletimi için üçüncü taraf Web3Forms altyapısı kullanılmaktadır. Güvenliğiniz için mesajlarınızda şifre, T.C. kimlik numarası veya hassas kişisel veriler paylaşmamanız önerilir.',
+        ],
+      },
+      {
+        heading: '4. Çocukların Çevrimiçi Gizliliği (COPPA) ve Aile Dostu Yaklaşım',
+        paragraphs: [
+          'Platformumuz 2–8. sınıf öğrencilerine yönelik eğitim içeriği sunduğundan çocukların çevrimiçi gizliliğine azami özen gösterilir. Çocuklardan bilerek kişisel kimlik verisi toplanmaz, davranışsal profilleme yapılmaz ve çocuklara yönelik kişiselleştirilmiş (hedefli) reklam gösterimi kapalı tutulur.',
+        ],
+      },
+      {
+        heading: '5. Üçüncü Taraf Hizmet Sağlayıcılar',
+        paragraphs: [
+          'Platformumuzun çalışması ve geliştirilmesi kapsamında aşağıdaki üçüncü taraf hizmetlerden yararlanılabilir; bu hizmetlerin her biri kendi gizlilik politikalarına ve veri işleme şartlarına tabidir:',
         ],
         bullets: [
-          'Çocuklardan bilerek ve isteyerek ad, adres, e-posta veya başka bir kişisel bilgi toplanmaz.',
-          'Çocukların çevrimiçi davranışları profillenmez, ilgi alanlarına göre takip edilmez ve yeniden pazarlama (remarketing) listelerine eklenmez.',
-          'Ebeveynler ve yasal veliler, cihazlarındaki tarayıcı ayarlarını kullanarak çerezleri ve yerel depolama verilerini her zaman denetleyebilir veya temizleyebilir.',
+          'Google Gemini API: Yapay zeka destekli eğitim özelliklerinin sunulması amacıyla kullanılabilir.',
+          'Google Analytics 4: Yalnızca kullanıcının açık çerez onayı vermesi hâlinde anonim ziyaretçi ve kullanım istatistiklerini ölçmek için çalışır (Google Consent Mode v2 uyumlu).',
+          'Google AdSense: Gelecekte reklam gösterimi aktif edilmesi durumunda, aile dostu ve politikalara uygun reklam yayını sağlamak amacıyla kullanılabilir.',
+          'Web3Forms: İletişim / görüş formuna girilen mesajların iletilmesi amacıyla kullanılır.',
         ],
       },
       {
-        heading: '4. Google AdSense ve Kişiselleştirilmemiş Reklam Politikası',
+        heading: '6. KVKK Madde 11 Kapsamındaki Haklarınız',
         paragraphs: [
-          'Sitemizde çocuklara ve genç öğrencilere yönelik eğitim içeriği bulunduğundan Google AdSense ve ilgili yayıncı politikaları uyarınca kişiselleştirilmiş (hedefli / ilgi alanına dayalı) reklamlar tamamen kapalıdır.',
-          'Platformda üçüncü taraf reklam gösterimi aktif edilmesi durumunda reklamlar yalnızca çocuklara yönelik içerik etiketlemesi (child-directed treatment) kapsamında, kullanıcı profili oluşturulmadan ve yalnızca genel, içerikle uyumlu ve aile dostu (non-personalized / contextual) biçimde yayınlanır. Ayrıca Google’ın üçüncü taraf çerez kullanımı ve reklam tercihleri hakkında detaylı bilgiye Google Gizlilik ve Şartlar sayfasından ulaşılabilir.',
+          '6698 sayılı KVKK’nın 11. maddesi uyarınca kullanıcılar ve yasal temsilcileri, veri sorumlusu İngilizce Akademi’ye başvurarak aşağıdaki haklara sahiptir:',
+        ],
+        bullets: [
+          'Kişisel verilerinin işlenip işlenmediğini öğrenme ve bilgi talep etme hakkı,',
+          'Kişisel veriler işlenmişse işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme hakkı,',
+          'Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme hakkı,',
+          'Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme hakkı,',
+          'KVKK m. 7 şartları çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme hakkı,',
+          'İşlenen verilerin münhasıran otomatik sistemler aracılığıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme hakkı,',
+          'Kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme hakkı.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cookies',
+    title: 'Çerez Politikası (Cookie Policy)',
+    shortLabel: 'Çerez Politikası',
+    updatedAt: 'Son güncelleme: 2026',
+    icon: Cookie,
+    sections: [
+      {
+        heading: '1. Çerez Nedir ve Hangi Amaçlarla Kullanılır?',
+        paragraphs: [
+          'Çerezler (cookies), ziyaret ettiğiniz web siteleri tarafından tarayıcınız aracılığıyla cihazınıza kaydedilen küçük metin dosyalarıdır. İngilizce Akademi’de yalnızca sitenin temel çalışması için zorunlu teknik çerezler / yerel depolama kayıtları ile kullanıcının açık rızasına bağlı analitik ve reklam çerezleri kullanılmaktadır.',
         ],
       },
       {
-        heading: '5. Çerezler ve Üçüncü Taraf Hizmetler',
+        heading: '2. Kullandığımız Çerez Türleri',
         paragraphs: [
-          'Sitemizde uygulamanın temel çalışması, çevrimdışı önbellekleme (PWA Service Worker), yazı tipi yükleme (Google Fonts) ve ilerleme kaydı için zorunlu yerel depolama/önbellek teknolojileri kullanılmaktadır. Ziyaretçilerin reklam amaçlı davranışsal takibi yapılmaz.',
+          'Sitemizde çerezler Google Consent Mode v2 standartlarına uygun olarak yönetilir. Sayfa ilk açıldığında zorunlu olmayan tüm analitik ve reklam çerez izinleri varsayılan olarak “denied” (reddedildi) durumundadır.',
+        ],
+        bullets: [
+          'Zorunlu Teknik Çerezler ve Yerel Depolama (localStorage): Ders ilerlemesi, XP puanı, günlük seri, rozetler, çevrimdışı PWA önbelleği ve çerez onay tercihinizin hatırlanması için kullanılır. Site işlevselliği açısından zorunludur ve onay gerektirmez.',
+          'Analitik Çerezler (Google Analytics 4 — _ga, _ga_*): Yalnızca “Kabul Et” seçeneğiyle açık rıza verdiğinizde etkinleşir. Hangi sayfaların ve modüllerin anonim olarak ziyaret edildiğini istatistiksel biçimde ölçmeye yarar; varsayılan olarak saklama süresi Google Analytics ayarları kapsamında en fazla 14–24 ay aralığındadır.',
+          'Reklam Çerezleri (Google AdSense ve DoubleClick DART Çerezleri): Gelecekte reklam gösterimi aktif edildiğinde, üçüncü taraf satıcı olarak Google ve iş ortakları DoubleClick DART çerezleri dâhil çerezleri kullanarak bu siteye ve diğer sitelere yapılan ziyaretlere göre reklam sunabilir. Çocuklara yönelik içerik etiketlemesi nedeniyle kişiselleştirilmiş reklamlar kapalı tutulur.',
         ],
       },
       {
-        heading: '6. KVKK Kapsamındaki Haklarınız (Madde 11)',
+        heading: '3. Çerezleri Nasıl Yönetebilir, Silebilir veya Engelleyebilirsiniz?',
         paragraphs: [
-          '6698 sayılı KVKK’nın 11. maddesi uyarınca veri sahipleri ve yasal temsilcileri; kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını öğrenme, yurt içi veya yurt dışında aktarılan üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini ve şartları oluştuğunda silinmesini veya yok edilmesini isteme haklarına sahiptir. Bu kapsamdaki başvurularınızı İletişim bölümündeki kanal üzerinden iletebilirsiniz.',
+          'Kullanıcılar çerez tercihlerini diledikleri zaman ekranın altındaki çerez çubuğundan veya aşağıdaki “Çerez Tercihlerini Yönet” butonundan güncelleyebilir; “Tümünü Reddet” seçeneğiyle analitik ve reklam çerezlerini anında kapatabilir.',
+          'Ayrıca Chrome, Safari, Firefox veya Edge gibi tarayıcıların “Gizlilik ve Güvenlik > Çerezler ve Site Verileri” ayarlarından mevcut çerezleri silebilir, tüm çerezleri veya yalnızca üçüncü taraf çerezlerini engelleyebilirsiniz. Google’ın reklam çerezlerini devre dışı bırakmak için Google Reklam Ayarları sayfası ziyaret edilebilir.',
         ],
       },
     ],
   },
   {
     id: 'terms',
-    title: 'Kullanım Koşulları ve Telif Hakları',
-    shortLabel: 'Kullanım ve Telif',
+    title: 'Kullanım Koşulları',
+    shortLabel: 'Kullanım Koşulları',
     updatedAt: 'Son güncelleme: 2026',
     icon: FileText,
     sections: [
       {
         heading: '1. Genel Koşullar ve Eğitim Amacı',
         paragraphs: [
-          'İngilizce Akademi web sitesini ve kurulabilir mobil web uygulamasını (PWA) ziyaret ederek işbu kullanım koşullarını kabul etmiş sayılırsınız. Platformda sunulan tüm dersler, açıklamalar, alıştırmalar ve testler yalnızca bireysel eğitim ve okul derslerine yardımcı çalışma amacıyla ücretsiz olarak sunulmaktadır.',
+          'İngilizce Akademi web sitesini ve kurulabilir mobil web uygulamasını (PWA) ziyaret ederek işbu kullanım koşullarını kabul etmiş sayılırsınız. Sitedeki tüm İngilizce ders içerikleri, konu anlatımları, kelime listeleri, alıştırmalar, oyunlar ve testler yalnızca bireysel eğitim ve okul derslerine yardımcı olma amacıyla ücretsiz sunulmaktadır.',
         ],
       },
       {
-        heading: '2. Telif Hakları ve Fikri Mülkiyet',
+        heading: '2. Telif Hakları ve Ticari Kullanım Yasağı',
         paragraphs: [
-          'Platformun arayüz tasarımı, yazılım kodları, derleme düzeni, özgün görselleri, alıştırma kurguları ve yazılı metinleri İngilizce Akademi’ye aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır.',
-          'İçeriklerin ticari amaçla kopyalanması, kaynak gösterilmeksizin çoğaltılması, başka bir platformda yayınlanması veya izinsiz dağıtılması yasaktır. Öğretmenler ve öğrenciler dersleri sınıf içi veya bireysel eğitim amaçlı ücretsiz olarak kullanabilir.',
+          'Platformun arayüz tasarımı, yazılım kodları, özgün çizimleri, kelime listeleri, ders içerikleri ve alıştırma kurguları İngilizce Akademi’ye aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır.',
+          'Sitedeki içeriklerin izin alınmaksızın kopyalanması, başka bir web sitesi veya uygulamada yayınlanması, dağıtılması ya da ticari amaçla çoğaltılması kesinlikle yasaktır. Öğrenciler ve öğretmenler içerikleri bireysel ve sınıf içi eğitim için ücretsiz kullanabilir.',
         ],
       },
       {
-        heading: '3. MEB Müfredatı Referansı',
+        heading: '3. Yapay Zeka (Google Gemini) İçerikleri',
         paragraphs: [
-          'Sitede yer alan sınıf düzeyleri ve ünite başlıkları, Millî Eğitim Bakanlığı (MEB) İngilizce Dersi Öğretim Programı’na uyum sağlamak amacıyla referans olarak kullanılmıştır. İngilizce Akademi bağımsız bir eğitim platformudur; MEB veya herhangi bir resmi kurumla doğrudan kurumsal bağı, ortaklığı ya da resmi onay iddiası bulunmamaktadır.',
+          'Platformda sunulabilecek yapay zeka destekli (Google Gemini API) açıklama, öneri veya alıştırma yanıtları yalnızca eğitim destek amaçlıdır. Bu yanıtlar zaman zaman hata veya eksiklik içerebileceğinden sınav ve resmi değerlendirmelerde ders kitabı ve öğretmen rehberliği esas alınmalıdır.',
         ],
       },
       {
-        heading: '4. Sorumluluk Reddi ve Tarayıcı Özellikleri',
+        heading: '4. Kötüye Kullanım Yasağı',
         paragraphs: [
-          'Sesli telaffuz (Web Speech API) ve konuşma tanıma (SpeechRecognition API) özellikleri kullanıcının tarayıcısı ve cihazı tarafından sağlanır; farklı cihaz/tarayıcı sürümlerinde ses kalitesi veya destek durumu değişebilir.',
-          'İçeriklerin doğruluğu ve güncelliği için özen gösterilmekle birlikte, olası yazım hatalarından, kesintilerden veya sınav sonuçlarından platform sorumlu tutulamaz. Küçük yaş gruplarının internet kullanımında ebeveyn gözetimi tavsiye edilir.',
+          'Kullanıcılar siteyi yasalara aykırı biçimde kötüye kullanamaz; iletişim / görüş formunu spam, reklam, hakaret veya zararlı içerik göndermek amacıyla istismar edemez, sitenin güvenliğine, sunucu/istemci altyapısına veya diğer kullanıcıların deneyimine zarar verecek otomatik araçlar ve girişimler kullanamaz.',
         ],
       },
       {
-        heading: '5. Koşullarda Değişiklik',
+        heading: '5. MEB Müfredatı Referansı ve Güncellemeler',
         paragraphs: [
-          'İngilizce Akademi, mevzuat değişiklikleri veya hizmet güncellemeleri doğrultusunda bu metinleri önceden bildirmeksizin güncelleme hakkını saklı tutar. Güncel sürüm her zaman bu bölümde yayımlanır.',
+          'Sınıf düzeyleri ve ünite başlıkları, Millî Eğitim Bakanlığı (MEB) İngilizce Dersi Öğretim Programı’na uyum sağlamak amacıyla referans olarak kullanılmıştır. İngilizce Akademi bağımsız bir eğitim platformudur; mevzuat veya hizmet güncellemeleri doğrultusunda bu koşulları güncelleme hakkını saklı tutar.',
         ],
       },
     ],
@@ -339,7 +382,12 @@ function ContactForm() {
   );
 }
 
-export function LegalModal({ activePage, onSelectPage, onClose }: LegalModalProps) {
+export function LegalModal({
+  activePage,
+  onSelectPage,
+  onOpenCookieSettings,
+  onClose,
+}: LegalModalProps) {
   useEffect(() => {
     if (!activePage) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -428,6 +476,23 @@ export function LegalModal({ activePage, onSelectPage, onClose }: LegalModalProp
                   ))}
                 </ul>
               )}
+              {doc.id === 'cookies' &&
+                section.heading.startsWith('3.') &&
+                onOpenCookieSettings && (
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenCookieSettings();
+                      }}
+                      className="btn-tactile inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      <Cookie className="h-4 w-4" />
+                      <span>Çerez Tercihlerini Yönet</span>
+                    </button>
+                  </div>
+                )}
               {doc.id === 'contact' && section.heading === 'Bizimle İletişime Geçin' && (
                 <div className="pt-2">
                   <ContactForm />

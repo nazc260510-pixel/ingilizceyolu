@@ -1,33 +1,35 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
-
-const COOKIE_STORAGE_KEY = 'ingilizceakademi_cookie_notice_v1';
+import { applyConsent, getSavedConsent } from '@/src/utils/consent';
 
 interface CookieConsentBarProps {
-  onOpenPrivacy: () => void;
+  forceOpen?: boolean;
+  onDismissForceOpen?: () => void;
+  onOpenCookiesPolicy: () => void;
 }
 
-export function CookieConsentBar({ onOpenPrivacy }: CookieConsentBarProps) {
+export function CookieConsentBar({
+  forceOpen = false,
+  onDismissForceOpen,
+  onOpenCookiesPolicy,
+}: CookieConsentBarProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const accepted = window.localStorage.getItem(COOKIE_STORAGE_KEY);
-      if (!accepted) {
-        setVisible(true);
-      }
-    } catch {
+    if (forceOpen) {
+      setVisible(true);
+      return;
+    }
+    const saved = getSavedConsent();
+    if (!saved) {
       setVisible(true);
     }
-  }, []);
+  }, [forceOpen]);
 
-  const handleAccept = () => {
-    try {
-      window.localStorage.setItem(COOKIE_STORAGE_KEY, 'accepted');
-    } catch {
-      // Ignore storage quota or restricted-mode errors
-    }
+  const handleChoice = (choice: 'accepted' | 'rejected') => {
+    applyConsent(choice);
     setVisible(false);
+    onDismissForceOpen?.();
   };
 
   if (!visible) return null;
@@ -35,31 +37,42 @@ export function CookieConsentBar({ onOpenPrivacy }: CookieConsentBarProps) {
   return (
     <div
       role="region"
-      aria-label="Çerez Bilgilendirme"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_-6px_rgba(15,23,42,0.08)]"
+      aria-label="Çerez Onay ve Gizlilik Tercihleri"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/98 backdrop-blur-md shadow-[0_-6px_24px_-6px_rgba(15,23,42,0.12)]"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 sm:items-center">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 sm:mt-0" />
+      <div className="mx-auto flex max-w-6xl flex-col gap-3.5 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 lg:items-center">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 lg:mt-0" />
           <p>
-            <strong className="font-semibold text-slate-800">Çerez Bilgilendirme:</strong>{' '}
-            Ders ilerlemeni saklamak için yalnızca zorunlu tarayıcı depolaması kullanılır; çocuklara yönelik içerik nedeniyle kişiselleştirilmiş reklamlar kapalıdır.{' '}
+            <strong className="font-semibold text-slate-900">Çerez Tercihleri:</strong>{' '}
+            Ders ilerlemeni saklamak için zorunlu teknik depolama kullanılır. Analitik (Google Analytics 4) ve reklam çerezleri varsayılan olarak kapalıdır ve yalnızca açık rızanızla etkinleştirilir.{' '}
             <button
               type="button"
-              onClick={onOpenPrivacy}
+              onClick={onOpenCookiesPolicy}
               className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800 cursor-pointer"
             >
-              Detaylı Bilgi (KVKK &amp; Gizlilik)
+              Çerez Politikası
             </button>
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleAccept}
-          className="btn-tactile shrink-0 self-end rounded-xl bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer sm:self-center"
-        >
-          Anladım
-        </button>
+
+        {/* Equal-prominence Accept and Reject buttons */}
+        <div className="grid grid-cols-2 gap-2.5 shrink-0 sm:flex sm:items-center">
+          <button
+            type="button"
+            onClick={() => handleChoice('rejected')}
+            className="btn-tactile inline-flex min-h-[40px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+          >
+            Tümünü Reddet
+          </button>
+          <button
+            type="button"
+            onClick={() => handleChoice('accepted')}
+            className="btn-tactile inline-flex min-h-[40px] items-center justify-center rounded-xl border border-emerald-600 bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 whitespace-nowrap cursor-pointer"
+          >
+            Kabul Et
+          </button>
+        </div>
       </div>
     </div>
   );
