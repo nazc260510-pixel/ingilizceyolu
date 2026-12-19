@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BookOpen, FileText, Mail, ShieldCheck, X } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { BookOpen, CheckCircle2, FileText, Loader2, Mail, Send, ShieldCheck, X } from 'lucide-react';
 
 export type LegalPageId = 'about' | 'privacy' | 'terms' | 'contact';
 
@@ -160,14 +160,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: 'Bizimle İletişime Geçin',
         paragraphs: [
-          'Ders içerikleriyle ilgili önerileriniz, teknik hata bildirimleriniz, telif hakkı bildirimleriniz veya 6698 sayılı KVKK kapsamındaki bilgi talepleriniz için aşağıdaki e-posta adresinden bize ulaşabilirsiniz:',
-        ],
-      },
-      {
-        heading: 'İletişim Bilgileri',
-        paragraphs: [
-          'E-posta: nazc260510@gmail.com',
-          'Yanıt Süresi: E-posta mesajlarına genellikle 2–3 iş günü içerisinde geri dönüş yapılır.',
+          'Ders içerikleriyle ilgili önerileriniz, teknik hata bildirimleriniz, telif hakkı bildirimleriniz veya 6698 sayılı KVKK kapsamındaki bilgi talepleriniz için aşağıdaki iletişim formunu doldurarak bize ulaşabilirsiniz. Mesajlara genellikle 2–3 iş günü içerisinde geri dönüş yapılır.',
         ],
       },
       {
@@ -179,6 +172,172 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     ],
   },
 ];
+
+const WEB3FORMS_ACCESS_KEY = '65017d09-3e85-42a0-966a-bcb18d9d9b08';
+
+function ContactForm() {
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setErrorMsg('');
+
+    const cleanName = name.trim();
+    const cleanMessage = message.trim();
+
+    if (!cleanName || !cleanMessage) {
+      setStatus('error');
+      setErrorMsg('Lütfen Adınız ve Mesajınız / Öneriniz alanlarını doldurun.');
+      return;
+    }
+
+    if (botcheck) {
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus('idle');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: 'İngilizce Akademi — İletişim Formu Mesajı',
+          from_name: 'İngilizce Akademi',
+          name: cleanName,
+          message: cleanMessage,
+          botcheck: false,
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean; message?: string };
+
+      if (response.ok && result.success) {
+        setStatus('success');
+        setName('');
+        setMessage('');
+      } else {
+        setStatus('error');
+        setErrorMsg('Mesaj gönderilirken bir sorun oluştu. Lütfen kısa süre sonra tekrar deneyin.');
+      }
+    } catch {
+      setStatus('error');
+      setErrorMsg('Bağlantı hatası oluştu. İnternet bağlantınızı kontrol edip tekrar deneyin.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (status === 'success') {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="animate-pop rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center"
+      >
+        <div className="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
+          <CheckCircle2 className="h-6 w-6" />
+        </div>
+        <div className="font-display text-base font-bold text-emerald-900">
+          Mesajınız başarıyla iletildi
+        </div>
+        <p className="mt-1 text-xs text-emerald-800">
+          Geri bildiriminiz için teşekkür ederiz. En kısa sürede dönüş yapılacaktır.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus('idle')}
+          className="btn-tactile mt-4 inline-flex items-center justify-center rounded-xl border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100/60 cursor-pointer"
+        >
+          Yeni Mesaj Gönder
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5" noValidate>
+      <input
+        type="checkbox"
+        name="botcheck"
+        checked={botcheck}
+        onChange={(e) => setBotcheck(e.target.checked)}
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
+      <div>
+        <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold text-slate-700">
+          Adınız
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Adınız"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold text-slate-700">
+          Mesajınız / Öneriniz
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={4}
+          required
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Mesajınızı veya önerinizi buraya yazabilirsiniz..."
+          className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
+        />
+      </div>
+
+      {status === 'error' && errorMsg && (
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+          {errorMsg}
+        </div>
+      )}
+
+      <div className="flex justify-end">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="btn-tactile inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60 cursor-pointer sm:w-auto"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Gönderiliyor...</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" />
+              <span>Mesajı Gönder</span>
+            </>
+          )}
+        </button>
+      </div>
+    </form>
+  );
+}
 
 export function LegalModal({ activePage, onSelectPage, onClose }: LegalModalProps) {
   useEffect(() => {
@@ -260,21 +419,7 @@ export function LegalModal({ activePage, onSelectPage, onClose }: LegalModalProp
                 {section.heading}
               </h3>
               {section.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>
-                  {paragraph.includes('nazc260510@gmail.com') ? (
-                    <>
-                      E-posta:{' '}
-                      <a
-                        href="mailto:nazc260510@gmail.com"
-                        className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
-                      >
-                        nazc260510@gmail.com
-                      </a>
-                    </>
-                  ) : (
-                    paragraph
-                  )}
-                </p>
+                <p key={idx}>{paragraph}</p>
               ))}
               {section.bullets && (
                 <ul className="list-disc space-y-1.5 pl-5 text-slate-700">
@@ -282,6 +427,11 @@ export function LegalModal({ activePage, onSelectPage, onClose }: LegalModalProp
                     <li key={idx}>{bullet}</li>
                   ))}
                 </ul>
+              )}
+              {doc.id === 'contact' && section.heading === 'Bizimle İletişime Geçin' && (
+                <div className="pt-2">
+                  <ContactForm />
+                </div>
               )}
             </section>
           ))}
