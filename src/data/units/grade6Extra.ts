@@ -77,6 +77,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp63-1', sentence: 'Cities are more crowded than towns.', translationTr: 'Şehirler kasabalardan daha kalabalıktır.', phoneticTip: '"crowded" → KRAU-dıd.', focusWord: 'crowded' },
       { id: 'sp63-2', sentence: 'Look at those tall skyscrapers!', translationTr: 'Şu yüksek gökdelenlere bak!', phoneticTip: '"skyscraper" → SKAY-skrey-pır.', focusWord: 'skyscraper' },
       { id: 'sp63-3', sentence: 'The village is quieter and healthier.', translationTr: 'Köy daha sakin ve sağlıklıdır.', phoneticTip: '"quieter" → KVAY-ı-tır.', focusWord: 'quieter' },
+      { id: 'sp63-4', sentence: 'Life in the country is more peaceful.', translationTr: 'Kırsalda hayat daha huzurludur.', phoneticTip: '"peaceful" → PİİS-fıl.', focusWord: 'peaceful' },
+      { id: 'sp63-5', sentence: 'He is feeding the ducks downtown.', translationTr: 'O, şehir merkezinde ördekleri besliyor.', phoneticTip: '"downtown" → DAUN-taun.', focusWord: 'downtown' },
     ],
     reading: {
       title: 'Life Downtown vs. Country Life',
@@ -185,6 +187,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp64-1', sentence: 'It is minus four degrees Celsius.', translationTr: 'Hava eksi dört derece.', phoneticTip: '"Celsius" → SEL-si-ıs.', focusWord: 'Celsius' },
       { id: 'sp64-2', sentence: 'I feel sleepy when it is cloudy.', translationTr: 'Bulutlu olunca uykulu hissederim.', phoneticTip: '"sleepy" → SLİİ-pi.', focusWord: 'sleepy' },
       { id: 'sp64-3', sentence: 'Don’t be scared of lightning.', translationTr: 'Şimşekten korkma.', phoneticTip: '"lightning" → LAYT-ning.', focusWord: 'lightning' },
+      { id: 'sp64-4', sentence: 'What is the weather like in autumn?', translationTr: 'Sonbaharda hava nasıldır?', phoneticTip: '"autumn" → O-tım.', focusWord: 'autumn' },
+      { id: 'sp64-5', sentence: 'I feel anxious during loud storms.', translationTr: 'Gürültülü fırtınalarda endişeli hissederim.', phoneticTip: '"anxious" → ENK-şıs.', focusWord: 'anxious' },
     ],
     reading: {
       title: 'How Weather Affects Our Mood',
@@ -293,6 +297,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp65-1', sentence: 'The roller coaster is thrilling and fast.', translationTr: 'Hız treni heyecan verici ve hızlıdır.', phoneticTip: '"thrilling" → TRİ-ling.', focusWord: 'thrilling' },
       { id: 'sp65-2', sentence: 'I disagree. I think it is dull.', translationTr: 'Katılmıyorum. Bence sıkıcı.', phoneticTip: '"disagree" → dis-ı-GRİİ.', focusWord: 'disagree' },
       { id: 'sp65-3', sentence: 'Let’s buy tokens for the Ferris wheel.', translationTr: 'Dönme dolap için jeton alalım.', phoneticTip: '"wheel" → VİİL.', focusWord: 'wheel' },
+      { id: 'sp65-4', sentence: 'I think bumper cars are amazing.', translationTr: 'Bence çarpışan arabalar harika.', phoneticTip: '"bumper" → BAM-pır.', focusWord: 'bumper' },
+      { id: 'sp65-5', sentence: 'The ghost train is too frightening for me.', translationTr: 'Korku treni benim için fazla korkutucu.', phoneticTip: '"ghost" → GOST.', focusWord: 'ghost' },
     ],
     reading: {
       title: 'A Day at the Fairground',
@@ -403,6 +409,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp66-1', sentence: 'I was born in two thousand and fourteen.', translationTr: '2014’te doğdum.', phoneticTip: '"born" → BORN.', focusWord: 'born' },
       { id: 'sp66-2', sentence: 'An architect designs houses and bridges.', translationTr: 'Mimar ev ve köprü tasarlar.', phoneticTip: '"architect" → AR-ki-tekt.', focusWord: 'architect' },
       { id: 'sp66-3', sentence: 'A mechanic repairs broken cars.', translationTr: 'Tamirci bozuk arabaları tamir eder.', phoneticTip: '"mechanic" → mı-KE-nik.', focusWord: 'mechanic' },
+      { id: 'sp66-4', sentence: 'A tailor sews dresses and suits.', translationTr: 'Terzi elbise ve takım diker.', phoneticTip: '"tailor" → TEY-lır.', focusWord: 'tailor' },
+      { id: 'sp66-5', sentence: 'Where did you grow up?', translationTr: 'Nerede büyüdün?', phoneticTip: '"grow" → GRO.', focusWord: 'grow' },
     ],
     reading: {
       title: 'Jobs That Build Our World',
@@ -513,6 +521,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp67-1', sentence: 'We stayed in a tent near the lake.', translationTr: 'Göl kenarında çadırda kaldık.', phoneticTip: '"stayed" → STEYD.', focusWord: 'stayed' },
       { id: 'sp67-2', sentence: 'I learned skiing last winter.', translationTr: 'Geçen kış kayak yapmayı öğrendim.', phoneticTip: '"skiing" → SKİİ-ing.', focusWord: 'skiing' },
       { id: 'sp67-3', sentence: 'Did you enjoy your summer holiday?', translationTr: 'Yaz tatilinden keyif aldın mı?', phoneticTip: '"holiday" → HA-lı-dey.', focusWord: 'holiday' },
+      { id: 'sp67-4', sentence: 'We climbed high mountains and took photos.', translationTr: 'Yüksek dağlara tırmandık ve fotoğraf çektik.', phoneticTip: '"climbed" → KLAYMD.', focusWord: 'climbed' },
+      { id: 'sp67-5', sentence: 'Yesterday I visited my grandparents.', translationTr: 'Dün büyükanne ve büyükbabamı ziyaret ettim.', phoneticTip: '"visited" → Vİ-zi-tıd.', focusWord: 'visited' },
     ],
     reading: {
       title: 'A Postcard from Marmaris',
@@ -621,6 +631,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp68-1', sentence: 'Look up new words in a dictionary.', translationTr: 'Yeni kelimelere sözlükten bak.', phoneticTip: '"dictionary" → DİK-şı-ne-ri.', focusWord: 'dictionary' },
       { id: 'sp68-2', sentence: 'Who is your favorite author?', translationTr: 'En sevdiğin yazar kim?', phoneticTip: '"author" → OO-tır.', focusWord: 'author' },
       { id: 'sp68-3', sentence: 'The magazine is on the bookshelf.', translationTr: 'Dergi kitaplık rafında.', phoneticTip: '"magazine" → me-gı-ZİİN.', focusWord: 'magazine' },
+      { id: 'sp68-4', sentence: 'I borrowed a novel from the library.', translationTr: 'Kütüphaneden bir roman ödünç aldım.', phoneticTip: '"borrowed" → BA-rovd.', focusWord: 'borrowed' },
+      { id: 'sp68-5', sentence: 'She reads e-books on her tablet.', translationTr: 'O, tabletinde e-kitap okur.', phoneticTip: '"tablet" → TEB-lıt.', focusWord: 'tablet' },
     ],
     reading: {
       title: 'The Quiet Corner',
@@ -728,6 +740,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp69-1', sentence: 'We should recycle paper and glass.', translationTr: 'Kağıt ve camı geri dönüştürmeliyiz.', phoneticTip: '"recycle" → rii-SAY-kıl.', focusWord: 'recycle' },
       { id: 'sp69-2', sentence: 'Don’t waste water; turn off the tap.', translationTr: 'Suyu israf etme; musluğu kapat.', phoneticTip: '"waste" → VEYST.', focusWord: 'waste' },
       { id: 'sp69-3', sentence: 'Unplug the TV before sleeping.', translationTr: 'Uyumadan önce televizyonun fişini çek.', phoneticTip: '"unplug" → an-PLAG.', focusWord: 'unplug' },
+      { id: 'sp69-4', sentence: 'We shouldn’t throw litter on the streets.', translationTr: 'Sokaklara çöp atmamalıyız.', phoneticTip: '"litter" → Lİ-tır.', focusWord: 'litter' },
+      { id: 'sp69-5', sentence: 'Plant more trees to keep the air clean.', translationTr: 'Havayı temiz tutmak için daha fazla ağaç dik.', phoneticTip: '"clean" → KLİİN.', focusWord: 'clean' },
     ],
     reading: {
       title: 'The Three R’s: Reduce, Reuse, Recycle',
@@ -835,6 +849,8 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp610-1', sentence: 'A good president should be fair and respectful.', translationTr: 'İyi bir başkan adil ve saygılı olmalıdır.', phoneticTip: '"respectful" → ris-PEKT-fıl.', focusWord: 'respectful' },
       { id: 'sp610-2', sentence: 'Put your vote into the ballot box.', translationTr: 'Oyunu oy sandığına at.', phoneticTip: '"ballot" → BE-lıt.', focusWord: 'ballot' },
       { id: 'sp610-3', sentence: 'Everyone has equal rights in democracy.', translationTr: 'Demokraside herkes eşit haklara sahiptir.', phoneticTip: '"equal" → İİ-kvıl.', focusWord: 'equal' },
+      { id: 'sp610-4', sentence: 'Every candidate gave a helpful speech.', translationTr: 'Her aday faydalı bir konuşma yaptı.', phoneticTip: '"candidate" → KEN-di-deyt.', focusWord: 'candidate' },
+      { id: 'sp610-5', sentence: 'Who did you support in the election?', translationTr: 'Seçimde kimi destekledin?', phoneticTip: '"election" → i-LEK-şın.', focusWord: 'election' },
     ],
     reading: {
       title: 'Steps of a Fair Election',

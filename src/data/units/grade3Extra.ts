@@ -73,6 +73,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp33-1', sentence: 'He is tall and strong.', translationTr: 'O uzun ve güçlüdür.', phoneticTip: '"strong" → STRONG.', focusWord: 'strong' },
       { id: 'sp33-2', sentence: 'Can she ride a bike?', translationTr: 'Bisiklet sürebilir mi?', phoneticTip: '"ride" → RAYD.', focusWord: 'ride' },
       { id: 'sp33-3', sentence: 'My cousin is young and fast.', translationTr: 'Kuzenim genç ve hızlıdır.', phoneticTip: '"young" → YANG.', focusWord: 'young' },
+      { id: 'sp33-4', sentence: 'He is short, but very strong.', translationTr: 'O kısa ama çok güçlü.', phoneticTip: '"short" → ŞORT.', focusWord: 'short' },
+      { id: 'sp33-5', sentence: 'My grandfather is old and wise.', translationTr: 'Dedem yaşlı ve bilgedir.', phoneticTip: '"wise" → VAYZ.', focusWord: 'wise' },
     ],
     reading: {
       title: 'People I Love',
@@ -183,6 +185,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp34-1', sentence: 'How do you feel today?', translationTr: 'Bugün nasıl hissediyorsun?', phoneticTip: '"feel" → FİİL.', focusWord: 'feel' },
       { id: 'sp34-2', sentence: 'I am hungry and thirsty.', translationTr: 'Acıktım ve susadım.', phoneticTip: '"thirsty" → TÖRS-ti.', focusWord: 'thirsty' },
       { id: 'sp34-3', sentence: 'She is surprised!', translationTr: 'O şaşırmış!', phoneticTip: '"surprised" → sır-PRAYZD.', focusWord: 'surprised' },
+      { id: 'sp34-4', sentence: 'I feel happy and energetic.', translationTr: 'Mutlu ve enerjik hissediyorum.', phoneticTip: '"happy" → HE-pi.', focusWord: 'happy' },
+      { id: 'sp34-5', sentence: 'Let’s eat some fruit; I am hungry.', translationTr: 'Hadi biraz meyve yiyelim; açım.', phoneticTip: '"hungry" → HAN-gri.', focusWord: 'hungry' },
     ],
     reading: {
       title: 'Birthday Surprise',
@@ -297,6 +301,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp35-1', sentence: 'I have got a brown teddy bear.', translationTr: 'Kahverengi bir oyuncak ayım var.', phoneticTip: '"teddy" → TE-di.', focusWord: 'teddy' },
       { id: 'sp35-2', sentence: 'Have you got a kite?', translationTr: 'Uçurtman var mı?', phoneticTip: '"kite" → KAYT.', focusWord: 'kite' },
       { id: 'sp35-3', sentence: 'Let’s play chess!', translationTr: 'Hadi satranç oynayalım!', phoneticTip: '"chess" → ÇES.', focusWord: 'chess' },
+      { id: 'sp35-4', sentence: 'There are four blocks on the rug.', translationTr: 'Halının üstünde dört blok var.', phoneticTip: '"blocks" → BLAKS.', focusWord: 'blocks' },
+      { id: 'sp35-5', sentence: 'My toy train is red and green.', translationTr: 'Oyuncak trenim kırmızı ve yeşil.', phoneticTip: '"train" → TREYN.', focusWord: 'train' },
     ],
     reading: {
       title: 'My Toy Shelf',
@@ -406,6 +412,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp36-1', sentence: 'The fridge is in the kitchen.', translationTr: 'Buzdolabı mutfaktadır.', phoneticTip: '"fridge" → FRİC.', focusWord: 'fridge' },
       { id: 'sp36-2', sentence: 'My table is round and big.', translationTr: 'Masam yuvarlak ve büyüktür.', phoneticTip: '"round" → RAUND.', focusWord: 'round' },
       { id: 'sp36-3', sentence: 'There is a sofa in the living room.', translationTr: 'Salonda bir kanepe var.', phoneticTip: '"sofa" → SO-fı.', focusWord: 'sofa' },
+      { id: 'sp36-4', sentence: 'My bedroom is clean and tidy.', translationTr: 'Yatak odam temiz ve düzenli.', phoneticTip: '"tidy" → TAY-di.', focusWord: 'tidy' },
+      { id: 'sp36-5', sentence: 'The cup is in the cupboard.', translationTr: 'Fincan dolabın içinde.', phoneticTip: '"cupboard" → KA-bırd.', focusWord: 'cupboard' },
     ],
     reading: {
       title: 'My Cozy Bedroom',
@@ -516,6 +524,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp37-1', sentence: 'Excuse me, where is the hospital?', translationTr: 'Affedersiniz, hastane nerede?', phoneticTip: '"hospital" → HAS-pi-tıl.', focusWord: 'hospital' },
       { id: 'sp37-2', sentence: 'It is over there!', translationTr: 'İşte şurada!', phoneticTip: '"there" → DER.', focusWord: 'there' },
       { id: 'sp37-3', sentence: 'I am at the shopping center.', translationTr: 'Alışveriş merkezindeyim.', phoneticTip: '"center" → SEN-tır.', focusWord: 'center' },
+      { id: 'sp37-4', sentence: 'The zoo is next to the park.', translationTr: 'Hayvanat bahçesi parkın yanında.', phoneticTip: '"park" → PARK.', focusWord: 'park' },
+      { id: 'sp37-5', sentence: 'Let’s meet at the museum.', translationTr: 'Hadi müzede buluşalım.', phoneticTip: '"museum" → myu-Zİİ-ım.', focusWord: 'museum' },
     ],
     reading: {
       title: 'A Fun Day in My City',
@@ -626,6 +636,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp38-1', sentence: 'You can go to Antalya by plane.', translationTr: 'Antalya’ya uçakla gidebilirsin.', phoneticTip: '"plane" → PLEYN.', focusWord: 'plane' },
       { id: 'sp38-2', sentence: 'I go to school on foot.', translationTr: 'Okula yürüyerek giderim.', phoneticTip: '"foot" → FUT.', focusWord: 'foot' },
       { id: 'sp38-3', sentence: 'The ship is in the sea.', translationTr: 'Gemi denizdedir.', phoneticTip: '"ship" → ŞİP.', focusWord: 'ship' },
+      { id: 'sp38-4', sentence: 'Where is the train station?', translationTr: 'Tren istasyonu nerede?', phoneticTip: '"station" → STEY-şın.', focusWord: 'station' },
+      { id: 'sp38-5', sentence: 'The helicopter is in the sky.', translationTr: 'Helikopter gökyüzünde.', phoneticTip: '"sky" → SKAY.', focusWord: 'sky' },
     ],
     reading: {
       title: 'Planes, Trains, and Boats',
@@ -735,6 +747,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp39-1', sentence: 'How is the weather today?', translationTr: 'Bugün hava nasıl?', phoneticTip: '"weather" → VE-dır.', focusWord: 'weather' },
       { id: 'sp39-2', sentence: 'It is snowy and freezing.', translationTr: 'Hava karlı ve dondurucu.', phoneticTip: '"freezing" → FRİİ-zing.', focusWord: 'freezing' },
       { id: 'sp39-3', sentence: 'It is windy. Let’s fly a kite!', translationTr: 'Hava rüzgarlı. Hadi uçurtma uçuralım!', phoneticTip: '"windy" → VİN-di.', focusWord: 'windy' },
+      { id: 'sp39-4', sentence: 'It is sunny and warm in Antalya.', translationTr: 'Antalya’da hava güneşli ve ılık.', phoneticTip: '"warm" → VORM.', focusWord: 'warm' },
+      { id: 'sp39-5', sentence: 'Is it rainy in Trabzon today?', translationTr: 'Bugün Trabzon’da hava yağmurlu mu?', phoneticTip: '"rainy" → REY-ni.', focusWord: 'rainy' },
     ],
     reading: {
       title: 'Four Seasons',
@@ -844,6 +858,8 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp310-1', sentence: 'I like dolphins and whales.', translationTr: 'Yunusları ve balinaları severim.', phoneticTip: '"dolphins" → DAL-finz.', focusWord: 'dolphins' },
       { id: 'sp310-2', sentence: 'There is a frog in the river.', translationTr: 'Nehirde bir kurbağa var.', phoneticTip: '"river" → Rİ-vır.', focusWord: 'river' },
       { id: 'sp310-3', sentence: 'Let’s protect our green forest.', translationTr: 'Yeşil ormanımızı koruyalım.', phoneticTip: '"forest" → FO-rıst.', focusWord: 'forest' },
+      { id: 'sp310-4', sentence: 'I love colorful ladybugs and bees.', translationTr: 'Renkli uğur böceklerini ve arıları severim.', phoneticTip: '"bees" → BİİZ.', focusWord: 'bees' },
+      { id: 'sp310-5', sentence: 'There are high mountains in the east.', translationTr: 'Doğuda yüksek dağlar var.', phoneticTip: '"mountains" → MAUN-tınz.', focusWord: 'mountains' },
     ],
     reading: {
       title: 'Colors of Nature',

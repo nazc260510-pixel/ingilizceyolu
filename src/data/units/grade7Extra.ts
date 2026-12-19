@@ -88,6 +88,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp73-1', sentence: 'Aziz Sancar won the Nobel Prize in 2015.', translationTr: 'Aziz Sancar 2015’te Nobel Ödülü’nü kazandı.', phoneticTip: '"Nobel" → no-BEL, "prize" → PRAYZ.', focusWord: 'prize' },
       { id: 'sp73-2', sentence: 'She graduated from university two years ago.', translationTr: 'İki yıl önce üniversiteden mezun oldu.', phoneticTip: '"graduated" → GRE-cu-ey-tıd.', focusWord: 'graduated' },
       { id: 'sp73-3', sentence: 'He invented a useful machine in his lab.', translationTr: 'Laboratuvarında faydalı bir makine icat etti.', phoneticTip: '"invented" → in-VEN-tıd.', focusWord: 'invented' },
+      { id: 'sp73-4', sentence: 'Nikola Tesla was a brilliant scientist.', translationTr: 'Nikola Tesla parlak bir bilim insanıydı.', phoneticTip: '"brilliant" → BRİ-lınt.', focusWord: 'brilliant' },
+      { id: 'sp73-5', sentence: 'When did she move to Ankara?', translationTr: 'Ankara’ya ne zaman taşındı?', phoneticTip: '"move" → MUUV.', focusWord: 'move' },
     ],
     reading: {
       title: 'A Brilliant Mind: Nikola Tesla',
@@ -214,6 +216,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp74-1', sentence: 'We should protect endangered habitats.', translationTr: 'Tehlikedeki yaşam alanlarını korumalıyız.', phoneticTip: '"endangered" → in-DEYN-cırd.', focusWord: 'endangered' },
       { id: 'sp74-2', sentence: 'Lions are powerful carnivores.', translationTr: 'Aslanlar güçlü etçillerdir.', phoneticTip: '"carnivores" → KAR-ni-vorz.', focusWord: 'carnivores' },
       { id: 'sp74-3', sentence: 'People shouldn’t destroy rainforests.', translationTr: 'İnsanlar yağmur ormanlarını yok etmemeli.', phoneticTip: '"destroy" → dis-TROY.', focusWord: 'destroy' },
+      { id: 'sp74-4', sentence: 'Dinosaurs became extinct millions of years ago.', translationTr: 'Dinozorların soyu milyonlarca yıl önce tükendi.', phoneticTip: '"extinct" → ik-STİNKT.', focusWord: 'extinct' },
+      { id: 'sp74-5', sentence: 'Giraffes are tall herbivores.', translationTr: 'Zürafalar uzun otçullardır.', phoneticTip: '"herbivores" → HÖR-bi-vorz.', focusWord: 'herbivores' },
     ],
     reading: {
       title: 'Why Do Animals Become Extinct?',
@@ -340,6 +344,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp75-1', sentence: 'I prefer documentaries to soap operas.', translationTr: 'Belgeselleri pembe dizilere tercih ederim.', phoneticTip: '"documentaries" → dok-yu-MEN-tı-riz.', focusWord: 'documentaries' },
       { id: 'sp75-2', sentence: 'Please pass me the remote control.', translationTr: 'Lütfen uzaktan kumandayı bana uzat.', phoneticTip: '"remote" → ri-MOT.', focusWord: 'remote' },
       { id: 'sp75-3', sentence: 'Don’t become a couch potato on weekends.', translationTr: 'Hafta sonları TV bağımlısı olma.', phoneticTip: '"couch" → KAUÇ.', focusWord: 'couch' },
+      { id: 'sp75-4', sentence: 'Quiz shows are both fun and informative.', translationTr: 'Bilgi yarışmaları hem eğlenceli hem bilgilendiricidir.', phoneticTip: '"informative" → in-FOR-mı-tiv.', focusWord: 'informative' },
+      { id: 'sp75-5', sentence: 'There are too many commercials between scenes.', translationTr: 'Sahneler arasında çok fazla reklam var.', phoneticTip: '"commercials" → kı-MÖR-şılz.', focusWord: 'commercials' },
     ],
     reading: {
       title: 'Smart TV Habits for Students',
@@ -460,6 +466,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp76-1', sentence: 'Would you like some beverages?', translationTr: 'Biraz içecek ister misiniz?', phoneticTip: '"beverages" → BE-vı-ri-cız.', focusWord: 'beverages' },
       { id: 'sp76-2', sentence: 'Let’s decorate the room with balloons.', translationTr: 'Odayı balonlarla süsleyelim.', phoneticTip: '"decorate" → DE-kı-reyt.', focusWord: 'decorate' },
       { id: 'sp76-3', sentence: 'Don’t forget to wrap the present.', translationTr: 'Hediyeyi paketlemeyi unutma.', phoneticTip: '"wrap" kelimesinde "w" okunmaz: REP.', focusWord: 'wrap' },
+      { id: 'sp76-4', sentence: 'We have a few cookies and a little juice.', translationTr: 'Birkaç kurabiyemiz ve biraz meyve suyumuz var.', phoneticTip: '"few" → FYU.', focusWord: 'few' },
+      { id: 'sp76-5', sentence: 'Shall we prepare the guest list together?', translationTr: 'Misafir listesini birlikte hazırlayalım mı?', phoneticTip: '"guest" → GEST.', focusWord: 'guest' },
     ],
     reading: {
       title: 'How to Plan a Great Surprise Party',
@@ -577,6 +585,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp77-1', sentence: 'I hope I will have a brilliant career.', translationTr: 'Umarım parlak bir kariyerim olur.', phoneticTip: '"career" → kı-RİIR.', focusWord: 'career' },
       { id: 'sp77-2', sentence: 'It will probably be sunny tomorrow.', translationTr: 'Yarın muhtemelen güneşli olacak.', phoneticTip: '"probably" → PRA-bıb-li.', focusWord: 'probably' },
       { id: 'sp77-3', sentence: 'I definitely believe in a peaceful world.', translationTr: 'Huzurlu bir dünyaya kesinlikle inanıyorum.', phoneticTip: '"definitely" → DE-fi-nıt-li.', focusWord: 'definitely' },
+      { id: 'sp77-4', sentence: 'People will drive electric cars in 2050.', translationTr: 'İnsanlar 2050’de elektrikli araba kullanacak.', phoneticTip: '"electric" → i-LEK-trik.', focusWord: 'electric' },
+      { id: 'sp77-5', sentence: 'I want to travel abroad after university.', translationTr: 'Üniversiteden sonra yurt dışına çıkmak istiyorum.', phoneticTip: '"abroad" → ı-BROOD.', focusWord: 'abroad' },
     ],
     reading: {
       title: 'Cities of the Future',
@@ -694,6 +704,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp78-1', sentence: 'I went to the florist’s to buy roses.', translationTr: 'Gül almak için çiçekçiye gittim.', phoneticTip: '"florist’s" → FLO-rists.', focusWord: 'florist’s' },
       { id: 'sp78-2', sentence: 'We visited the municipality yesterday.', translationTr: 'Dün belediyeyi ziyaret ettik.', phoneticTip: '"municipality" → myu-ni-si-PE-li-ti.', focusWord: 'municipality' },
       { id: 'sp78-3', sentence: 'Call the fire station right away!', translationTr: 'Hemen itfaiyeyi ara!', phoneticTip: '"station" → STEY-şın.', focusWord: 'station' },
+      { id: 'sp78-4', sentence: 'I went to the bakery to buy fresh bread.', translationTr: 'Taze ekmek almak için fırına gittim.', phoneticTip: '"bakery" → BEY-kı-ri.', focusWord: 'bakery' },
+      { id: 'sp78-5', sentence: 'You can see modern paintings at the art gallery.', translationTr: 'Sanat galerisinde modern tablolar görebilirsin.', phoneticTip: '"gallery" → GE-lı-ri.', focusWord: 'gallery' },
     ],
     reading: {
       title: 'A Day Out in Our Neighborhood',
@@ -811,6 +823,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp79-1', sentence: 'We must use renewable energy sources.', translationTr: 'Yenilenebilir enerji kaynakları kullanmalıyız.', phoneticTip: '"renewable" → ri-NYU-ı-bıl.', focusWord: 'renewable' },
       { id: 'sp79-2', sentence: 'Factories mustn’t pollute rivers.', translationTr: 'Fabrikalar nehirleri kirletmemeli.', phoneticTip: '"pollute" → pı-LUUT.', focusWord: 'pollute' },
       { id: 'sp79-3', sentence: 'Let’s take action against global warming.', translationTr: 'Küresel ısınmaya karşı harekete geçelim.', phoneticTip: '"global" → GLO-bıl.', focusWord: 'global' },
+      { id: 'sp79-4', sentence: 'Sort out plastic, paper, and glass waste.', translationTr: 'Plastik, kâğıt ve cam atıkları ayrıştır.', phoneticTip: '"waste" → VEYST.', focusWord: 'waste' },
+      { id: 'sp79-5', sentence: 'Use eco-friendly cloth bags when shopping.', translationTr: 'Alışveriş yaparken çevre dostu bez çanta kullan.', phoneticTip: '"eco-friendly" → İ-ko FREND-li.', focusWord: 'eco-friendly' },
     ],
     reading: {
       title: 'Small Actions, Big Difference',
@@ -928,6 +942,8 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp710-1', sentence: 'Jupiter is the largest planet in our solar system.', translationTr: 'Jüpiter güneş sistemimizdeki en büyük gezegendir.', phoneticTip: '"largest" → LAR-cıst.', focusWord: 'largest' },
       { id: 'sp710-2', sentence: 'There is no gravity in deep space.', translationTr: 'Derin uzayda yer çekimi yoktur.', phoneticTip: '"gravity" → GRE-vi-ti.', focusWord: 'gravity' },
       { id: 'sp710-3', sentence: 'Earth orbits the Sun once a year.', translationTr: 'Dünya Güneş’in yörüngesinde yılda bir kez döner.', phoneticTip: '"orbits" → OR-bits.', focusWord: 'orbits' },
+      { id: 'sp710-4', sentence: 'Venus is hotter than Mars.', translationTr: 'Venüs Mars’tan daha sıcaktır.', phoneticTip: '"hotter" → HA-tır.', focusWord: 'hotter' },
+      { id: 'sp710-5', sentence: 'Astronomers use telescopes to observe stars.', translationTr: 'Astronomlar yıldızları gözlemlemek için teleskop kullanır.', phoneticTip: '"observe" → ıb-ZÖRV.', focusWord: 'observe' },
     ],
     reading: {
       title: 'Exploring Our Solar System',

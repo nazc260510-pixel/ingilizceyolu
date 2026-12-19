@@ -78,6 +78,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp53-1', sentence: 'My favorite outdoor game is dodgeball.', translationTr: 'En sevdiğim açık hava oyunu yakan toptur.', phoneticTip: '"dodgeball" → DAC-bol.', focusWord: 'dodgeball' },
       { id: 'sp53-2', sentence: 'I can do origami and play checkers.', translationTr: 'Origami yapabilir ve dama oynayabilirim.', phoneticTip: '"checkers" → ÇE-kırz.', focusWord: 'checkers' },
       { id: 'sp53-3', sentence: 'Do you enjoy collecting stamps?', translationTr: 'Pul biriktirmekten hoşlanır mısın?', phoneticTip: '"collecting" → kı-LEK-ting.', focusWord: 'collecting' },
+      { id: 'sp53-4', sentence: 'I love playing blind man’s buff.', translationTr: 'Körebe oynamayı çok severim.', phoneticTip: '"blind" → BLAYND.', focusWord: 'blind' },
+      { id: 'sp53-5', sentence: 'Can you sculpt clay or do puzzles?', translationTr: 'Kille şekil yapabilir veya yapboz çözebilir misin?', phoneticTip: '"puzzles" → PA-zılz.', focusWord: 'puzzles' },
     ],
     reading: {
       title: 'Games Around My Neighborhood',
@@ -188,6 +190,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp54-1', sentence: 'I get on the bus at quarter to eight.', translationTr: 'Sekize çeyrek kala otobüse binerim.', phoneticTip: '"quarter" → KVOR-tır.', focusWord: 'quarter' },
       { id: 'sp54-2', sentence: 'She combs her hair every morning.', translationTr: 'Her sabah saçını tarar.', phoneticTip: '"combs" kelimesinde "b" okunmaz: KOMZ.', focusWord: 'combs' },
       { id: 'sp54-3', sentence: 'Fifty plus fifty equals a hundred.', translationTr: 'Elli artı elli yüz eder.', phoneticTip: '"hundred" → HAN-drıd.', focusWord: 'hundred' },
+      { id: 'sp54-4', sentence: 'I arrive home at half past three.', translationTr: 'Saat üç buçukta eve varırım.', phoneticTip: '"arrive" → ı-RAYV.', focusWord: 'arrive' },
+      { id: 'sp54-5', sentence: 'We have dinner with my family at seven.', translationTr: 'Ailemle saat yedide akşam yemeği yeriz.', phoneticTip: '"dinner" → Dİ-nır.', focusWord: 'dinner' },
     ],
     reading: {
       title: 'A Day in the Life of Ela',
@@ -302,6 +306,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp55-1', sentence: 'What is the matter with you?', translationTr: 'Neyin var?', phoneticTip: '"matter" → ME-tır.', focusWord: 'matter' },
       { id: 'sp55-2', sentence: 'You should see a dentist.', translationTr: 'Bir dişçiye görünmelisin.', phoneticTip: '"should" kelimesinde "l" okunmaz: ŞUD.', focusWord: 'should' },
       { id: 'sp55-3', sentence: 'Get well soon, my friend!', translationTr: 'Geçmiş olsun arkadaşım!', phoneticTip: '"soon" → SUUN.', focusWord: 'soon' },
+      { id: 'sp55-4', sentence: 'I have a terrible sore throat.', translationTr: 'Berbat bir boğaz ağrım var.', phoneticTip: '"throat" → TROT.', focusWord: 'throat' },
+      { id: 'sp55-5', sentence: 'Drink warm mint and lemon tea.', translationTr: 'Ilık nane limon çayı iç.', phoneticTip: '"mint" → MİNT.', focusWord: 'mint' },
     ],
     reading: {
       title: 'How to Stay Healthy',
@@ -411,6 +417,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp56-1', sentence: 'What kind of movies do you like?', translationTr: 'Ne tür filmler seversin?', phoneticTip: '"movies" → MUU-viiz.', focusWord: 'movies' },
       { id: 'sp56-2', sentence: 'I think the hero is brave and honest.', translationTr: 'Bence kahraman cesur ve dürüsttür.', phoneticTip: '"honest" → A-nıst.', focusWord: 'honest' },
       { id: 'sp56-3', sentence: 'Horror films are frightening.', translationTr: 'Korku filmleri korkutucudur.', phoneticTip: '"frightening" → FRAY-tı-ning.', focusWord: 'frightening' },
+      { id: 'sp56-4', sentence: 'The comedy starts at five o’clock.', translationTr: 'Komedi filmi saat beşte başlıyor.', phoneticTip: '"comedy" → KA-mı-di.', focusWord: 'comedy' },
+      { id: 'sp56-5', sentence: 'She thinks the cartoon is amusing.', translationTr: 'O, çizgi filmin eğlenceli olduğunu düşünüyor.', phoneticTip: '"amusing" → ı-MYU-zing.', focusWord: 'amusing' },
     ],
     reading: {
       title: 'My Favorite Movie Review',
@@ -519,6 +527,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp57-1', sentence: 'When is your birthday?', translationTr: 'Doğum günün ne zaman?', phoneticTip: '"birthday" → BÖRT-dey.', focusWord: 'birthday' },
       { id: 'sp57-2', sentence: 'We need balloons, candles, and beverages.', translationTr: 'Balon, mum ve içeceklere ihtiyacımız var.', phoneticTip: '"beverages" → BE-vı-rı-cız.', focusWord: 'beverages' },
       { id: 'sp57-3', sentence: 'Let’s decorate the room.', translationTr: 'Odayı süsleyelim.', phoneticTip: '"decorate" → DE-kı-reyt.', focusWord: 'decorate' },
+      { id: 'sp57-4', sentence: 'I must buy a gift for my cousin.', translationTr: 'Kuzenim için bir hediye almalıyım.', phoneticTip: '"cousin" → KA-zın.', focusWord: 'cousin' },
+      { id: 'sp57-5', sentence: 'May I throw a surprise party?', translationTr: 'Sürpriz bir parti verebilir miyim?', phoneticTip: '"surprise" → sır-PRAYZ.', focusWord: 'surprise' },
     ],
     reading: {
       title: 'The Best Party Ever',
@@ -629,6 +639,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp58-1', sentence: 'Let’s go jogging to stay fit.', translationTr: 'Formda kalmak için koşuya gidelim.', phoneticTip: '"jogging" → CA-ging.', focusWord: 'jogging' },
       { id: 'sp58-2', sentence: 'How about doing workout today?', translationTr: 'Bugün egzersiz yapmaya ne dersin?', phoneticTip: '"workout" → VÖRK-aut.', focusWord: 'workout' },
       { id: 'sp58-3', sentence: 'That sounds great! Count me in.', translationTr: 'Harika fikir! Ben de varım.', phoneticTip: '"sounds" → SAUNDZ.', focusWord: 'sounds' },
+      { id: 'sp58-4', sentence: 'Do you want to go hiking on Sunday?', translationTr: 'Pazar günü doğa yürüyüşüne gitmek ister misin?', phoneticTip: '"hiking" → HAY-king.', focusWord: 'hiking' },
+      { id: 'sp58-5', sentence: 'Sorry, I must finish my homework first.', translationTr: 'Üzgünüm, önce ödevimi bitirmeliyim.', phoneticTip: '"finish" → Fİ-niş.', focusWord: 'finish' },
     ],
     reading: {
       title: 'Stay Fit and Happy',
@@ -744,6 +756,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp59-1', sentence: 'The vet is examining the dog.', translationTr: 'Veteriner köpeği muayene ediyor.', phoneticTip: '"examining" → ig-ZE-mi-ning.', focusWord: 'examining' },
       { id: 'sp59-2', sentence: 'We are adopting a cute puppy.', translationTr: 'Sevimli bir yavru köpek sahipleniyoruz.', phoneticTip: '"adopting" → ı-DAP-ting.', focusWord: 'adopting' },
       { id: 'sp59-3', sentence: 'Let’s donate food to the shelter.', translationTr: 'Barınağa mama bağışlayalım.', phoneticTip: '"donate" → DO-neyt.', focusWord: 'donate' },
+      { id: 'sp59-4', sentence: 'The kittens are sleeping in the basket.', translationTr: 'Yavru kediler sepette uyuyor.', phoneticTip: '"kittens" → Kİ-tınz.', focusWord: 'kittens' },
+      { id: 'sp59-5', sentence: 'Can I feed the birds in the garden?', translationTr: 'Bahçedeki kuşları besleyebilir miyim?', phoneticTip: '"feed" → FİİD.', focusWord: 'feed' },
     ],
     reading: {
       title: 'Kind Hearts at the Shelter',
@@ -853,6 +867,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp510-1', sentence: 'We hang flags and watch fireworks.', translationTr: 'Bayrak asar ve havai fişek izleriz.', phoneticTip: '"fireworks" → FAYIR-vörks.', focusWord: 'fireworks' },
       { id: 'sp510-2', sentence: 'Students read poems on Children’s Day.', translationTr: 'Öğrenciler Çocuk Bayramında şiir okur.', phoneticTip: '"poems" → PO-ımz.', focusWord: 'poems' },
       { id: 'sp510-3', sentence: 'There are four hundred and twenty guests.', translationTr: 'Dört yüz yirmi misafir var.', phoneticTip: '"hundred" → HAN-drıd.', focusWord: 'hundred' },
+      { id: 'sp510-4', sentence: 'We decorate our classroom with paper chains.', translationTr: 'Sınıfımızı kâğıt zincirlerle süsleriz.', phoneticTip: '"chains" → ÇEYNZ.', focusWord: 'chains' },
+      { id: 'sp510-5', sentence: 'People visit their relatives on Ramadan Feast.', translationTr: 'İnsanlar Ramazan Bayramı’nda akrabalarını ziyaret eder.', phoneticTip: '"relatives" → RE-lı-tivz.', focusWord: 'relatives' },
     ],
     reading: {
       title: 'Festivals Bring Us Together',

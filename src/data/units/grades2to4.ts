@@ -96,6 +96,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'sp21-1', sentence: 'It is a yellow taxi.', translationTr: 'Bu sarı bir taksi.', phoneticTip: '"yellow" → YE-lov şeklinde yumuşak okunur.', focusWord: 'taxi' },
       { id: 'sp21-2', sentence: 'It is an ambulance.', translationTr: 'Bu bir ambulans.', phoneticTip: '"an ambulance" kelimelerini birbirine bağlayarak oku.', focusWord: 'ambulance' },
       { id: 'sp21-3', sentence: 'Look at the kangaroo.', translationTr: 'Kanguruya bak.', phoneticTip: '"kangaroo" kelimesinde vurgu son hecededir: ken-gı-RUU.', focusWord: 'kangaroo' },
+      { id: 'sp21-4', sentence: 'It is a big red balloon.', translationTr: 'Bu büyük kırmızı bir balon.', phoneticTip: '"balloon" → ba-LUUN.', focusWord: 'balloon' },
+      { id: 'sp21-5', sentence: 'I like pizza and cake.', translationTr: 'Pizza ve pastayı severim.', phoneticTip: '"pizza" → PİİT-sa.', focusWord: 'pizza' },
     ],
     reading: {
       title: 'My Word Book',
@@ -226,6 +228,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'sp22-1', sentence: 'Hello, what is your name?', translationTr: 'Merhaba, adın ne?', phoneticTip: '"what is" akıcı söylenince "vat iz" gibi duyulur.', focusWord: 'name' },
       { id: 'sp22-2', sentence: 'I am fine, thank you.', translationTr: 'İyiyim, teşekkür ederim.', phoneticTip: '"thank" başındaki "th" sesini dilini dişine dokundurarak çıkar.', focusWord: 'thank' },
       { id: 'sp22-3', sentence: 'Nice to meet you.', translationTr: 'Tanıştığımıza memnun oldum.', phoneticTip: '"nice" → NAYS, "meet" → MİİT şeklinde uzun okunur.', focusWord: 'meet' },
+      { id: 'sp22-4', sentence: 'Good morning, my friend!', translationTr: 'Günaydın arkadaşım!', phoneticTip: '"morning" → MOR-ning.', focusWord: 'morning' },
+      { id: 'sp22-5', sentence: 'Goodbye! See you tomorrow.', translationTr: 'Hoşça kal! Yarın görüşürüz.', phoneticTip: '"tomorrow" → tu-MA-rov.', focusWord: 'tomorrow' },
     ],
     reading: {
       title: 'New Friends at School',
@@ -352,6 +356,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'sp31-1', sentence: 'How old are you?', translationTr: 'Kaç yaşındasın?', phoneticTip: '"How old" kelimelerini akıcı bağla.', focusWord: 'old' },
       { id: 'sp31-2', sentence: 'I am nine years old.', translationTr: 'Dokuz yaşındayım.', phoneticTip: '"years" sonundaki s yumuşak z gibi duyulur.', focusWord: 'nine' },
       { id: 'sp31-3', sentence: 'Take care, see you soon!', translationTr: 'Kendine iyi bak, yakında görüşürüz!', phoneticTip: '"soon" → SUUN şeklinde uzun oku.', focusWord: 'soon' },
+      { id: 'sp31-4', sentence: 'Spell your name, please.', translationTr: 'Lütfen adını harf harf kodla.', phoneticTip: '"spell" → SPEL.', focusWord: 'spell' },
+      { id: 'sp31-5', sentence: 'Have a nice weekend!', translationTr: 'İyi hafta sonları!', phoneticTip: '"weekend" → VİİK-end.', focusWord: 'weekend' },
     ],
     reading: {
       title: 'First Day of School',
@@ -468,6 +474,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'sp32-1', sentence: 'Who is he? He is my father.', translationTr: 'O kim? O benim babam.', phoneticTip: '"father" → FA-dır şeklinde okunur.', focusWord: 'father' },
       { id: 'sp32-2', sentence: 'This is my happy family.', translationTr: 'Bu benim mutlu ailem.', phoneticTip: '"family" → FEM-ı-li gibi üç kısa heceyle söyle.', focusWord: 'family' },
       { id: 'sp32-3', sentence: 'She is my little sister.', translationTr: 'O benim küçük kız kardeşim.', phoneticTip: '"little" → Lİ-tıl.', focusWord: 'sister' },
+      { id: 'sp32-4', sentence: 'She is my kind grandmother.', translationTr: 'O benim nazik büyükannem.', phoneticTip: '"grandmother" → GREND-ma-dır.', focusWord: 'grandmother' },
+      { id: 'sp32-5', sentence: 'My brother is very tall.', translationTr: 'Erkek kardeşim çok uzundur.', phoneticTip: '"brother" → BRA-dır.', focusWord: 'brother' },
     ],
     reading: {
       title: 'Sunday Picnic',
@@ -595,6 +603,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'sp41-1', sentence: 'May I come in, please?', translationTr: 'İçeri girebilir miyim lütfen?', phoneticTip: '"come in" → kam-in şeklinde tek akışta oku.', focusWord: 'come' },
       { id: 'sp41-2', sentence: 'Give me the sharpener, please.', translationTr: 'Bana kalemtıraşı ver lütfen.', phoneticTip: '"sharpener" kelimesinde ilk hece vurgulu: ŞARP-nır.', focusWord: 'sharpener' },
       { id: 'sp41-3', sentence: 'Say that again, please.', translationTr: 'Lütfen bunu tekrar söyle.', phoneticTip: '"again" → ı-GEN.', focusWord: 'again' },
+      { id: 'sp41-4', sentence: 'Be quiet and listen to the teacher.', translationTr: 'Sessiz ol ve öğretmeni dinle.', phoneticTip: '"quiet" → KU-a-yıt.', focusWord: 'quiet' },
+      { id: 'sp41-5', sentence: 'Turn on the lights, please.', translationTr: 'Lütfen ışıkları aç.', phoneticTip: '"lights" → LAYTS.', focusWord: 'lights' },
     ],
     reading: {
       title: 'Our Classroom Rules',
@@ -712,6 +722,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'sp42-1', sentence: 'Where are you from?', translationTr: 'Nerelisin?', phoneticTip: '"from" kelimesini net söyle: fr-om.', focusWord: 'from' },
       { id: 'sp42-2', sentence: 'She is from Japan. She is Japanese.', translationTr: 'O Japonyalı. O Japon.', phoneticTip: '"Japanese" kelimesinde vurgu son hecededir.', focusWord: 'Japanese' },
       { id: 'sp42-3', sentence: 'İzmir is in the west of Türkiye.', translationTr: 'İzmir Türkiye’nin batısındadır.', phoneticTip: '"west" → VEST.', focusWord: 'west' },
+      { id: 'sp42-4', sentence: 'He is from Italy. He is Italian.', translationTr: 'O İtalya’dan. O İtalyan.', phoneticTip: '"Italian" → i-TE-lyın.', focusWord: 'Italian' },
+      { id: 'sp42-5', sentence: 'Ankara is the capital of Türkiye.', translationTr: 'Ankara Türkiye’nin başkentidir.', phoneticTip: '"capital" → KE-pi-tıl.', focusWord: 'capital' },
     ],
     reading: {
       title: 'Children Around the World',

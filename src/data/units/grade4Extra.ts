@@ -77,6 +77,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp43-1', sentence: 'She can dive and catch the ball.', translationTr: 'O dalabilir ve topu yakalayabilir.', phoneticTip: '"catch" → KEÇ.', focusWord: 'catch' },
       { id: 'sp43-2', sentence: 'This is his favorite cartoon.', translationTr: 'Bu onun en sevdiği çizgi film.', phoneticTip: '"cartoon" → kar-TUUN.', focusWord: 'cartoon' },
       { id: 'sp43-3', sentence: 'Can you play the piano?', translationTr: 'Piyano çalabilir misin?', phoneticTip: '"piano" → pi-E-no.', focusWord: 'piano' },
+      { id: 'sp43-4', sentence: 'This is my scooter. I can ride it.', translationTr: 'Bu benim scooter’ım. Onu sürebilirim.', phoneticTip: '"scooter" → SKU-tır.', focusWord: 'scooter' },
+      { id: 'sp43-5', sentence: 'He can’t lift that heavy box.', translationTr: 'O ağır kutuyu kaldıramaz.', phoneticTip: '"heavy" → HE-vi.', focusWord: 'heavy' },
     ],
     reading: {
       title: 'My Own Superhero',
@@ -191,6 +193,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp44-1', sentence: 'I like reading comics and swimming.', translationTr: 'Çizgi roman okumayı ve yüzmeyi severim.', phoneticTip: '"comics" → KA-miks.', focusWord: 'comics' },
       { id: 'sp44-2', sentence: 'Speak slowly, please.', translationTr: 'Lütfen yavaş konuş.', phoneticTip: '"slowly" → SLO-li.', focusWord: 'slowly' },
       { id: 'sp44-3', sentence: 'Do you like playing table tennis?', translationTr: 'Masa tenisi oynamayı sever misin?', phoneticTip: '"table" → TEY-bıl.', focusWord: 'table' },
+      { id: 'sp44-4', sentence: 'I dislike watching scary movies.', translationTr: 'Korku filmi izlemekten hoşlanmam.', phoneticTip: '"scary" → SKE-ri.', focusWord: 'scary' },
+      { id: 'sp44-5', sentence: 'Say that again, please.', translationTr: 'Lütfen bunu tekrar söyle.', phoneticTip: '"again" → ı-GEN.', focusWord: 'again' },
     ],
     reading: {
       title: 'My Free Time Club',
@@ -301,6 +305,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp45-1', sentence: 'What time is it? It is ten o’clock.', translationTr: 'Saat kaç? Saat on.', phoneticTip: '"o’clock" → o-KLAK.', focusWord: "o'clock" },
       { id: 'sp45-2', sentence: 'I brush my teeth every morning.', translationTr: 'Her sabah dişlerimi fırçalarım.', phoneticTip: '"teeth" → TİİT.', focusWord: 'teeth' },
       { id: 'sp45-3', sentence: 'I do my homework in the afternoon.', translationTr: 'Öğleden sonra ödevimi yaparım.', phoneticTip: '"homework" → HOM-vörk.', focusWord: 'homework' },
+      { id: 'sp45-4', sentence: 'I have breakfast at half past seven.', translationTr: 'Yedi buçukta kahvaltı yaparım.', phoneticTip: '"breakfast" → BREK-fıst.', focusWord: 'breakfast' },
+      { id: 'sp45-5', sentence: 'I go to bed at nine o’clock.', translationTr: 'Saat dokuzda yatarım.', phoneticTip: '"nine" → NAYN.', focusWord: 'nine' },
     ],
     reading: {
       title: 'My Busy Friday',
@@ -410,6 +416,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp46-1', sentence: 'Pour the water into the tube.', translationTr: 'Suyu tüpün içine dök.', phoneticTip: '"pour" → POR.', focusWord: 'pour' },
       { id: 'sp46-2', sentence: 'The goggles are behind the box.', translationTr: 'Gözlük kutunun arkasında.', phoneticTip: '"behind" → bi-HAYND.', focusWord: 'behind' },
       { id: 'sp46-3', sentence: 'Ice melts under the sun.', translationTr: 'Buz güneşin altında erir.', phoneticTip: '"melts" → MELTS.', focusWord: 'melts' },
+      { id: 'sp46-4', sentence: 'Let’s do a science experiment!', translationTr: 'Hadi bir fen deneyi yapalım!', phoneticTip: '"science" → SA-yıns.', focusWord: 'science' },
+      { id: 'sp46-5', sentence: 'Where is the microscope?', translationTr: 'Mikroskop nerede?', phoneticTip: '"microscope" → MAY-kro-skop.', focusWord: 'microscope' },
     ],
     reading: {
       title: 'Fun Color Experiment',
@@ -519,6 +527,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp47-1', sentence: 'What is your dream job?', translationTr: 'Hayalindeki meslek nedir?', phoneticTip: '"dream" → DRİİM.', focusWord: 'dream' },
       { id: 'sp47-2', sentence: 'She is a vet and loves animals.', translationTr: 'O bir veteriner ve hayvanları sever.', phoneticTip: '"vet" → VET.', focusWord: 'vet' },
       { id: 'sp47-3', sentence: 'He works on a farm.', translationTr: 'O bir çiftlikte çalışır.', phoneticTip: '"farm" → FARM.', focusWord: 'farm' },
+      { id: 'sp47-4', sentence: 'A chef cooks tasty food at a restaurant.', translationTr: 'Aşçı restoranda lezzetli yemek pişirir.', phoneticTip: '"chef" → ŞEF.', focusWord: 'chef' },
+      { id: 'sp47-5', sentence: 'I want to be a pilot and fly planes.', translationTr: 'Pilot olmak ve uçak uçurmak istiyorum.', phoneticTip: '"pilot" → PAY-lıt.', focusWord: 'pilot' },
     ],
     reading: {
       title: 'Helping Our Town',
@@ -628,6 +638,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp48-1', sentence: 'Put on your coat and gloves.', translationTr: 'Montunu ve eldivenlerini giy.', phoneticTip: '"gloves" → GLAVZ.', focusWord: 'gloves' },
       { id: 'sp48-2', sentence: 'Can I borrow your sunglasses?', translationTr: 'Güneş gözlüğünü ödünç alabilir miyim?', phoneticTip: '"borrow" → BA-rov.', focusWord: 'borrow' },
       { id: 'sp48-3', sentence: 'It is rainy, take your umbrella.', translationTr: 'Yağmurlu, şemsiyeni al.', phoneticTip: '"umbrella" → am-BRE-lı.', focusWord: 'umbrella' },
+      { id: 'sp48-4', sentence: 'Wear your scarf; it is snowy today.', translationTr: 'Atkını tak; bugün hava karlı.', phoneticTip: '"scarf" → SKARF.', focusWord: 'scarf' },
+      { id: 'sp48-5', sentence: 'These green sneakers are cool.', translationTr: 'Bu yeşil spor ayakkabılar harika.', phoneticTip: '"sneakers" → SNİİ-kırz.', focusWord: 'sneakers' },
     ],
     reading: {
       title: 'Dressing for the Weather',
@@ -737,6 +749,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp49-1', sentence: 'What does your friend look like?', translationTr: 'Arkadaşın nasıl görünüyor?', phoneticTip: '"friend" → FREND.', focusWord: 'friend' },
       { id: 'sp49-2', sentence: 'She has got straight blonde hair.', translationTr: 'Düz sarı saçları var.', phoneticTip: '"straight" → STREYT.', focusWord: 'straight' },
       { id: 'sp49-3', sentence: 'He has got a beard and a mustache.', translationTr: 'Sakalı ve bıyığı var.', phoneticTip: '"beard" → BİIRD.', focusWord: 'beard' },
+      { id: 'sp49-4', sentence: 'He is slim with short dark hair.', translationTr: 'Kısa koyu saçlı ve zayıftır.', phoneticTip: '"slim" → SLİM.', focusWord: 'slim' },
+      { id: 'sp49-5', sentence: 'My sister has got wavy brown hair.', translationTr: 'Kız kardeşimin dalgalı kahverengi saçları var.', phoneticTip: '"wavy" → VEY-vi.', focusWord: 'wavy' },
     ],
     reading: {
       title: 'Find My Brother!',
@@ -845,6 +859,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp410-1', sentence: 'Would you like a cupcake?', translationTr: 'Bir kapkek ister misin?', phoneticTip: '"cupcake" → KAP-keyk.', focusWord: 'cupcake' },
       { id: 'sp410-2', sentence: 'No, thanks. Maybe later.', translationTr: 'Hayır, teşekkürler. Belki sonra.', phoneticTip: '"maybe" → MEY-bi.', focusWord: 'maybe' },
       { id: 'sp410-3', sentence: 'I love pasta and green salad.', translationTr: 'Makarna ve yeşil salatayı çok severim.', phoneticTip: '"salad" → SE-lıd.', focusWord: 'salad' },
+      { id: 'sp410-4', sentence: 'Do you want some hot soup?', translationTr: 'Biraz sıcak çorba ister misin?', phoneticTip: '"soup" → SUUP.', focusWord: 'soup' },
+      { id: 'sp410-5', sentence: 'I am full, thank you very much.', translationTr: 'Doydum, çok teşekkür ederim.', phoneticTip: '"full" → FUL.', focusWord: 'full' },
     ],
     reading: {
       title: 'Picnic Menu',

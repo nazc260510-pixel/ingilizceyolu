@@ -235,3 +235,26 @@ export function resetAllProgress(): UserProgress {
   saveProgress(clean);
   return clean;
 }
+
+export interface GameBonusResult {
+  nextProgress: UserProgress;
+  xpEarned: number;
+  newlyUnlockedBadges: string[];
+}
+
+export function recordGameBonus(current: UserProgress, xpDelta: number): GameBonusResult {
+  const safeXp = Math.max(0, Math.round(xpDelta));
+  const withStreak = touchStreak(current);
+  const nextBase: UserProgress = {
+    ...withStreak,
+    xp: withStreak.xp + safeXp,
+  };
+  const { updated, newlyUnlocked } = evaluateNewBadges(nextBase);
+  saveProgress(updated);
+  return {
+    nextProgress: updated,
+    xpEarned: safeXp,
+    newlyUnlockedBadges: newlyUnlocked,
+  };
+}
+

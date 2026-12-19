@@ -49,3 +49,21 @@ export function playTone(type: 'correct' | 'wrong' | 'complete'): void {
     schedule(1046.5, 0.3, 0.35, 0.09);
   }
 }
+
+export function playWheelTick(): void {
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(760, now);
+  osc.frequency.exponentialRampToValueAtTime(320, now + 0.032);
+  gain.gain.setValueAtTime(0.05, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.04);
+}
+

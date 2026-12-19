@@ -79,6 +79,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp23-1', sentence: 'Sit down, please.', translationTr: 'Lütfen otur.', phoneticTip: '"please" → PLİİZ.', focusWord: 'please' },
       { id: 'sp23-2', sentence: 'Open your book.', translationTr: 'Kitabını aç.', phoneticTip: '"open" → O-pın.', focusWord: 'open' },
       { id: 'sp23-3', sentence: 'I am sorry, teacher.', translationTr: 'Özür dilerim öğretmenim.', phoneticTip: '"sorry" → SO-ri.', focusWord: 'sorry' },
+      { id: 'sp23-4', sentence: 'Stand up and turn right.', translationTr: 'Ayağa kalk ve sağa dön.', phoneticTip: '"right" → RAYT.', focusWord: 'right' },
+      { id: 'sp23-5', sentence: 'Close the window, please.', translationTr: 'Lütfen pencereyi kapat.', phoneticTip: '"window" → VİN-dov.', focusWord: 'window' },
     ],
     reading: {
       title: 'Art Time in Class',
@@ -194,6 +196,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp24-1', sentence: 'One, two, three, four, five.', translationTr: 'Bir, iki, üç, dört, beş.', phoneticTip: '"three" kelimesindeki "th" sesini yumuşak söyle.', focusWord: 'three' },
       { id: 'sp24-2', sentence: 'How many pencils are there?', translationTr: 'Kaç tane kalem var?', phoneticTip: '"many" → ME-ni.', focusWord: 'many' },
       { id: 'sp24-3', sentence: 'I am eight years old.', translationTr: 'Sekiz yaşındayım.', phoneticTip: '"eight" → EYT (gh okunmaz).', focusWord: 'eight' },
+      { id: 'sp24-4', sentence: 'There are six books on the desk.', translationTr: 'Sırada altı kitap var.', phoneticTip: '"desk" → DESK.', focusWord: 'desk' },
+      { id: 'sp24-5', sentence: 'Seven, eight, nine, ten!', translationTr: 'Yedi, sekiz, dokuz, on!', phoneticTip: '"eight" → EYT.', focusWord: 'eight' },
     ],
     reading: {
       title: 'Ten Little Stars',
@@ -308,6 +312,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp25-1', sentence: 'What color is it?', translationTr: 'Bu ne renk?', phoneticTip: '"color" → KA-lır.', focusWord: 'color' },
       { id: 'sp25-2', sentence: 'It is purple and pink.', translationTr: 'O mor ve pembe.', phoneticTip: '"purple" → PÖR-pıl.', focusWord: 'purple' },
       { id: 'sp25-3', sentence: 'I like yellow and green.', translationTr: 'Sarı ve yeşili severim.', phoneticTip: '"green" → GRİİN uzun okunur.', focusWord: 'green' },
+      { id: 'sp25-4', sentence: 'My school bag is blue.', translationTr: 'Okul çantam mavi.', phoneticTip: '"blue" → BLUU.', focusWord: 'blue' },
+      { id: 'sp25-5', sentence: 'The sun is bright orange.', translationTr: 'Güneş parlak turuncu.', phoneticTip: '"orange" → O-rınc.', focusWord: 'orange' },
     ],
     reading: {
       title: 'The Rainbow',
@@ -423,6 +429,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp26-1', sentence: 'Let’s play hide and seek.', translationTr: 'Hadi saklambaç oynayalım.', phoneticTip: '"hide" → HAYD.', focusWord: 'hide' },
       { id: 'sp26-2', sentence: 'Do you dance? Yes, I do!', translationTr: 'Dans eder misin? Evet, ederim!', phoneticTip: '"dance" → DENS.', focusWord: 'dance' },
       { id: 'sp26-3', sentence: 'Let’s swing and slide.', translationTr: 'Hadi sallanalım ve kayalım.', phoneticTip: '"slide" → SLAYD.', focusWord: 'slide' },
+      { id: 'sp26-4', sentence: 'Let’s jump rope together!', translationTr: 'Hadi birlikte ip atlayalım!', phoneticTip: '"rope" → ROP.', focusWord: 'rope' },
+      { id: 'sp26-5', sentence: 'Can you run fast?', translationTr: 'Hızlı koşabilir misin?', phoneticTip: '"fast" → FEST.', focusWord: 'fast' },
     ],
     reading: {
       title: 'At the Playground',
@@ -533,6 +541,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp27-1', sentence: 'This is my head.', translationTr: 'Bu benim başım.', phoneticTip: '"head" → HED.', focusWord: 'head' },
       { id: 'sp27-2', sentence: 'Touch your nose and ears.', translationTr: 'Burnuna ve kulaklarına dokun.', phoneticTip: '"touch" → TAÇ.', focusWord: 'touch' },
       { id: 'sp27-3', sentence: 'I have ten fingers.', translationTr: 'On parmağım var.', phoneticTip: '"fingers" → FİN-gırz.', focusWord: 'fingers' },
+      { id: 'sp27-4', sentence: 'Close your eyes, please.', translationTr: 'Lütfen gözlerini kapat.', phoneticTip: '"eyes" → AYZ.', focusWord: 'eyes' },
+      { id: 'sp27-5', sentence: 'Show me your hands.', translationTr: 'Bana ellerini göster.', phoneticTip: '"hands" → HENDZ.', focusWord: 'hands' },
     ],
     reading: {
       title: 'My Robot Toy',
@@ -643,6 +653,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp28-1', sentence: 'Where is the cat?', translationTr: 'Kedi nerede?', phoneticTip: '"where" → VER.', focusWord: 'where' },
       { id: 'sp28-2', sentence: 'The bird is in the tree.', translationTr: 'Kuş ağacın içinde.', phoneticTip: '"bird" → BÖRD.', focusWord: 'bird' },
       { id: 'sp28-3', sentence: 'My turtle is under the table.', translationTr: 'Kaplumbağam masanın altında.', phoneticTip: '"turtle" → TÖR-tıl.', focusWord: 'turtle' },
+      { id: 'sp28-4', sentence: 'The dog is on the chair.', translationTr: 'Köpek sandalyenin üstünde.', phoneticTip: '"chair" → ÇEIR.', focusWord: 'chair' },
+      { id: 'sp28-5', sentence: 'I have a cute rabbit.', translationTr: 'Sevimli bir tavşanım var.', phoneticTip: '"rabbit" → RE-bit.', focusWord: 'rabbit' },
     ],
     reading: {
       title: 'Where Is Buddy?',
@@ -753,6 +765,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp29-1', sentence: 'I like bananas and apples.', translationTr: 'Muz ve elmayı severim.', phoneticTip: '"bananas" → bı-NAA-nız.', focusWord: 'bananas' },
       { id: 'sp29-2', sentence: 'I don’t like lemons.', translationTr: 'Limon sevmem.', phoneticTip: '"don’t" → DONT.', focusWord: "don't" },
       { id: 'sp29-3', sentence: 'Eat the sweet watermelon.', translationTr: 'Tatlı karpuzu ye.', phoneticTip: '"watermelon" → VOO-tır-me-lın.', focusWord: 'watermelon' },
+      { id: 'sp29-4', sentence: 'Give me two peaches, please.', translationTr: 'Lütfen bana iki şeftali ver.', phoneticTip: '"peaches" → Pİİ-çız.', focusWord: 'peaches' },
+      { id: 'sp29-5', sentence: 'Cut the sweet orange.', translationTr: 'Tatlı portakalı kes.', phoneticTip: '"sweet" → SVİİT.', focusWord: 'sweet' },
     ],
     reading: {
       title: 'At the Fruit Market',
@@ -867,6 +881,8 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp210-1', sentence: 'Birds can fly, but fish can’t.', translationTr: 'Kuşlar uçabilir ama balıklar uçamaz.', phoneticTip: '"fly" → FLAY.', focusWord: 'fly' },
       { id: 'sp210-2', sentence: 'Can an elephant jump?', translationTr: 'Fil zıplayabilir mi?', phoneticTip: '"elephant" → E-lı-fınt.', focusWord: 'elephant' },
       { id: 'sp210-3', sentence: 'Ducks can swim.', translationTr: 'Ördekler yüzebilir.', phoneticTip: '"swim" → SVİM.', focusWord: 'swim' },
+      { id: 'sp210-4', sentence: 'Monkeys can climb trees.', translationTr: 'Maymunlar ağaçlara tırmanabilir.', phoneticTip: '"climb" kelimesinde "b" okunmaz: KLAYM.', focusWord: 'climb' },
+      { id: 'sp210-5', sentence: 'Lions are big and strong.', translationTr: 'Aslanlar büyük ve güçlüdür.', phoneticTip: '"strong" → STRONG.', focusWord: 'strong' },
     ],
     reading: {
       title: 'Amazing Animals',

@@ -88,6 +88,8 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       { id: 'sp71-1', sentence: 'What does your best friend look like?', translationTr: 'En iyi arkadaşın nasıl görünüyor?', phoneticTip: '"look like" iki kelimeyi akıcı birleştir.', focusWord: 'look' },
       { id: 'sp71-2', sentence: 'He is honest, generous, and punctual.', translationTr: 'O dürüst, cömert ve dakiktir.', phoneticTip: '"honest" başındaki "h" okunmaz: A-nıst!', focusWord: 'honest' },
       { id: 'sp71-3', sentence: 'My brother is more stubborn than me.', translationTr: 'Kardeşim benden daha inatçıdır.', phoneticTip: '"stubborn" → STA-bırn.', focusWord: 'stubborn' },
+      { id: 'sp71-4', sentence: 'She is slimmer and taller than her sister.', translationTr: 'O, kız kardeşinden daha zayıf ve uzun.', phoneticTip: '"slimmer" → SLİ-mır.', focusWord: 'slimmer' },
+      { id: 'sp71-5', sentence: 'What is your new classmate like?', translationTr: 'Yeni sınıf arkadaşının kişiliği nasıl?', phoneticTip: '"classmate" → KLES-meyt.', focusWord: 'classmate' },
     ],
     reading: {
       title: 'Two Sisters, Different Worlds',
@@ -199,6 +201,8 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       { id: 'sp72-1', sentence: 'How often do you play basketball?', translationTr: 'Ne sıklıkla basketbol oynarsın?', phoneticTip: '"often" kelimesinde "t" genellikle okunmaz: A-fın.', focusWord: 'often' },
       { id: 'sp72-2', sentence: 'Always wear a helmet to prevent injury.', translationTr: 'Sakatlığı önlemek için her zaman kask tak.', phoneticTip: '"injury" → İN-cı-ri.', focusWord: 'injury' },
       { id: 'sp72-3', sentence: 'The match ended in a draw.', translationTr: 'Maç berabere bitti.', phoneticTip: '"draw" → DROO.', focusWord: 'draw' },
+      { id: 'sp72-4', sentence: 'We go swimming twice a week.', translationTr: 'Haftada iki kez yüzmeye gideriz.', phoneticTip: '"twice" → TVAYS.', focusWord: 'twice' },
+      { id: 'sp72-5', sentence: 'Thousands of spectators cheered for our team.', translationTr: 'Binlerce seyirci takımımıza tezahürat yaptı.', phoneticTip: '"spectators" → spek-TEY-tırz.', focusWord: 'spectators' },
     ],
     reading: {
       title: 'Why Team Sports Matter',
@@ -322,6 +326,8 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       { id: 'sp81-1', sentence: 'True friends always back you up and keep secrets.', translationTr: 'Gerçek arkadaşlar seni hep destekler ve sır tutar.', phoneticTip: '"secrets" → Sİİ-krıts.', focusWord: 'secrets' },
       { id: 'sp81-2', sentence: 'I’d love to, but I have to study for my exam.', translationTr: 'Çok isterdim ama sınavıma çalışmak zorundayım.', phoneticTip: '"I’d love to" → ayd lav tu.', focusWord: 'exam' },
       { id: 'sp81-3', sentence: 'How about attending the book fair on Sunday?', translationTr: 'Pazar günü kitap fuarına katılmaya ne dersin?', phoneticTip: '"attending" → ı-TEN-ding.', focusWord: 'attending' },
+      { id: 'sp81-4', sentence: 'Would you like to join my slumber party?', translationTr: 'Pijama partime katılmak ister misin?', phoneticTip: '"slumber" → SLAM-bır.', focusWord: 'slumber' },
+      { id: 'sp81-5', sentence: 'Count me in! That sounds awesome.', translationTr: 'Beni de say! Kulağa harika geliyor.', phoneticTip: '"awesome" → O-sım.', focusWord: 'awesome' },
     ],
     reading: {
       title: 'What Makes a True Friend?',
@@ -496,6 +502,8 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       { id: 'sp82-1', sentence: 'To be honest, I find pop music ridiculous.', translationTr: 'Dürüst olmak gerekirse pop müziği saçma buluyorum.', phoneticTip: '"ridiculous" → ri-DİK-yu-lıs.', focusWord: 'ridiculous' },
       { id: 'sp82-2', sentence: 'I prefer camping in nature to staying indoors.', translationTr: 'Doğada kamp yapmayı içeride kalmaya tercih ederim.', phoneticTip: '"prefer" kelimesinde ikinci hece vurgulu: pri-FÖR.', focusWord: 'prefer' },
       { id: 'sp82-3', sentence: 'She is fond of listening to harmonic melodies.', translationTr: 'O uyumlu melodiler dinlemeye düşkündür.', phoneticTip: '"harmonic" → har-MA-nik.', focusWord: 'harmonic' },
+      { id: 'sp82-4', sentence: 'I can’t stand listening to loud heavy metal.', translationTr: 'Yüksek sesli heavy metal dinlemeye katlanamıyorum.', phoneticTip: '"unbearable / stand" → STEND.', focusWord: 'stand' },
+      { id: 'sp82-5', sentence: 'Let’s pitch our tent near the quiet lake.', translationTr: 'Sakin gölün kenarına çadırımızı kuralım.', phoneticTip: '"pitch" → PİÇ.', focusWord: 'pitch' },
     ],
     reading: {
       title: 'Teen Free-Time Preferences Survey',

@@ -87,6 +87,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp83-1', sentence: 'Preheat the oven and grease the baking tray.', translationTr: 'Fırını önceden ısıt ve fırın tepsisini yağla.', phoneticTip: '"knead" ve "knife" gibi kelimelerde baştaki "k" sessizdir; "preheat" → pri-HİİT.', focusWord: 'preheat' },
       { id: 'sp83-2', sentence: 'Whisk two eggs with a pinch of salt.', translationTr: 'İki yumurtayı bir tutam tuzla çırp.', phoneticTip: '"whisk" → VİSK.', focusWord: 'whisk' },
       { id: 'sp83-3', sentence: 'Drain the pasta using a strainer.', translationTr: 'Makarnayı süzgeç kullanarak süz.', phoneticTip: '"strainer" → STREY-nır.', focusWord: 'strainer' },
+      { id: 'sp83-4', sentence: 'First, peel and dice two ripe tomatoes.', translationTr: 'Önce iki olgun domatesi soy ve küp doğra.', phoneticTip: '"dice" → DAYS.', focusWord: 'dice' },
+      { id: 'sp83-5', sentence: 'I prefer steaming vegetables to frying them.', translationTr: 'Sebzeleri buharda pişirmeyi kızartmaya tercih ederim.', phoneticTip: '"steaming" → STİİ-ming.', focusWord: 'steaming' },
     ],
     reading: {
       title: 'Grandma’s Secret Cookie Recipe',
@@ -238,6 +240,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp84-1', sentence: 'Hold on a moment; I’ll put you through.', translationTr: 'Bir saniye bekleyin; sizi bağlıyorum.', phoneticTip: '"through" → TRUU.', focusWord: 'through' },
       { id: 'sp84-2', sentence: 'She is not available at the moment.', translationTr: 'Şu anda müsait değil.', phoneticTip: '"available" → ı-VEY-lı-bıl.', focusWord: 'available' },
       { id: 'sp84-3', sentence: 'Could you tell him to call me back?', translationTr: 'Ona beni geri aramasını söyler misiniz?', phoneticTip: '"back" kelimesini net vurgula.', focusWord: 'back' },
+      { id: 'sp84-4', sentence: 'Sorry, the line is engaged right now.', translationTr: 'Üzgünüm, hat şu anda meşgul.', phoneticTip: '"engaged" → in-GEYCD.', focusWord: 'engaged' },
+      { id: 'sp84-5', sentence: 'Would you like to leave a message?', translationTr: 'Mesaj bırakmak ister misiniz?', phoneticTip: '"message" → ME-sic.', focusWord: 'message' },
     ],
     reading: {
       title: 'How Teens Prefer to Communicate',
@@ -409,6 +413,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp85-1', sentence: 'What do you mean by a broken connection?', translationTr: 'Kopmuş bağlantı derken ne demek istiyorsun?', phoneticTip: '"connection" → kı-NEK-şın.', focusWord: 'connection' },
       { id: 'sp85-2', sentence: 'Confirm your email before you log in.', translationTr: 'Giriş yapmadan önce e-postanı onayla.', phoneticTip: '"confirm" → kın-FÖRM.', focusWord: 'confirm' },
       { id: 'sp85-3', sentence: 'Don’t trust unreliable search results.', translationTr: 'Güvenilmez arama sonuçlarına güvenme.', phoneticTip: '"unreliable" → an-ri-LAY-ı-bıl.', focusWord: 'unreliable' },
+      { id: 'sp85-4', sentence: 'Never open attachments from strangers.', translationTr: 'Yabancılardan gelen dosya eklerini asla açma.', phoneticTip: '"attachments" → ı-TEÇ-mınts.', focusWord: 'attachments' },
+      { id: 'sp85-5', sentence: 'Always log off on public computers.', translationTr: 'Ortak bilgisayarlarda her zaman çıkış yap.', phoneticTip: '"public" → PAB-lik.', focusWord: 'public' },
     ],
     reading: {
       title: 'Five Golden Rules for Safe Surfing',
@@ -577,6 +583,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp86-1', sentence: 'I’d rather go kayaking than skydiving.', translationTr: 'Gökyüzü dalışındansa kano yapmayı tercih ederim.', phoneticTip: '"kayaking" → KA-ya-king.', focusWord: 'kayaking' },
       { id: 'sp86-2', sentence: 'Paragliding over the sea is fascinating.', translationTr: 'Deniz üzerinde yamaç paraşütü yapmak büyüleyici.', phoneticTip: '"fascinating" → FE-si-ney-ting.', focusWord: 'fascinating' },
       { id: 'sp86-3', sentence: 'Check your safety gear before jumping.', translationTr: 'Atlamadan önce güvenlik donanımını kontrol et.', phoneticTip: '"gear" → GİIR.', focusWord: 'gear' },
+      { id: 'sp86-4', sentence: 'Extreme sports let you test your limits.', translationTr: 'Ekstrem sporlar sınırlarını zorlamanı sağlar.', phoneticTip: '"limits" → Lİ-mits.', focusWord: 'limits' },
+      { id: 'sp86-5', sentence: 'Rock climbing is challenging, yet unforgettable.', translationTr: 'Kaya tırmanışı zorlayıcı ama unutulmazdır.', phoneticTip: '"challenging" → ÇE-lın-cing.', focusWord: 'challenging' },
     ],
     reading: {
       title: 'Extreme Sports Hotspots in Türkiye',
@@ -737,6 +745,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp87-1', sentence: 'I have never tasted traditional local cuisine there.', translationTr: 'Orada hiç geleneksel yerel mutfağı tatmadım.', phoneticTip: '"cuisine" → kvi-ZİİN.', focusWord: 'cuisine' },
       { id: 'sp87-2', sentence: 'Accommodation is included in the tour price.', translationTr: 'Tur fiyatına konaklama dahildir.', phoneticTip: '"accommodation" → ı-ko-mı-DEY-şın.', focusWord: 'accommodation' },
       { id: 'sp87-3', sentence: 'I bought colorful souvenirs for my family.', translationTr: 'Ailem için renkli hediyelik eşyalar aldım.', phoneticTip: '"souvenirs" → su-vı-NİIRZ.', focusWord: 'souvenirs' },
+      { id: 'sp87-4', sentence: 'Have you ever visited the ancient ruins?', translationTr: 'Hiç antik kalıntıları ziyaret ettin mi?', phoneticTip: '"ancient" → EYN-şınt.', focusWord: 'ancient' },
+      { id: 'sp87-5', sentence: 'We stayed at an all-inclusive resort last July.', translationTr: 'Geçen temmuzda her şey dahil bir tatil köyünde kaldık.', phoneticTip: '"inclusive" → in-KLU-siv.', focusWord: 'inclusive' },
     ],
     reading: {
       title: 'Cappadocia: Land of Fairytales',
@@ -899,6 +909,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp88-1', sentence: 'I am in charge of taking out the garbage.', translationTr: 'Çöpü çıkarmaktan ben sorumluyum.', phoneticTip: '"garbage" → GAR-bic.', focusWord: 'garbage' },
       { id: 'sp88-2', sentence: 'Everyone must obey the house rules.', translationTr: 'Herkes ev kurallarına uymalıdır.', phoneticTip: '"obey" → o-BEY.', focusWord: 'obey' },
       { id: 'sp88-3', sentence: 'She is responsible for doing the laundry.', translationTr: 'Çamaşırları yıkamaktan o sorumlu.', phoneticTip: '"laundry" → LON-dri.', focusWord: 'laundry' },
+      { id: 'sp88-4', sentence: 'My dad mows the lawn every weekend.', translationTr: 'Babam her hafta sonu çimleri biçer.', phoneticTip: '"lawn" → LOON.', focusWord: 'lawn' },
+      { id: 'sp88-5', sentence: 'Don’t forget to empty the dishwasher.', translationTr: 'Bulaşık makinesini boşaltmayı unutma.', phoneticTip: '"dishwasher" → DİŞ-vo-şır.', focusWord: 'dishwasher' },
     ],
     reading: {
       title: 'Why Kids Should Help with Chores',
@@ -1064,6 +1076,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp89-1', sentence: 'Vaccination is one of the greatest achievements.', translationTr: 'Aşılama en büyük başarılardan biridir.', phoneticTip: '"achievement" → ı-ÇİİV-mınt.', focusWord: 'achievement' },
       { id: 'sp89-2', sentence: 'Scientists are conducting an experiment in the lab.', translationTr: 'Bilim insanları laboratuvarda deney yürütüyor.', phoneticTip: '"conducting" → kın-DAK-ting.', focusWord: 'conducting' },
       { id: 'sp89-3', sentence: 'Wear goggles before mixing the test tubes.', translationTr: 'Deney tüplerini karıştırmadan önce gözlük tak.', phoneticTip: '"goggles" → GA-gılz.', focusWord: 'goggles' },
+      { id: 'sp89-4', sentence: 'Alexander Fleming discovered penicillin in 1928.', translationTr: 'Alexander Fleming 1928’de penisilini keşfetti.', phoneticTip: '"penicillin" → pe-ni-Sİ-lin.', focusWord: 'penicillin' },
+      { id: 'sp89-5', sentence: 'Researchers are looking for a cure.', translationTr: 'Araştırmacılar bir çare arıyor.', phoneticTip: '"cure" → KYUUR.', focusWord: 'cure' },
     ],
     reading: {
       title: 'A Robot Helping in the Lab',
@@ -1223,6 +1237,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp810-1', sentence: 'We must take precautions against natural disasters.', translationTr: 'Doğal afetlere karşı önlem almalıyız.', phoneticTip: '"precautions" → pri-KO-şınz.', focusWord: 'precautions' },
       { id: 'sp810-2', sentence: 'Rescue teams reached the victims quickly.', translationTr: 'Kurtarma ekipleri afetzedelere hızla ulaştı.', phoneticTip: '"rescue" → RES-kyu.', focusWord: 'rescue' },
       { id: 'sp810-3', sentence: 'Deforestation increases the risk of landslides.', translationTr: 'Ormansızlaşma heyelan riskini artırır.', phoneticTip: '"landslides" → LEND-slaydz.', focusWord: 'landslides' },
+      { id: 'sp810-4', sentence: 'We should save water to prevent droughts.', translationTr: 'Kuraklığı önlemek için su tasarrufu yapmalıyız.', phoneticTip: '"droughts" → DRAUTS.', focusWord: 'droughts' },
+      { id: 'sp810-5', sentence: 'Always keep an emergency kit near the exit.', translationTr: 'Acil durum çantasını her zaman çıkışa yakın tut.', phoneticTip: '"emergency" → i-MÖR-cın-si.', focusWord: 'emergency' },
     ],
     reading: {
       title: 'Preparing an Earthquake Kit',

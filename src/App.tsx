@@ -6,6 +6,7 @@ import { Header } from '@/src/components/Header';
 import { HomeView } from '@/src/components/HomeView';
 import { RoadmapView } from '@/src/components/RoadmapView';
 import { UnitWorkspace } from '@/src/components/UnitWorkspace';
+import { GamesHubView } from '@/src/components/games/GamesHubView';
 import { OfflineIndicator } from '@/src/components/OfflineIndicator';
 import { LegalModal, type LegalPageId } from '@/src/components/LegalModal';
 import { CookieConsentBar } from '@/src/components/CookieConsentBar';
@@ -14,6 +15,7 @@ import { playTone } from '@/src/utils/soundFx';
 import {
   getBadgeById,
   loadProgress,
+  recordGameBonus,
   recordModuleComplete,
   resetAllProgress,
   toggleLearnedVocab,
@@ -21,6 +23,7 @@ import {
 
 type ViewState =
   | { kind: 'home' }
+  | { kind: 'games' }
   | { kind: 'roadmap'; grade: GradeLevel }
   | { kind: 'unit'; unitId: string; initialModule?: ModuleId };
 
@@ -52,6 +55,38 @@ export default function App() {
   const handleGoHome = useCallback(() => {
     setView({ kind: 'home' });
     scrollTop();
+  }, []);
+
+  const handleOpenGames = useCallback(() => {
+    setView({ kind: 'games' });
+    scrollTop();
+  }, []);
+
+  const handleCelebrate = useCallback(() => {
+    setConfettiKey((k) => k + 1);
+  }, []);
+
+  const handleAwardGameXp = useCallback((xp: number, gameTitle: string) => {
+    setProgress((prev) => {
+      const res = recordGameBonus(prev, xp);
+      if (res.newlyUnlockedBadges.length > 0) {
+        const badge = getBadgeById(res.newlyUnlockedBadges[0]);
+        setToast({
+          id: Date.now(),
+          kind: 'badge',
+          title: `Yeni Rozet: ${badge?.title || 'Başarı!'}`,
+          subtitle: `${gameTitle} · +${res.xpEarned} XP kazandın`,
+        });
+      } else {
+        setToast({
+          id: Date.now(),
+          kind: 'xp',
+          title: `${gameTitle}: +${res.xpEarned} XP`,
+          subtitle: `Toplam puanın ${res.nextProgress.xp} XP · Serin: ${res.nextProgress.streak} gün`,
+        });
+      }
+      return res.nextProgress;
+    });
   }, []);
 
   const handleSelectGrade = useCallback((grade: GradeLevel) => {
@@ -120,7 +155,9 @@ export default function App() {
 
       <Header
         progress={progress}
+        isGamesActive={view.kind === 'games'}
         onGoHome={handleGoHome}
+        onOpenGames={handleOpenGames}
         onSelectUnit={handleSelectUnit}
         onOpenBadges={() => setBadgesOpen(true)}
       />
@@ -131,6 +168,14 @@ export default function App() {
             progress={progress}
             onSelectGrade={handleSelectGrade}
             onSelectUnit={handleSelectUnit}
+          />
+        )}
+
+        {view.kind === 'games' && (
+          <GamesHubView
+            onBackHome={handleGoHome}
+            onCelebrate={handleCelebrate}
+            onAwardXp={handleAwardGameXp}
           />
         )}
 

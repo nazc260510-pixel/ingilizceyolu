@@ -89,6 +89,8 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       { id: 'sp51-1', sentence: 'My favorite class is English.', translationTr: 'En sevdiğim ders İngilizcedir.', phoneticTip: '"favorite" → FEYV-rıt (iki hece gibi akıcı).', focusWord: 'favorite' },
       { id: 'sp51-2', sentence: 'I speak two languages: Turkish and English.', translationTr: 'İki dil konuşurum: Türkçe ve İngilizce.', phoneticTip: '"languages" → LENG-vi-cız.', focusWord: 'languages' },
       { id: 'sp51-3', sentence: 'I am good at doing experiments.', translationTr: 'Deney yapmakta iyiyim.', phoneticTip: '"experiments" kelimesinde ikinci hece vurgulu: iks-PE-rı-mınts.', focusWord: 'experiments' },
+      { id: 'sp51-4', sentence: 'I love art and music lessons.', translationTr: 'Resim ve müzik derslerini çok severim.', phoneticTip: '"lessons" → LE-sınz.', focusWord: 'lessons' },
+      { id: 'sp51-5', sentence: 'We have double math on Mondays.', translationTr: 'Pazartesi günleri çift saat matematiğimiz var.', phoneticTip: '"double" → DA-bıl.', focusWord: 'double' },
     ],
     reading: {
       title: 'Meet Our Exchange Student',
@@ -212,6 +214,8 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       { id: 'sp52-1', sentence: 'Excuse me, where is the library?', translationTr: 'Affedersiniz, kütüphane nerede?', phoneticTip: '"library" → LAY-brı-ri.', focusWord: 'library' },
       { id: 'sp52-2', sentence: 'Go straight ahead and turn right.', translationTr: 'Düz gidin ve sağa dönün.', phoneticTip: '"straight" kelimesindeki "gh" harfleri okunmaz: STREYT.', focusWord: 'straight' },
       { id: 'sp52-3', sentence: 'The pharmacy is next to the bakery.', translationTr: 'Eczane fırının bitişiğindedir.', phoneticTip: '"pharmacy" → FAR-mı-si.', focusWord: 'pharmacy' },
+      { id: 'sp52-4', sentence: 'The bus stop is opposite the park.', translationTr: 'Otobüs durağı parkın karşısındadır.', phoneticTip: '"opposite" → A-pı-zit.', focusWord: 'opposite' },
+      { id: 'sp52-5', sentence: 'Turn left at the second corner.', translationTr: 'İkinci köşeden sola dön.', phoneticTip: '"corner" → KOR-nır.', focusWord: 'corner' },
     ],
     reading: {
       title: 'My Lovely Neighborhood',
@@ -329,6 +333,8 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       { id: 'sp61-1', sentence: 'I wake up at quarter past seven.', translationTr: 'Yediyi çeyrek geçe uyanırım.', phoneticTip: '"quarter" → KVOR-tır.', focusWord: 'quarter' },
       { id: 'sp61-2', sentence: 'He attends a traditional folk dance course.', translationTr: 'O geleneksel bir halk dansları kursuna katılır.', phoneticTip: '"traditional" → trı-Dİ-şı-nıl.', focusWord: 'traditional' },
       { id: 'sp61-3', sentence: 'Do you keep a diary every night?', translationTr: 'Her gece günlük tutar mısın?', phoneticTip: '"diary" → DAY-ı-ri.', focusWord: 'diary' },
+      { id: 'sp61-4', sentence: 'She runs errands for her parents on Saturdays.', translationTr: 'Cumartesileri ailesi için ayak işlerine koşar.', phoneticTip: '"errands" → E-rındz.', focusWord: 'errands' },
+      { id: 'sp61-5', sentence: 'I take a nap after coming home from school.', translationTr: 'Okuldan eve geldikten sonra şekerleme yaparım.', phoneticTip: '"nap" → NEP.', focusWord: 'nap' },
     ],
     reading: {
       title: 'A Busy Weekday',
@@ -449,6 +455,8 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       { id: 'sp62-1', sentence: 'Would you like some warm bagels?', translationTr: 'Biraz sıcak simit ister misin?', phoneticTip: '"bagels" → BEY-gılz.', focusWord: 'bagels' },
       { id: 'sp62-2', sentence: 'Milk and eggs are very nutritious.', translationTr: 'Süt ve yumurta çok besleyicidir.', phoneticTip: '"nutritious" → nyu-TRİ-şıs.', focusWord: 'nutritious' },
       { id: 'sp62-3', sentence: 'Sorry, the orange juice is all gone.', translationTr: 'Üzgünüm, portakal suyunun hepsi bitti.', phoneticTip: '"juice" → CUUS.', focusWord: 'juice' },
+      { id: 'sp62-4', sentence: 'Can I have some honey and butter, please?', translationTr: 'Biraz bal ve tereyağı alabilir miyim lütfen?', phoneticTip: '"honey" → HA-ni.', focusWord: 'honey' },
+      { id: 'sp62-5', sentence: 'Enjoy your meal! It looks delicious.', translationTr: 'Afiyet olsun! Çok lezzetli görünüyor.', phoneticTip: '"delicious" → di-Lİ-şıs.', focusWord: 'delicious' },
     ],
     reading: {
       title: 'Healthy Start to the Day',

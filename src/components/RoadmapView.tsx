@@ -13,6 +13,7 @@ import {
   getUnitsByGrade,
   isUnitReady,
 } from '@/src/data/curriculumData';
+import { UnitIllustration } from '@/src/components/illustrations/UnitIllustration';
 import type { GradeLevel, UserProgress } from '@/src/types/curriculum';
 import { MODULES } from '@/src/utils/audio';
 import { getGradeCompletionPercent, getUnitCompletionPercent } from '@/src/utils/storage';
@@ -144,26 +145,28 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit }: RoadmapVi
                       ready ? 'border-2' : 'border border-dashed opacity-85 hover:opacity-100'
                     }`}
                   >
-                    {/* Circular node */}
-                    <div
-                      className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-lg font-bold transition-transform group-hover:scale-105 ${
-                        isComplete
-                          ? 'text-white'
-                          : ready
-                          ? 'text-white'
-                          : 'bg-slate-100 text-slate-500'
-                      }`}
-                      style={{
-                        backgroundColor: ready ? gradeMeta.accentHex : undefined,
-                      }}
-                    >
-                      {isComplete ? (
-                        <Check className="h-6 w-6" />
-                      ) : ready ? (
-                        <span>{unit.unitNumber}</span>
-                      ) : (
-                        <Clock className="h-5 w-5" />
-                      )}
+                    {/* Illustrated topic node with compact unit badge */}
+                    <div className="relative h-14 w-14 shrink-0">
+                      <UnitIllustration
+                        unitId={unit.id}
+                        className="h-14 w-14 transition-transform duration-150 group-hover:scale-105"
+                      />
+                      <span
+                        className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white font-display text-[11px] font-bold shadow-xs ${
+                          ready ? 'text-white' : 'bg-slate-200 text-slate-600'
+                        }`}
+                        style={{
+                          backgroundColor: ready ? gradeMeta.accentHex : undefined,
+                        }}
+                      >
+                        {isComplete ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : ready ? (
+                          <span>{unit.unitNumber}</span>
+                        ) : (
+                          <Clock className="h-3 w-3" />
+                        )}
+                      </span>
                     </div>
 
                     <div className="min-w-0 flex-1">
@@ -209,22 +212,41 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit }: RoadmapVi
             const ready = isUnitReady(unit.id);
             const pct = getUnitCompletionPercent(progress, unit.id);
             const completedCount = Object.values(progress.units[unit.id]?.completedModules || {}).filter(Boolean).length;
+            const isComplete = pct === 100;
             return (
               <button
                 key={unit.id}
                 type="button"
                 onClick={() => onSelectUnit(unit.id)}
-                className={`flex flex-col rounded-2xl border bg-white p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${
+                className={`group flex flex-col rounded-2xl border bg-white p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${
                   ready ? gradeMeta.accentBorder : 'border-dashed border-slate-300 opacity-85 hover:opacity-100'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500 tabular-nums">
-                  <span>Ünite {unit.unitNumber}</span>
-                  <span>{ready ? `${completedCount}/${MODULES.length} modül · %${pct}` : 'Şablon hazır'}</span>
+                <div className="flex items-start gap-3.5">
+                  <div className="relative h-12 w-12 shrink-0">
+                    <UnitIllustration
+                      unitId={unit.id}
+                      className="h-12 w-12 transition-transform duration-150 group-hover:scale-105"
+                    />
+                    {isComplete && (
+                      <span
+                        className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white text-white shadow-xs"
+                        style={{ backgroundColor: gradeMeta.accentHex }}
+                      >
+                        <Check className="h-3 w-3" />
+                      </span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500 tabular-nums">
+                      <span>Ünite {unit.unitNumber}</span>
+                      <span>{ready ? `${completedCount}/${MODULES.length} modül · %${pct}` : 'Şablon hazır'}</span>
+                    </div>
+                    <h3 className="mt-1 truncate font-display text-xl font-bold text-slate-900">{unit.title}</h3>
+                    <div className="mt-0.5 truncate text-sm font-medium text-slate-600">{unit.titleTr}</div>
+                  </div>
                 </div>
-                <h3 className="mt-1.5 font-display text-xl font-bold text-slate-900">{unit.title}</h3>
-                <div className="mt-0.5 text-sm font-medium text-slate-600">{unit.titleTr}</div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500">{unit.topicFocus}</p>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-500">{unit.topicFocus}</p>
                 <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
                     className="h-full rounded-full transition-all duration-300"
