@@ -7,6 +7,8 @@ import { HomeView } from '@/src/components/HomeView';
 import { RoadmapView } from '@/src/components/RoadmapView';
 import { UnitWorkspace } from '@/src/components/UnitWorkspace';
 import { OfflineIndicator } from '@/src/components/OfflineIndicator';
+import { LegalModal, type LegalPageId } from '@/src/components/LegalModal';
+import { CookieConsentBar } from '@/src/components/CookieConsentBar';
 import type { GradeLevel, ModuleId, UserProgress } from '@/src/types/curriculum';
 import { playTone } from '@/src/utils/soundFx';
 import {
@@ -33,6 +35,7 @@ export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [view, setView] = useState<ViewState>({ kind: 'home' });
   const [badgesOpen, setBadgesOpen] = useState(false);
+  const [activeLegal, setActiveLegal] = useState<LegalPageId | null>(null);
   const [confettiKey, setConfettiKey] = useState(0);
   const [toast, setToast] = useState<ToastInfo | null>(null);
 
@@ -154,9 +157,44 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white py-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:px-6">
-          <div className="font-semibold text-slate-700">İngilizce Akademi</div>
-          <div>MEB 2–8. Sınıf İngilizce müfredatına uyumlu · İlerleme tarayıcında otomatik saklanır.</div>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-xs text-slate-500 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="font-semibold text-slate-700">İngilizce Akademi</div>
+            <div>MEB 2–8. Sınıf İngilizce müfredatına uyumlu · İlerleme tarayıcında otomatik saklanır.</div>
+          </div>
+          <nav
+            aria-label="Yasal bağlantılar"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 pt-3 text-xs text-slate-500"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveLegal('about')}
+              className="transition-colors hover:text-emerald-700 cursor-pointer"
+            >
+              Hakkımızda
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveLegal('privacy')}
+              className="transition-colors hover:text-emerald-700 cursor-pointer"
+            >
+              Gizlilik Politikası ve KVKK Aydınlatma Metni
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveLegal('terms')}
+              className="transition-colors hover:text-emerald-700 cursor-pointer"
+            >
+              Kullanım Koşulları ve Telif Hakları
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveLegal('contact')}
+              className="transition-colors hover:text-emerald-700 cursor-pointer"
+            >
+              İletişim
+            </button>
+          </nav>
         </div>
       </footer>
 
@@ -190,6 +228,12 @@ export default function App() {
           </div>
         </div>
       )}
+      <LegalModal
+        activePage={activeLegal}
+        onSelectPage={setActiveLegal}
+        onClose={() => setActiveLegal(null)}
+      />
+      <CookieConsentBar onOpenPrivacy={() => setActiveLegal('privacy')} />
       <OfflineIndicator />
     </div>
   );
