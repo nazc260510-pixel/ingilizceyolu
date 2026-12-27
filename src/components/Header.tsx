@@ -62,7 +62,7 @@ export function Header({
             onClick={onGoHome}
             className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 lg:hidden cursor-pointer"
           >
-            <BrandLogo className="h-8 w-8 shrink-0 shadow-xs rounded-[8px] transition-transform duration-150 group-hover:scale-105" />
+            <BrandLogo className="h-9 w-9 shrink-0 shadow-xs rounded-xl transition-transform duration-150 group-hover:scale-105" />
             <span className="hidden min-[380px]:inline">
               İngilizce <span className="text-emerald-600">Akademi</span>
             </span>

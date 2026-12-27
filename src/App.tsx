@@ -474,7 +474,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] text-slate-900 flex">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex">
       <ConfettiCanvas triggerKey={confettiKey} />
 
       <Sidebar
@@ -612,7 +612,7 @@ export default function App() {
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 text-xs text-slate-500 sm:px-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3">
-                <BrandLogo className="h-9 w-9 shrink-0 rounded-[9px] shadow-xs" />
+                <BrandLogo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
                 <div>
                   <div className="font-display text-sm font-bold tracking-tight text-slate-900">
                     İngilizce <span className="text-emerald-600">Akademi</span>
@@ -644,9 +644,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleOpenContact}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  className="transition-colors hover:text-[#0F766E] cursor-pointer"
                 >
-                  İletişim
+                  Özel Ders &amp; İletişim
                 </button>
               </nav>
             </div>

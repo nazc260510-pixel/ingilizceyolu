@@ -119,7 +119,7 @@ export function Sidebar({
               onClick={() => handleNavClick(onGoHome)}
               className="flex min-w-0 items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white hover:opacity-90 cursor-pointer"
             >
-              <BrandLogo className="h-9 w-9 shrink-0 rounded-[9px] shadow-xs" />
+              <BrandLogo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
               <span className="truncate">
                 İngilizce <span className="text-emerald-400">Akademi</span>
               </span>
