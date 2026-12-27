@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, Flame, Gamepad2, Search, Volume2, X, Zap } from 'lucide-react';
+import { Award, Flame, Menu, Search, Volume2, X, Zap } from 'lucide-react';
 import { searchCurriculum, type SearchResultItem } from '@/src/data/curriculumData';
 import type { ModuleId, UserProgress } from '@/src/types/curriculum';
 import { speakEnglish } from '@/src/utils/audio';
@@ -8,18 +8,16 @@ import { BrandLogo } from '@/src/components/BrandLogo';
 
 interface HeaderProps {
   progress: UserProgress;
-  isGamesActive?: boolean;
   onGoHome: () => void;
-  onOpenGames: () => void;
+  onOpenMobileMenu: () => void;
   onSelectUnit: (unitId: string, initialModule?: ModuleId) => void;
   onOpenBadges: () => void;
 }
 
 export function Header({
   progress,
-  isGamesActive = false,
   onGoHome,
-  onOpenGames,
+  onOpenMobileMenu,
   onSelectUnit,
   onOpenBadges,
 }: HeaderProps) {
@@ -47,40 +45,29 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:gap-8">
-        {/* Zone 1: Brand icon + wordmark */}
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="group flex items-center gap-2 font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <BrandLogo className="h-9 w-9 shrink-0 shadow-xs rounded-[9px] transition-transform duration-150 group-hover:scale-105" />
-          <span className="hidden min-[380px]:inline">
-            İngilizce <span className="text-emerald-600">Akademi</span>
-          </span>
-        </button>
-
-        {/* Primary nav tab: Games (Oyunlar) */}
-        <nav aria-label="Ana menü" className="hidden sm:flex items-center shrink-0">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:gap-6">
+        {/* Zone 1: Mobile Hamburger + Brand (desktop shows brand in sidebar) */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={onOpenGames}
-            className={`relative flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              isGamesActive
-                ? 'text-emerald-700'
-                : 'text-slate-600 hover:text-emerald-700'
-            }`}
+            onClick={onOpenMobileMenu}
+            aria-label="Menüyü aç"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden cursor-pointer"
           >
-            <Gamepad2 className="h-4 w-4 shrink-0" />
-            <span>Games (Oyunlar)</span>
-            {isGamesActive && (
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0.5 left-2.5 right-2.5 h-0.5 rounded-full bg-emerald-600"
-              />
-            )}
+            <Menu className="h-5 w-5" />
           </button>
-        </nav>
+
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 lg:hidden cursor-pointer"
+          >
+            <BrandLogo className="h-8 w-8 shrink-0 shadow-xs rounded-[8px] transition-transform duration-150 group-hover:scale-105" />
+            <span className="hidden min-[380px]:inline">
+              İngilizce <span className="text-emerald-600">Akademi</span>
+            </span>
+          </button>
+        </div>
 
         {/* Zone 2: Quick curriculum & vocabulary search */}
         <div ref={searchWrapRef} className="relative hidden flex-1 max-w-md md:block">
@@ -155,20 +142,6 @@ export function Header({
 
         {/* Zone 3: Gamification summary & badges trigger */}
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenGames}
-            aria-label="Games (Oyunlar)"
-            className={`sm:hidden flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              isGamesActive
-                ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <Gamepad2 className="h-4 w-4 text-emerald-600" />
-            <span>Oyun</span>
-          </button>
-
           <div
             title="Toplam Puan (XP)"
             className="hidden min-[430px]:flex items-center gap-1 text-sm font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0"

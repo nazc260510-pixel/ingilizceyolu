@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  ClipboardCheck,
   Clock,
   LayoutGrid,
   Play,
@@ -13,6 +14,7 @@ import {
   getUnitsByGrade,
   isUnitReady,
 } from '@/src/data/curriculumData';
+import { hasUnitQuiz } from '@/src/data/unitQuizData';
 import { UnitIllustration } from '@/src/components/illustrations/UnitIllustration';
 import type { GradeLevel, UserProgress } from '@/src/types/curriculum';
 import { MODULES } from '@/src/utils/audio';
@@ -23,9 +25,10 @@ interface RoadmapViewProps {
   progress: UserProgress;
   onBack: () => void;
   onSelectUnit: (unitId: string) => void;
+  onStartUnitTest: (grade: GradeLevel, unitNumber: number) => void;
 }
 
-export function RoadmapView({ grade, progress, onBack, onSelectUnit }: RoadmapViewProps) {
+export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnitTest }: RoadmapViewProps) {
   const [viewMode, setViewMode] = useState<'path' | 'list'>('path');
   const gradeMeta = getGradeMeta(grade);
   const units = getUnitsByGrade(grade);
@@ -132,75 +135,99 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit }: RoadmapVi
                 )}
 
                 <div
-                  className="relative z-10 flex w-full max-w-md items-center gap-4 transition-transform duration-200 sm:w-auto sm:min-w-[380px] sm:translate-x-(--node-offset)"
+                  className="relative z-10 flex w-full max-w-md flex-col gap-2 transition-transform duration-200 sm:w-auto sm:min-w-[380px] sm:translate-x-(--node-offset)"
                   style={{ '--node-offset': `${offset}px` } as React.CSSProperties}
                 >
-                  <button
-                    type="button"
-                    onClick={() => onSelectUnit(unit.id)}
+                  <div
                     style={{
                       borderColor: ready ? gradeMeta.accentHex : '#CBD5E1',
                     }}
-                    className={`group flex w-full items-center gap-4 rounded-2xl border bg-white p-4 text-left shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${
+                    className={`rounded-2xl border bg-white p-4 shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
                       ready ? 'border-2' : 'border border-dashed opacity-85 hover:opacity-100'
                     }`}
                   >
-                    {/* Illustrated topic node with compact unit badge */}
-                    <div className="relative h-14 w-14 shrink-0">
-                      <UnitIllustration
-                        unitId={unit.id}
-                        className="h-14 w-14 transition-transform duration-150 group-hover:scale-105"
-                      />
-                      <span
-                        className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white font-display text-[11px] font-bold shadow-xs ${
-                          ready ? 'text-white' : 'bg-slate-200 text-slate-600'
-                        }`}
-                        style={{
-                          backgroundColor: ready ? gradeMeta.accentHex : undefined,
-                        }}
-                      >
-                        {isComplete ? (
-                          <Check className="h-3.5 w-3.5" />
-                        ) : ready ? (
-                          <span>{unit.unitNumber}</span>
-                        ) : (
-                          <Clock className="h-3 w-3" />
-                        )}
-                      </span>
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-slate-500 tabular-nums">
-                          Ünite {unit.unitNumber} · {ready ? `${completedCount}/${MODULES.length} modül` : 'Şablon hazır'}
-                        </span>
-                        <span className="text-xs font-bold text-slate-800 tabular-nums">
-                          {ready ? `%${pct}` : 'Yakında'}
+                    <button
+                      type="button"
+                      onClick={() => onSelectUnit(unit.id)}
+                      className="group flex w-full items-center gap-4 text-left cursor-pointer"
+                    >
+                      {/* Illustrated topic node with compact unit badge */}
+                      <div className="relative h-14 w-14 shrink-0">
+                        <UnitIllustration
+                          unitId={unit.id}
+                          className="h-14 w-14 transition-transform duration-150 group-hover:scale-105"
+                        />
+                        <span
+                          className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white font-display text-[11px] font-bold shadow-xs ${
+                            ready ? 'text-white' : 'bg-slate-200 text-slate-600'
+                          }`}
+                          style={{
+                            backgroundColor: ready ? gradeMeta.accentHex : undefined,
+                          }}
+                        >
+                          {isComplete ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : ready ? (
+                            <span>{unit.unitNumber}</span>
+                          ) : (
+                            <Clock className="h-3 w-3" />
+                          )}
                         </span>
                       </div>
-                      <h3 className="mt-0.5 truncate font-display text-lg font-bold text-slate-900">
-                        {unit.title}
-                      </h3>
-                      <p className="truncate text-xs text-slate-600">{unit.titleTr} — {unit.topicFocus}</p>
 
-                      {ready && (
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className="h-full rounded-full transition-all duration-300"
-                            style={{ width: `${pct}%`, backgroundColor: gradeMeta.accentHex }}
-                          />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                            Ünite {unit.unitNumber} · {ready ? `${completedCount}/${MODULES.length} modül` : 'Şablon hazır'}
+                          </span>
+                          <span className="text-xs font-bold text-slate-800 tabular-nums">
+                            {ready ? `%${pct}` : 'Yakında'}
+                          </span>
                         </div>
-                      )}
-                    </div>
+                        <h3 className="mt-0.5 truncate font-display text-lg font-bold text-slate-900">
+                          {unit.title}
+                        </h3>
+                        <p className="truncate text-xs text-slate-600">{unit.titleTr} — {unit.topicFocus}</p>
 
-                    <div className="shrink-0 text-slate-400 transition-colors group-hover:text-slate-700">
-                      {isComplete ? (
-                        <Star className="h-5 w-5 fill-amber-400 text-amber-500" />
-                      ) : ready ? (
-                        <Play className="h-4 w-4 fill-current" style={{ color: gradeMeta.accentHex }} />
-                      ) : null}
+                        {ready && (
+                          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div
+                              className="h-full rounded-full transition-all duration-300"
+                              style={{ width: `${pct}%`, backgroundColor: gradeMeta.accentHex }}
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="shrink-0 text-slate-400 transition-colors group-hover:text-slate-700">
+                        {isComplete ? (
+                          <Star className="h-5 w-5 fill-amber-400 text-amber-500" />
+                        ) : ready ? (
+                          <Play className="h-4 w-4 fill-current" style={{ color: gradeMeta.accentHex }} />
+                        ) : null}
+                      </div>
+                    </button>
+
+                    <div className="mt-3 flex items-center justify-end border-t border-slate-100 pt-2.5">
+                      <button
+                        type="button"
+                        onClick={() => onStartUnitTest(grade, unit.unitNumber)}
+                        style={
+                          hasUnitQuiz(grade, unit.unitNumber)
+                            ? { backgroundColor: gradeMeta.accentHex }
+                            : undefined
+                        }
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                          hasUnitQuiz(grade, unit.unitNumber)
+                            ? 'text-white shadow-xs hover:opacity-90'
+                            : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        <ClipboardCheck className="h-3.5 w-3.5" />
+                        Ünite Testini Çöz
+                      </button>
                     </div>
-                  </button>
+                  </div>
                 </div>
               </div>
             );
@@ -213,50 +240,74 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit }: RoadmapVi
             const pct = getUnitCompletionPercent(progress, unit.id);
             const completedCount = Object.values(progress.units[unit.id]?.completedModules || {}).filter(Boolean).length;
             const isComplete = pct === 100;
+            const quizAvailable = hasUnitQuiz(grade, unit.unitNumber);
             return (
-              <button
+              <div
                 key={unit.id}
-                type="button"
-                onClick={() => onSelectUnit(unit.id)}
-                className={`group flex flex-col rounded-2xl border bg-white p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${
+                className={`flex flex-col rounded-2xl border bg-white p-5 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md ${
                   ready ? gradeMeta.accentBorder : 'border-dashed border-slate-300 opacity-85 hover:opacity-100'
                 }`}
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="relative h-12 w-12 shrink-0">
-                    <UnitIllustration
-                      unitId={unit.id}
-                      className="h-12 w-12 transition-transform duration-150 group-hover:scale-105"
-                    />
-                    {isComplete && (
-                      <span
-                        className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white text-white shadow-xs"
-                        style={{ backgroundColor: gradeMeta.accentHex }}
-                      >
-                        <Check className="h-3 w-3" />
-                      </span>
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500 tabular-nums">
-                      <span>Ünite {unit.unitNumber}</span>
-                      <span>{ready ? `${completedCount}/${MODULES.length} modül · %${pct}` : 'Şablon hazır'}</span>
+                <button
+                  type="button"
+                  onClick={() => onSelectUnit(unit.id)}
+                  className="group flex flex-1 flex-col text-left cursor-pointer"
+                >
+                  <div className="flex w-full items-start gap-3.5">
+                    <div className="relative h-12 w-12 shrink-0">
+                      <UnitIllustration
+                        unitId={unit.id}
+                        className="h-12 w-12 transition-transform duration-150 group-hover:scale-105"
+                      />
+                      {isComplete && (
+                        <span
+                          className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white text-white shadow-xs"
+                          style={{ backgroundColor: gradeMeta.accentHex }}
+                        >
+                          <Check className="h-3 w-3" />
+                        </span>
+                      )}
                     </div>
-                    <h3 className="mt-1 truncate font-display text-xl font-bold text-slate-900">{unit.title}</h3>
-                    <div className="mt-0.5 truncate text-sm font-medium text-slate-600">{unit.titleTr}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500 tabular-nums">
+                        <span>Ünite {unit.unitNumber}</span>
+                        <span>{ready ? `${completedCount}/${MODULES.length} modül · %${pct}` : 'Şablon hazır'}</span>
+                      </div>
+                      <h3 className="mt-1 truncate font-display text-xl font-bold text-slate-900">{unit.title}</h3>
+                      <div className="mt-0.5 truncate text-sm font-medium text-slate-600">{unit.titleTr}</div>
+                    </div>
                   </div>
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-500">{unit.topicFocus}</p>
+                  <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${pct}%`,
+                        backgroundColor: ready ? gradeMeta.accentHex : '#CBD5E1',
+                      }}
+                    />
+                  </div>
+                </button>
+
+                <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <span className="text-[11px] font-medium text-slate-500">
+                    {quizAvailable ? '5 soruluk yeni test hazır' : 'Test hazırlanıyor'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onStartUnitTest(grade, unit.unitNumber)}
+                    style={quizAvailable ? { backgroundColor: gradeMeta.accentHex } : undefined}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                      quizAvailable
+                        ? 'text-white shadow-xs hover:opacity-90'
+                        : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                    }`}
+                  >
+                    <ClipboardCheck className="h-3.5 w-3.5" />
+                    Ünite Testini Çöz
+                  </button>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-500">{unit.topicFocus}</p>
-                <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full transition-all duration-300"
-                    style={{
-                      width: `${pct}%`,
-                      backgroundColor: ready ? gradeMeta.accentHex : '#CBD5E1',
-                    }}
-                  />
-                </div>
-              </button>
+              </div>
             );
           })}
         </div>

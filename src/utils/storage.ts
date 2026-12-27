@@ -162,12 +162,22 @@ export function recordModuleComplete(
   };
 
   const { updated, newlyUnlocked } = evaluateNewBadges(nextBase);
-  saveProgress(updated);
+  const finalUnlocked = new Set(updated.unlockedBadges);
+  const extraGranted: string[] = [];
+  if (moduleId === 'quiz' && (options?.quizScore ?? 0) === 100 && !finalUnlocked.has('perfect-score')) {
+    finalUnlocked.add('perfect-score');
+    extraGranted.push('perfect-score');
+  }
+  const finalProgress: UserProgress =
+    extraGranted.length > 0
+      ? { ...updated, unlockedBadges: Array.from(finalUnlocked) }
+      : updated;
+  saveProgress(finalProgress);
 
   return {
-    nextProgress: updated,
+    nextProgress: finalProgress,
     xpEarned,
-    newlyUnlockedBadges: newlyUnlocked,
+    newlyUnlockedBadges: [...newlyUnlocked, ...extraGranted],
     alreadyCompleted,
   };
 }
@@ -256,5 +266,54 @@ export function recordGameBonus(current: UserProgress, xpDelta: number): GameBon
     xpEarned: safeXp,
     newlyUnlockedBadges: newlyUnlocked,
   };
+}
+
+/**
+ * Unlocks one or more custom badge IDs immediately and persists progress.
+ */
+export function grantBadges(
+  current: UserProgress,
+  badgeIds: string[],
+  xpBonus = 0
+): { nextProgress: UserProgress; newlyUnlocked: string[] } {
+  const withStreak = xpBonus > 0 ? touchStreak(current) : current;
+  const set = new Set(withStreak.unlockedBadges);
+  const newlyUnlocked: string[] = [];
+  for (const id of badgeIds) {
+    if (!set.has(id)) {
+      set.add(id);
+      newlyUnlocked.push(id);
+    }
+  }
+  const nextBase: UserProgress = {
+    ...withStreak,
+    xp: withStreak.xp + Math.max(0, Math.round(xpBonus)),
+    unlockedBadges: Array.from(set),
+  };
+  const { updated, newlyUnlocked: autoUnlocked } = evaluateNewBadges(nextBase);
+  saveProgress(updated);
+  return {
+    nextProgress: updated,
+    newlyUnlocked: [...newlyUnlocked, ...autoUnlocked],
+  };
+}
+
+/**
+ * Touches daily streak when the student solves a question and checks streak-3 badge.
+ */
+export function recordDailyActivity(current: UserProgress): {
+  nextProgress: UserProgress;
+  newlyUnlocked: string[];
+} {
+  const withStreak = touchStreak(current);
+  const { updated, newlyUnlocked } = evaluateNewBadges(withStreak);
+  if (
+    updated.streak !== current.streak ||
+    updated.lastActiveDate !== current.lastActiveDate ||
+    newlyUnlocked.length > 0
+  ) {
+    saveProgress(updated);
+  }
+  return { nextProgress: updated, newlyUnlocked };
 }
 

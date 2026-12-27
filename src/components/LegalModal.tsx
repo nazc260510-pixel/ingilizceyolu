@@ -201,25 +201,22 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     icon: Mail,
     sections: [
       {
-        heading: 'Bizimle İletişime Geçin',
+        heading: 'Birebir Özel Ders ve Randevu',
         paragraphs: [
-          'Ders içerikleriyle ilgili önerileriniz, teknik hata bildirimleriniz, telif hakkı bildirimleriniz veya 6698 sayılı KVKK kapsamındaki bilgi talepleriniz için aşağıdaki iletişim formunu doldurarak bize ulaşabilirsiniz. Mesajlara genellikle 2–3 iş günü içerisinde geri dönüş yapılır.',
-        ],
-      },
-      {
-        heading: 'Çocuklar ve Veliler İçin Not',
-        paragraphs: [
-          '18 yaş altındaki öğrencilerin bizimle iletişime geçmeden önce ebeveynlerinden veya öğretmenlerinden onay alması önerilir. Güvenliğiniz için mesajlarınızda parola, kimlik numarası veya hassas kişisel bilgiler paylaşmayınız.',
+          'İlkokul 2. sınıftan ortaokul 8. sınıfa kadar tüm kademelerde MEB müfredatına uyumlu okul takviyesi, kelime ve gramer gelişimi, konuşma pratiği ve 8. sınıf LGS hazırlık süreçleri için birebir İngilizce özel ders veriyorum. Öğrencinizin seviyesine özel bir ders programı oluşturmak, müsaitlik durumunu öğrenmek ve randevu almak için aşağıdaki alandan bana doğrudan mesaj gönderebilirsiniz.',
         ],
       },
     ],
   },
 ];
 
+export const CONTACT_TITLE = 'Birebir Özel Ders ve Randevu';
+export const CONTACT_DESCRIPTION =
+  'İlkokul 2. sınıftan ortaokul 8. sınıfa kadar tüm kademelerde MEB müfredatına uyumlu okul takviyesi, kelime ve gramer gelişimi, konuşma pratiği ve 8. sınıf LGS hazırlık süreçleri için birebir İngilizce özel ders veriyorum. Öğrencinizin seviyesine özel bir ders programı oluşturmak, müsaitlik durumunu öğrenmek ve randevu almak için aşağıdaki alandan bana doğrudan mesaj gönderebilirsiniz.';
+
 const WEB3FORMS_ACCESS_KEY = '65017d09-3e85-42a0-966a-bcb18d9d9b08';
 
-function ContactForm() {
-  const [name, setName] = useState('');
+export function ContactForm() {
   const [message, setMessage] = useState('');
   const [botcheck, setBotcheck] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -230,15 +227,15 @@ function ContactForm() {
     e.preventDefault();
     setErrorMsg('');
 
-    const cleanName = name.trim();
     const cleanMessage = message.trim();
 
-    if (!cleanName || !cleanMessage) {
+    if (!cleanMessage) {
       setStatus('error');
-      setErrorMsg('Lütfen Adınız ve Mesajınız / Öneriniz alanlarını doldurun.');
+      setErrorMsg('Lütfen göndermeden önce mesajınızı yazınız.');
       return;
     }
 
+    // Görünmez bot koruması (honeypot)
     if (botcheck) {
       return;
     }
@@ -255,9 +252,8 @@ function ContactForm() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: 'İngilizce Akademi — İletişim Formu Mesajı',
+          subject: 'İngilizce Akademi — Birebir Özel Ders ve Randevu Talebi',
           from_name: 'İngilizce Akademi',
-          name: cleanName,
           message: cleanMessage,
           botcheck: false,
         }),
@@ -267,11 +263,10 @@ function ContactForm() {
 
       if (response.ok && result.success) {
         setStatus('success');
-        setName('');
         setMessage('');
       } else {
         setStatus('error');
-        setErrorMsg('Mesaj gönderilirken bir sorun oluştu. Lütfen kısa süre sonra tekrar deneyin.');
+        setErrorMsg('Talebiniz gönderilirken bir sorun oluştu. Lütfen kısa süre sonra tekrar deneyin.');
       }
     } catch {
       setStatus('error');
@@ -281,104 +276,100 @@ function ContactForm() {
     }
   };
 
-  if (status === 'success') {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="animate-pop rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center"
-      >
-        <div className="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white">
-          <CheckCircle2 className="h-6 w-6" />
-        </div>
-        <div className="font-display text-base font-bold text-emerald-900">
-          Mesajınız başarıyla iletildi
-        </div>
-        <p className="mt-1 text-xs text-emerald-800">
-          Geri bildiriminiz için teşekkür ederiz. En kısa sürede dönüş yapılacaktır.
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus('idle')}
-          className="btn-tactile mt-4 inline-flex items-center justify-center rounded-xl border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100/60 cursor-pointer"
-        >
-          Yeni Mesaj Gönder
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5" noValidate>
-      <input
-        type="checkbox"
-        name="botcheck"
-        checked={botcheck}
-        onChange={(e) => setBotcheck(e.target.checked)}
-        className="hidden"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-      />
-
-      <div>
-        <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold text-slate-700">
-          Adınız
-        </label>
-        <input
-          id="contact-name"
-          name="name"
-          type="text"
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Adınız"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold text-slate-700">
-          Mesajınız / Öneriniz
-        </label>
-        <textarea
-          id="contact-message"
-          name="message"
-          rows={4}
-          required
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="Mesajınızı veya önerinizi buraya yazabilirsiniz..."
-          className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
-        />
-      </div>
-
-      {status === 'error' && errorMsg && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-          {errorMsg}
+    <div className="space-y-3">
+      {status === 'success' && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="animate-pop flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900"
+        >
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <CheckCircle2 className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1 pt-0.5">
+            <p className="font-display text-sm font-bold leading-snug text-emerald-900 sm:text-base">
+              Randevu talebiniz alınmıştır, en kısa sürede dönüş yapılacaktır.
+            </p>
+          </div>
         </div>
       )}
 
-      <div className="flex justify-end">
-        <button
-          type="submit"
-          disabled={submitting}
-          className="btn-tactile inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60 cursor-pointer sm:w-auto"
-        >
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Gönderiliyor...</span>
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" />
-              <span>Mesajı Gönder</span>
-            </>
-          )}
-        </button>
-      </div>
-    </form>
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5"
+        noValidate
+      >
+        <input
+          type="checkbox"
+          name="botcheck"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+
+        <div>
+          <label
+            htmlFor="contact-message"
+            className="mb-1.5 block text-xs font-semibold text-slate-700"
+          >
+            Mesajınız
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={5}
+            required
+            value={message}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              if (status === 'error') {
+                setStatus('idle');
+                setErrorMsg('');
+              }
+            }}
+            placeholder="Lütfen mesajınızda adınızı soyadınızı, öğrencinin kaçıncı sınıf olduğunu (2-8. sınıf), ders amacını (okul takviye, LGS vb.), uygun gün/saat aralıklarını ve size dönüş yapabileceğim iletişim tercihini belirtiniz."
+            className="w-full resize-y min-h-[132px] rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
+          />
+        </div>
+
+        {status === 'error' && errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn-tactile inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-60 cursor-pointer sm:w-auto"
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Gönderiliyor...</span>
+              </>
+            ) : (
+              <>
+                <Send className="h-4 w-4" />
+                <span>Randevu Talebi Gönder</span>
+              </>
+            )}
+          </button>
+        </div>
+      </form>
+
+      <p className="px-1 text-xs leading-relaxed text-slate-500">
+        Gizliliğiniz ve güvenliğiniz için kişisel bilgileriniz sitede kayıt altına alınmaz ve veri tabanında depolanmaz; yalnızca mesaj olarak tarafıma iletilir.
+      </p>
+    </div>
   );
 }
 
@@ -493,7 +484,7 @@ export function LegalModal({
                     </button>
                   </div>
                 )}
-              {doc.id === 'contact' && section.heading === 'Bizimle İletişime Geçin' && (
+              {doc.id === 'contact' && section.heading === 'Birebir Özel Ders ve Randevu' && (
                 <div className="pt-2">
                   <ContactForm />
                 </div>

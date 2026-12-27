@@ -79,9 +79,37 @@ export const BADGES: BadgeDefinition[] = [
   {
     id: 'first-step',
     title: 'İlk Adım',
-    description: 'İlk öğrenme etkinliğini tamamladın.',
+    description: 'İlk testini veya öğrenme etkinliğini tamamladın.',
     accent: 'emerald',
     icon: 'star',
+  },
+  {
+    id: 'perfect-score',
+    title: 'Tam İsabet',
+    description: 'Herhangi bir testte 10/10 yaparak tam başarı sağladın.',
+    accent: 'amber',
+    icon: 'trophy',
+  },
+  {
+    id: 'mistake-hunter',
+    title: 'Hata Avcısı',
+    description: 'Hata Defterim’deki 5 soruyu doğru çözerek temizledin.',
+    accent: 'rose',
+    icon: 'target',
+  },
+  {
+    id: 'lgs-candidate',
+    title: 'LGS Adayı',
+    description: 'Bir LGS Mini Deneme Sınavını başarıyla tamamladın.',
+    accent: 'indigo',
+    icon: 'award',
+  },
+  {
+    id: 'streak-3',
+    title: 'İstikrarlı Öğrenci',
+    description: '3 gün üst üste siteye girip soru çözdün.',
+    accent: 'orange',
+    icon: 'flame',
   },
   {
     id: 'xp-100',
@@ -106,13 +134,6 @@ export const BADGES: BadgeDefinition[] = [
     xpThreshold: 700,
     accent: 'amber',
     icon: 'trophy',
-  },
-  {
-    id: 'streak-3',
-    title: '3 Günlük Seri',
-    description: 'Üst üste 3 gün pratik yaptın.',
-    accent: 'orange',
-    icon: 'flame',
   },
   {
     id: 'matching-pro',

@@ -39,6 +39,7 @@ interface UnitWorkspaceProps {
   progress: UserProgress;
   onBackToRoadmap: (grade: ReturnType<typeof getGradeMeta>['grade']) => void;
   onOpenUnit: (unitId: string) => void;
+  onStartUnitTest: (grade: ReturnType<typeof getGradeMeta>['grade'], unitNumber: number) => void;
   onCompleteModule: (
     unitId: string,
     moduleId: ModuleId,
@@ -67,6 +68,7 @@ export function UnitWorkspace({
   progress,
   onBackToRoadmap,
   onOpenUnit,
+  onStartUnitTest,
   onCompleteModule,
   onToggleLearnedVocab,
 }: UnitWorkspaceProps) {
@@ -134,6 +136,18 @@ export function UnitWorkspace({
             ))}
           </div>
 
+          <div className="mt-6">
+            <button
+              type="button"
+              onClick={() => onStartUnitTest(unitMeta.grade, unitMeta.unitNumber)}
+              style={{ backgroundColor: gradeMeta.accentHex }}
+              className="btn-tactile inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-xs hover:opacity-90 cursor-pointer"
+            >
+              <ClipboardCheck className="h-4 w-4" />
+              Ünite Testini Çöz
+            </button>
+          </div>
+
           {readySiblings.length > 0 && (
             <div className="mt-8 border-t border-slate-100 pt-6">
               <div className="mb-3 text-xs font-semibold text-slate-600">
@@ -186,14 +200,26 @@ export function UnitWorkspace({
       </div>
 
       {/* Unit Header */}
-      <div className={`mb-6 rounded-3xl border p-5 sm:p-6 ${gradeMeta.accentSoft} ${gradeMeta.accentBorder}`}>
-        <div className={`text-xs font-semibold ${gradeMeta.accentText}`}>
-          {gradeMeta.title} · Ünite {unitMeta.unitNumber} · {unitMeta.titleTr}
+      <div className={`mb-6 flex flex-col justify-between gap-4 rounded-3xl border p-5 sm:flex-row sm:items-center sm:p-6 ${gradeMeta.accentSoft} ${gradeMeta.accentBorder}`}>
+        <div className="min-w-0">
+          <div className={`text-xs font-semibold ${gradeMeta.accentText}`}>
+            {gradeMeta.title} · Ünite {unitMeta.unitNumber} · {unitMeta.titleTr}
+          </div>
+          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            {unitMeta.title}
+          </h1>
+          <p className="mt-1 text-sm text-slate-700">{unitMeta.topicFocus}</p>
         </div>
-        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          {unitMeta.title}
-        </h1>
-        <p className="mt-1 text-sm text-slate-700">{unitMeta.topicFocus}</p>
+
+        <button
+          type="button"
+          onClick={() => onStartUnitTest(unitMeta.grade, unitMeta.unitNumber)}
+          style={{ backgroundColor: gradeMeta.accentHex }}
+          className="btn-tactile inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-white shadow-sm hover:opacity-90 cursor-pointer"
+        >
+          <ClipboardCheck className="h-4 w-4" />
+          Ünite Testini Çöz
+        </button>
       </div>
 
       {/* 9-Module Tab Strip (scrollable on mobile, crisp on desktop) */}
