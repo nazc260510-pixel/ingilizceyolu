@@ -7,8 +7,11 @@ import {
   FileText,
   Headphones,
   Layers,
+  MessageSquareQuote,
   Mic,
+  Minimize2,
   PenLine,
+  Presentation,
   Puzzle,
   Sparkles,
   Type,
@@ -23,6 +26,8 @@ import {
 import type { ModuleId, UserProgress } from '@/src/types/curriculum';
 import { MODULES, stopSpeaking } from '@/src/utils/audio';
 import { getUnitCompletionPercent } from '@/src/utils/storage';
+import { InteractiveDialogueCard } from './dialogue/InteractiveDialogueCard';
+import { TeacherWhiteboard } from './whiteboard/TeacherWhiteboard';
 import { FillBlanksModule } from './modules/FillBlanksModule';
 import { GrammarModule } from './modules/GrammarModule';
 import { ListeningModule } from './modules/ListeningModule';
@@ -37,6 +42,9 @@ interface UnitWorkspaceProps {
   unitId: string;
   initialModule?: ModuleId;
   progress: UserProgress;
+  teacherAuthenticated?: boolean;
+  teacherMode?: boolean;
+  onToggleTeacherMode?: () => void;
   onBackToRoadmap: (grade: ReturnType<typeof getGradeMeta>['grade']) => void;
   onOpenUnit: (unitId: string) => void;
   onStartUnitTest: (grade: ReturnType<typeof getGradeMeta>['grade'], unitNumber: number) => void;
@@ -47,6 +55,8 @@ interface UnitWorkspaceProps {
   ) => void;
   onToggleLearnedVocab: (unitId: string, vocabId: string) => void;
 }
+
+export type ActiveWorkspaceTab = ModuleId | 'dialogue';
 
 function ModuleIcon({ id, className }: { id: ModuleId; className: string }) {
   switch (id) {
@@ -66,13 +76,16 @@ export function UnitWorkspace({
   unitId,
   initialModule = 'grammar',
   progress,
+  teacherAuthenticated = false,
+  teacherMode = false,
+  onToggleTeacherMode,
   onBackToRoadmap,
   onOpenUnit,
   onStartUnitTest,
   onCompleteModule,
   onToggleLearnedVocab,
 }: UnitWorkspaceProps) {
-  const [activeTab, setActiveTab] = useState<ModuleId>(initialModule);
+  const [activeTab, setActiveTab] = useState<ActiveWorkspaceTab>(initialModule);
   const unitMeta = getUnitMeta(unitId);
 
   useEffect(() => {
@@ -91,23 +104,52 @@ export function UnitWorkspace({
   const unitProg = progress.units[unitId] || { completedModules: {}, learnedVocabIds: [] };
   const pct = getUnitCompletionPercent(progress, unitId);
 
-  const handleTabChange = (nextTab: ModuleId) => {
+  const handleTabChange = (nextTab: ActiveWorkspaceTab) => {
     stopSpeaking();
     setActiveTab(nextTab);
   };
 
   if (!content) {
     const readySiblings = getUnitsByGrade(unitMeta.grade).filter((u) => isUnitReady(u.id));
+    const whiteboardActiveFallback = teacherAuthenticated && teacherMode;
     return (
       <div className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-6">
-        <button
-          type="button"
-          onClick={() => onBackToRoadmap(unitMeta.grade)}
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {gradeMeta.title} Yol Haritası
-        </button>
+        <TeacherWhiteboard active={whiteboardActiveFallback} />
+
+        {whiteboardActiveFallback && onToggleTeacherMode && (
+          <div className="fixed top-4 right-4 z-50 flex items-center gap-2 select-none sm:top-5 sm:right-6">
+            <button
+              type="button"
+              onClick={onToggleTeacherMode}
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-2xl bg-rose-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xl hover:bg-rose-700 transition-all cursor-pointer"
+            >
+              <Minimize2 className="h-4 w-4" />
+              <span>Tahtadan Çık</span>
+            </button>
+          </div>
+        )}
+
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onBackToRoadmap(unitMeta.grade)}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {gradeMeta.title} Yol Haritası
+          </button>
+
+          {teacherAuthenticated && !whiteboardActiveFallback && onToggleTeacherMode && (
+            <button
+              type="button"
+              onClick={onToggleTeacherMode}
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#0F766E] shadow-2xs hover:bg-emerald-100 cursor-pointer"
+            >
+              <Presentation className="h-4 w-4 text-[#0F766E]" />
+              <span>Ders Tahtasını Aç</span>
+            </button>
+          )}
+        </div>
 
         <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-10">
           <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${gradeMeta.accentSoft}`}>
@@ -174,10 +216,33 @@ export function UnitWorkspace({
   }
 
   const isCompleted = (modId: ModuleId) => Boolean(unitProg.completedModules[modId]);
+  const whiteboardActive = teacherAuthenticated && teacherMode;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6">
-      {/* Breadcrumb & Progress */}
+    <div className={`mx-auto ${whiteboardActive ? 'max-w-7xl px-4 pb-24 pt-4 sm:px-8' : 'max-w-6xl px-4 pb-20 pt-6 sm:px-6'}`}>
+      {/* Teacher Whiteboard Overlay (Only for authenticated teachers) */}
+      <TeacherWhiteboard active={whiteboardActive} />
+
+      {/* Floating Exit Teacher Mode Button (Top Right, authenticated teachers only) */}
+      {whiteboardActive && onToggleTeacherMode && (
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-2 select-none sm:top-5 sm:right-6">
+          <div className="hidden sm:inline-flex items-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 text-xs font-bold text-white shadow-xl backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Akıllı Tahta Aktif</span>
+          </div>
+          <button
+            type="button"
+            onClick={onToggleTeacherMode}
+            title="Tam Ekran Ders Tahtasından Çık"
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-2xl bg-rose-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xl hover:bg-rose-700 transition-all cursor-pointer"
+          >
+            <Minimize2 className="h-4 w-4" />
+            <span>Tahtadan Çık</span>
+          </button>
+        </div>
+      )}
+
+      {/* Breadcrumb & Progress & Teacher Whiteboard Button */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
@@ -188,14 +253,27 @@ export function UnitWorkspace({
           {gradeMeta.title} Yol Haritası
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="h-2.5 w-32 overflow-hidden rounded-full bg-slate-200 sm:w-44">
+        <div className="flex items-center gap-2.5">
+          <div className="h-2.5 w-24 overflow-hidden rounded-full bg-slate-200 sm:w-36">
             <div
               className="h-full rounded-full transition-all duration-300"
               style={{ width: `${pct}%`, backgroundColor: gradeMeta.accentHex }}
             />
           </div>
           <span className="text-xs font-bold text-slate-800 tabular-nums">%{pct}</span>
+
+          {/* Teacher Whiteboard Button (Top Right - Strictly hidden for students) */}
+          {teacherAuthenticated && !whiteboardActive && onToggleTeacherMode && (
+            <button
+              type="button"
+              onClick={onToggleTeacherMode}
+              title="Tam Ekran Akıllı Tahta ve Ders Sunum Modunu Aç"
+              className="btn-tactile ml-2 inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-[#0F766E] shadow-2xs hover:border-emerald-300 hover:bg-emerald-100 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <Presentation className="h-4 w-4 text-[#0F766E]" />
+              <span>Ders Tahtasını Aç</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -211,18 +289,31 @@ export function UnitWorkspace({
           <p className="mt-1 text-sm text-slate-700">{unitMeta.topicFocus}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onStartUnitTest(unitMeta.grade, unitMeta.unitNumber)}
-          style={{ backgroundColor: gradeMeta.accentHex }}
-          className="btn-tactile inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-white shadow-sm hover:opacity-90 cursor-pointer"
-        >
-          <ClipboardCheck className="h-4 w-4" />
-          Ünite Testini Çöz
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {teacherAuthenticated && !whiteboardActive && onToggleTeacherMode && (
+            <button
+              type="button"
+              onClick={onToggleTeacherMode}
+              className="btn-tactile inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-emerald-200 bg-white/95 px-4 py-3 text-xs sm:text-sm font-bold text-[#0F766E] shadow-sm hover:bg-emerald-50 cursor-pointer"
+            >
+              <Presentation className="h-4 w-4 text-[#0F766E]" />
+              <span>Ders Tahtasını Aç</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onStartUnitTest(unitMeta.grade, unitMeta.unitNumber)}
+            style={{ backgroundColor: gradeMeta.accentHex }}
+            className="btn-tactile inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-white shadow-sm hover:opacity-90 cursor-pointer"
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            Ünite Testini Çöz
+          </button>
+        </div>
       </div>
 
-      {/* 9-Module Tab Strip (scrollable on mobile, crisp on desktop) */}
+      {/* Module Tab Strip (9 Modules + Diyalog / Okuma tab) */}
       <nav
         aria-label="Ünite Modülleri"
         className="no-scrollbar mb-6 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1.5"
@@ -252,6 +343,22 @@ export function UnitWorkspace({
             </button>
           );
         })}
+
+        {/* Dedicated Interactive Dialogue Tab (Required) */}
+        {content.grammar.dialogue && content.grammar.dialogue.lines.length > 0 && (
+          <button
+            type="button"
+            onClick={() => handleTabChange('dialogue')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              activeTab === 'dialogue'
+                ? 'bg-[#0F766E] text-white shadow-xs'
+                : 'bg-teal-50/70 text-teal-800 hover:bg-teal-100'
+            }`}
+          >
+            <MessageSquareQuote className="h-3.5 w-3.5" />
+            <span>Diyalog / Okuma</span>
+          </button>
+        )}
       </nav>
 
       {/* Active Module Stage */}
@@ -336,6 +443,10 @@ export function UnitWorkspace({
               onCompleteModule(unitId, 'quiz', { quizScore: scorePercent })
             }
           />
+        )}
+
+        {activeTab === 'dialogue' && content.grammar.dialogue && (
+          <InteractiveDialogueCard dialogue={content.grammar.dialogue} />
         )}
       </div>
     </div>

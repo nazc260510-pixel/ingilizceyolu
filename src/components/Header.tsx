@@ -8,6 +8,7 @@ import { BrandLogo } from '@/src/components/BrandLogo';
 
 interface HeaderProps {
   progress: UserProgress;
+  hasTopBanner?: boolean;
   onGoHome: () => void;
   onOpenMobileMenu: () => void;
   onSelectUnit: (unitId: string, initialModule?: ModuleId) => void;
@@ -16,6 +17,7 @@ interface HeaderProps {
 
 export function Header({
   progress,
+  hasTopBanner = false,
   onGoHome,
   onOpenMobileMenu,
   onSelectUnit,
@@ -44,7 +46,11 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header
+      className={`sticky z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md ${
+        hasTopBanner ? 'top-9' : 'top-0'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:gap-6">
         {/* Zone 1: Mobile Hamburger + Brand (desktop shows brand in sidebar) */}
         <div className="flex items-center gap-2 shrink-0">
@@ -62,7 +68,7 @@ export function Header({
             onClick={onGoHome}
             className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 lg:hidden cursor-pointer"
           >
-            <BrandLogo className="h-9 w-9 shrink-0 shadow-xs rounded-xl transition-transform duration-150 group-hover:scale-105" />
+            <BrandLogo className="h-10 w-10 shrink-0 shadow-xs rounded-xl transition-transform duration-150 group-hover:scale-105" />
             <span className="hidden min-[380px]:inline">
               İngilizce <span className="text-emerald-600">Akademi</span>
             </span>

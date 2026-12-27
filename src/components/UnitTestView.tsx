@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  KeyRound,
   Layers,
   MapPin,
   MessageSquare,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { ShareResultCard } from '@/src/components/ShareResultCard';
 import { TutoringSupportCard } from '@/src/components/TutoringSupportCard';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import { getGradeMeta, getUnitMeta, getUnitsByGrade } from '@/src/data/curriculumData';
 import {
   getUnitQuizQuestions,
@@ -290,6 +292,8 @@ export function UnitTestView({
     [grade, unitNumber]
   );
 
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [session, setSession] = useState<StoredQuizSession>(() =>
     loadSession(grade, unitNumber)
   );
@@ -727,12 +731,38 @@ export function UnitTestView({
           <span className="font-display text-sm font-bold text-slate-900">
             Question {safeQNumber}
           </span>
-          {currentQuestion.badge && (
-            <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
-              {currentQuestion.badge}
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {currentQuestion.badge && (
+              <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                {currentQuestion.badge}
+              </span>
+            )}
+            {isTeacher && (
+              <button
+                type="button"
+                onClick={() => setShowTeacherKey((v) => !v)}
+                className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                  showTeacherKey
+                    ? 'border-amber-300 bg-amber-100 text-amber-950'
+                    : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                }`}
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                <span>{showTeacherKey ? 'Cevabı Gizle' : 'Cevapları Göster'}</span>
+              </button>
+            )}
+          </div>
         </div>
+
+        {isTeacher && showTeacherKey && (
+          <div className="animate-fade-up mb-4 rounded-2xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-950">
+            <div className="font-bold">
+              Öğretmen Cevap Anahtarı: {OPTION_LETTERS[currentQuestion.correctIndex]}){' '}
+              {currentQuestion.options[currentQuestion.correctIndex]}
+            </div>
+            <p className="mt-1 text-amber-900">{currentQuestion.explanationTr}</p>
+          </div>
+        )}
 
         <QuestionStimulus question={currentQuestion} />
 

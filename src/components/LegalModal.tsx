@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type RefObject } from 'react';
 import { BookOpen, CheckCircle2, Cookie, FileText, Loader2, Mail, Send, ShieldCheck, X } from 'lucide-react';
 
 export type LegalPageId = 'about' | 'privacy' | 'cookies' | 'terms' | 'contact';
@@ -216,12 +216,33 @@ export const CONTACT_DESCRIPTION =
 
 const WEB3FORMS_ACCESS_KEY = '65017d09-3e85-42a0-966a-bcb18d9d9b08';
 
-export function ContactForm() {
-  const [message, setMessage] = useState('');
+interface ContactFormProps {
+  externalMessage?: string;
+  onExternalMessageChange?: (next: string) => void;
+  textareaRef?: RefObject<HTMLTextAreaElement | null>;
+}
+
+export function ContactForm({
+  externalMessage,
+  onExternalMessageChange,
+  textareaRef,
+}: ContactFormProps = {}) {
+  const [internalMessage, setInternalMessage] = useState('');
   const [botcheck, setBotcheck] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const isControlled =
+    typeof externalMessage === 'string' && typeof onExternalMessageChange === 'function';
+  const message = isControlled ? externalMessage : internalMessage;
+  const setMessage = (next: string) => {
+    if (isControlled && onExternalMessageChange) {
+      onExternalMessageChange(next);
+    } else {
+      setInternalMessage(next);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -319,6 +340,7 @@ export function ContactForm() {
             Mesajınız
           </label>
           <textarea
+            ref={textareaRef}
             id="contact-message"
             name="message"
             rows={5}

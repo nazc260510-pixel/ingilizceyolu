@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, KeyRound, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { FillBlankItem } from '@/src/types/curriculum';
 import { playTone } from '@/src/utils/soundFx';
 
@@ -10,6 +11,8 @@ interface FillBlanksModuleProps {
 }
 
 export function FillBlanksModule({ items, completed, onComplete }: FillBlanksModuleProps) {
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [step, setStep] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
@@ -89,6 +92,20 @@ export function FillBlanksModule({ items, completed, onComplete }: FillBlanksMod
         <span className="text-xs font-semibold text-slate-600 tabular-nums">
           {step + 1} / {items.length}
         </span>
+        {isTeacher && (
+          <button
+            type="button"
+            onClick={() => setShowTeacherKey((v) => !v)}
+            className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+              showTeacherKey
+                ? 'border-amber-300 bg-amber-100 text-amber-950'
+                : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+            }`}
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span>{showTeacherKey ? 'Cevapları Gizle' : 'Cevapları Göster'}</span>
+          </button>
+        )}
       </div>
 
       {/* Question Card */}
@@ -96,6 +113,32 @@ export function FillBlanksModule({ items, completed, onComplete }: FillBlanksMod
         <div className="text-xs font-semibold text-slate-500">
           Doğru kelimeyi boşluğa sürükle veya tıkla
         </div>
+
+        {isTeacher && showTeacherKey && current && (
+          <div className="animate-fade-up mt-3 rounded-2xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-950">
+            <div className="font-bold">
+              Cevap Anahtarı (Soru {step + 1}):{' '}
+              <span className="rounded bg-white px-2 py-0.5 font-mono text-emerald-800 ring-1 ring-amber-200">
+                {current.answer}
+              </span>
+            </div>
+            <p className="mt-1 text-amber-900">{current.explanationTr}</p>
+            {items.length > 1 && (
+              <div className="mt-2 flex flex-wrap gap-1.5 border-t border-amber-200/70 pt-2">
+                {items.map((it, i) => (
+                  <span
+                    key={it.id}
+                    className={`rounded-lg px-2 py-0.5 font-semibold ${
+                      i === step ? 'bg-amber-200 text-amber-950' : 'bg-white/80 text-slate-700'
+                    }`}
+                  >
+                    {i + 1}. {it.answer}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
           {current.before && <span>{current.before}</span>}

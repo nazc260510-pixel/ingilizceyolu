@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Award, CheckCircle2, Zap } from 'lucide-react';
+import { Award, CheckCircle2, Lock, LogOut, ShieldCheck, Zap } from 'lucide-react';
 import { BadgesModal } from '@/src/components/BadgesModal';
 import { BrandLogo } from '@/src/components/BrandLogo';
 import { ConfettiCanvas } from '@/src/components/ConfettiCanvas';
@@ -13,16 +13,23 @@ import { MistakesNotebookView } from '@/src/components/MistakesNotebookView';
 import { OfflineIndicator } from '@/src/components/OfflineIndicator';
 import { RoadmapView } from '@/src/components/RoadmapView';
 import { Sidebar, type SidebarActiveSection } from '@/src/components/Sidebar';
+import { TeacherLoginModal } from '@/src/components/TeacherLoginModal';
 import { TopicAnalyticsView } from '@/src/components/TopicAnalyticsView';
 import { UnitTestView } from '@/src/components/UnitTestView';
 import { UnitWorkspace } from '@/src/components/UnitWorkspace';
 import { VocabularyHubView } from '@/src/components/VocabularyHubView';
 import { GamesHubView } from '@/src/components/games/GamesHubView';
+import { TeacherProvider } from '@/src/context/TeacherContext';
 import { ALL_UNITS_META, getUnitMeta } from '@/src/data/curriculumMeta';
 import type { UnitQuizQuestion } from '@/src/data/unitQuizData';
 import type { GradeLevel, ModuleId, UserProgress } from '@/src/types/curriculum';
 import { MODULES } from '@/src/utils/audio';
 import { initConsentOnBoot } from '@/src/utils/consent';
+import {
+  clearTeacherSession,
+  isTeacherSessionActive,
+  startTeacherSession,
+} from '@/src/utils/teacherAuth';
 import {
   clearAllMistakes,
   getOverallGoalPercent,
@@ -123,6 +130,11 @@ export default function App() {
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [confettiKey, setConfettiKey] = useState(0);
   const [toast, setToast] = useState<ToastInfo | null>(null);
+  const [teacherAuthenticated, setTeacherAuthenticated] = useState<boolean>(() =>
+    isTeacherSessionActive()
+  );
+  const [teacherLoginOpen, setTeacherLoginOpen] = useState(false);
+  const [teacherMode, setTeacherMode] = useState(false);
 
   useEffect(() => {
     initConsentOnBoot();
@@ -131,6 +143,7 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       setView(parseViewFromUrl());
+      setTeacherMode(false);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -146,44 +159,75 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleTeacherLoginSuccess = useCallback(() => {
+    startTeacherSession();
+    setTeacherAuthenticated(true);
+    setTeacherLoginOpen(false);
+    setToast({
+      id: Date.now(),
+      kind: 'xp',
+      title: 'Öğretmen Modu Aktif',
+      subtitle: 'Akıllı tahta ve ders içi cevap anahtarları kullanıma hazır.',
+    });
+  }, []);
+
+  const handleTeacherLogout = useCallback(() => {
+    clearTeacherSession();
+    setTeacherAuthenticated(false);
+    setTeacherMode(false);
+    setToast({
+      id: Date.now(),
+      kind: 'xp',
+      title: 'Öğretmen oturumu kapatıldı',
+      subtitle: 'Standart öğrenci görünümüne dönüldü.',
+    });
+  }, []);
+
   const handleGoHome = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'home' });
     scrollTop();
   }, []);
 
   const handleOpenLgsMock = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'lgsMock' });
     scrollTop();
   }, []);
 
   const handleOpenVocabulary = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'vocabulary' });
     scrollTop();
   }, []);
 
   const handleOpenMistakes = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'mistakes' });
     scrollTop();
   }, []);
 
   const handleOpenAnalytics = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'analytics' });
     scrollTop();
   }, []);
 
   const handleOpenContact = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'contact' });
     scrollTop();
   }, []);
 
   const handleOpenGames = useCallback(() => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'games' });
     scrollTop();
   }, []);
@@ -217,6 +261,7 @@ export default function App() {
 
   const handleSelectGrade = useCallback((grade: GradeLevel) => {
     clearTestQueryParams();
+    setTeacherMode(false);
     setView({ kind: 'roadmap', grade });
     scrollTop();
   }, []);
@@ -473,47 +518,86 @@ export default function App() {
     [progress, totalUnitsCount]
   );
 
+  const isTeacherModeActive = teacherAuthenticated && teacherMode && view.kind === 'unit';
+  const showTeacherTopBar = teacherAuthenticated && !isTeacherModeActive;
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex">
-      <ConfettiCanvas triggerKey={confettiKey} />
+    <TeacherProvider isTeacher={teacherAuthenticated}>
+      <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
+        <ConfettiCanvas triggerKey={confettiKey} />
 
-      <Sidebar
-        activeSection={activeSidebarSection}
-        activeGrade={activeGrade}
-        mistakeCount={learningStats.mistakes.length}
-        overallGoalPercent={overallGoalPercent}
-        completedModulesCount={completedModulesCount}
-        totalModulesCount={totalModulesCount}
-        mobileOpen={mobileMenuOpen}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-        onCloseMobile={() => setMobileMenuOpen(false)}
-        onGoHome={handleGoHome}
-        onSelectGrade={handleSelectGrade}
-        onOpenLgsMock={handleOpenLgsMock}
-        onOpenVocabulary={handleOpenVocabulary}
-        onOpenMistakes={handleOpenMistakes}
-        onOpenAnalytics={handleOpenAnalytics}
-        onOpenContact={handleOpenContact}
-        onOpenGames={handleOpenGames}
-      />
+        {/* Slim Teacher Mode Status Bar (Top of Screen - Authenticated Teachers Only) */}
+        {showTeacherTopBar && (
+          <div
+            role="status"
+            aria-label="Öğretmen oturumu durumu"
+            className="sticky top-0 z-40 flex h-9 w-full items-center justify-between border-b border-emerald-500/30 bg-slate-900 px-3 text-xs text-white sm:px-6"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <span className="font-bold tracking-tight">Öğretmen Modu Aktif</span>
+              <span className="hidden text-slate-400 sm:inline">
+                · Ünitelerde akıllı tahta ve cevap anahtarları açık
+              </span>
+            </div>
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-        <Header
-          progress={progress}
-          onGoHome={handleGoHome}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onSelectUnit={handleSelectUnit}
-          onOpenBadges={() => setBadgesOpen(true)}
-        />
+            <button
+              type="button"
+              onClick={handleTeacherLogout}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 ring-1 ring-slate-700 transition-colors hover:bg-rose-600 hover:text-white hover:ring-rose-500 cursor-pointer"
+            >
+              <LogOut className="h-3 w-3" />
+              <span>Çıkış Yap</span>
+            </button>
+          </div>
+        )}
 
-        <main className="flex-1">
+        <div className="flex flex-1 min-w-0">
+          {!isTeacherModeActive && (
+            <Sidebar
+              activeSection={activeSidebarSection}
+              activeGrade={activeGrade}
+              mistakeCount={learningStats.mistakes.length}
+              overallGoalPercent={overallGoalPercent}
+              completedModulesCount={completedModulesCount}
+              totalModulesCount={totalModulesCount}
+              mobileOpen={mobileMenuOpen}
+              collapsed={sidebarCollapsed}
+              hasTopBanner={showTeacherTopBar}
+              onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+              onCloseMobile={() => setMobileMenuOpen(false)}
+              onGoHome={handleGoHome}
+              onSelectGrade={handleSelectGrade}
+              onOpenLgsMock={handleOpenLgsMock}
+              onOpenVocabulary={handleOpenVocabulary}
+              onOpenMistakes={handleOpenMistakes}
+              onOpenAnalytics={handleOpenAnalytics}
+              onOpenContact={handleOpenContact}
+              onOpenGames={handleOpenGames}
+            />
+          )}
+
+          <div className="flex min-h-full min-w-0 flex-1 flex-col">
+            {!isTeacherModeActive && (
+              <Header
+                progress={progress}
+                hasTopBanner={showTeacherTopBar}
+                onGoHome={handleGoHome}
+                onOpenMobileMenu={() => setMobileMenuOpen(true)}
+                onSelectUnit={handleSelectUnit}
+                onOpenBadges={() => setBadgesOpen(true)}
+              />
+            )}
+
+            <main className={`flex-1 ${isTeacherModeActive ? 'w-full' : ''}`}>
           {view.kind === 'home' && (
             <HomeView
               progress={progress}
               learningStats={learningStats}
               onSelectGrade={handleSelectGrade}
               onSelectUnit={handleSelectUnit}
+              onOpenContact={handleOpenContact}
               onOpenMistakes={handleOpenMistakes}
             />
           )}
@@ -581,9 +665,21 @@ export default function App() {
               unitId={view.unitId}
               initialModule={view.initialModule}
               progress={progress}
-              onBackToRoadmap={handleSelectGrade}
+              teacherAuthenticated={teacherAuthenticated}
+              teacherMode={teacherAuthenticated && teacherMode}
+              onToggleTeacherMode={() => {
+                if (!teacherAuthenticated) return;
+                setTeacherMode((t) => !t);
+              }}
+              onBackToRoadmap={(grade) => {
+                setTeacherMode(false);
+                handleSelectGrade(grade);
+              }}
               onOpenUnit={(id) => handleSelectUnit(id)}
-              onStartUnitTest={(grade, unitNumber) => handleOpenUnitTestQuestion(grade, unitNumber, 1)}
+              onStartUnitTest={(grade, unitNumber) => {
+                setTeacherMode(false);
+                handleOpenUnitTestQuestion(grade, unitNumber, 1);
+              }}
               onCompleteModule={handleCompleteModule}
               onToggleLearnedVocab={handleToggleLearnedVocab}
             />
@@ -608,141 +704,175 @@ export default function App() {
           )}
         </main>
 
-        <footer className="border-t border-slate-200/80 bg-white py-7">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 text-xs text-slate-500 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-3">
-                <BrandLogo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
-                <div>
-                  <div className="font-display text-sm font-bold tracking-tight text-slate-900">
-                    İngilizce <span className="text-emerald-600">Akademi</span>
-                  </div>
-                  <div className="mt-0.5 text-xs text-slate-600">
-                    2–8. Sınıf Güncel MEB Müfredatı ve LGS Hazırlık Platformu
+        {!isTeacherModeActive && (
+          <footer className="border-t border-slate-200/80 bg-white py-7">
+            <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 text-xs text-slate-500 sm:px-6">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-3">
+                  <BrandLogo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
+                  <div>
+                    <div className="font-display text-sm font-bold tracking-tight text-slate-900">
+                      İngilizce <span className="text-emerald-600">Akademi</span>
+                    </div>
+                    <div className="mt-0.5 text-xs text-slate-600">
+                      2–8. Sınıf Güncel MEB Müfredatı ve LGS Hazırlık Platformu
+                    </div>
                   </div>
                 </div>
+
+                <nav
+                  aria-label="Hızlı bağlantılar"
+                  className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-700"
+                >
+                  <button
+                    type="button"
+                    onClick={handleGoHome}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    Sınıflar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleOpenLgsMock}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    LGS Deneme
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleOpenContact}
+                    className="transition-colors hover:text-[#0F766E] cursor-pointer"
+                  >
+                    Özel Ders &amp; İletişim
+                  </button>
+                </nav>
               </div>
 
-              <nav
-                aria-label="Hızlı bağlantılar"
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-700"
-              >
-                <button
-                  type="button"
-                  onClick={handleGoHome}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
+              <div className="flex flex-col justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center">
+                <nav
+                  aria-label="Yasal bağlantılar"
+                  className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500"
                 >
-                  Sınıflar
-                </button>
-                <button
-                  type="button"
-                  onClick={handleOpenLgsMock}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
-                >
-                  LGS Deneme
-                </button>
-                <button
-                  type="button"
-                  onClick={handleOpenContact}
-                  className="transition-colors hover:text-[#0F766E] cursor-pointer"
-                >
-                  Özel Ders &amp; İletişim
-                </button>
-              </nav>
-            </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveLegal('about')}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    Hakkımızda
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveLegal('privacy')}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    Gizlilik Politikası ve KVKK Aydınlatma Metni
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveLegal('cookies')}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    Çerez Politikası
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveLegal('terms')}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    Kullanım Koşulları
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCookieSettingsOpen(true)}
+                    className="transition-colors hover:text-emerald-700 cursor-pointer"
+                  >
+                    Çerez Tercihleri
+                  </button>
+                </nav>
 
-            <div className="flex flex-col justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center">
-              <nav
-                aria-label="Yasal bağlantılar"
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveLegal('about')}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
-                >
-                  Hakkımızda
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveLegal('privacy')}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
-                >
-                  Gizlilik Politikası ve KVKK Aydınlatma Metni
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveLegal('cookies')}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
-                >
-                  Çerez Politikası
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveLegal('terms')}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
-                >
-                  Kullanım Koşulları
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCookieSettingsOpen(true)}
-                  className="transition-colors hover:text-emerald-700 cursor-pointer"
-                >
-                  Çerez Tercihleri
-                </button>
-              </nav>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
+                  <span>
+                    © {new Date().getFullYear()} İngilizce Akademi · İlerleme tarayıcında otomatik saklanır.
+                  </span>
 
-              <div className="text-[11px] text-slate-400">
-                © {new Date().getFullYear()} İngilizce Akademi · İlerleme tarayıcında otomatik saklanır.
+                  {teacherAuthenticated ? (
+                    <button
+                      type="button"
+                      onClick={handleTeacherLogout}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    >
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>Öğretmen Çıkışı</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setTeacherLoginOpen(true)}
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition-colors hover:text-slate-600 cursor-pointer"
+                    >
+                      <Lock className="h-3 w-3" />
+                      <span>Öğretmen Girişi</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </footer>
-      </div>
-
-      <BadgesModal
-        isOpen={badgesOpen}
-        progress={progress}
-        onClose={() => setBadgesOpen(false)}
-        onResetProgress={handleResetProgress}
-      />
-
-      {/* Celebratory toast */}
-      {toast && (
-        <div
-          key={toast.id}
-          role="status"
-          aria-live="polite"
-          className="animate-pop fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-white shadow-2xl"
-        >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
-            {toast.kind === 'badge' ? (
-              <Award className="h-5 w-5 text-amber-400" />
-            ) : toast.title.includes('sıfırlandı') || toast.title.includes('kaldırıldı') || toast.title.includes('temizlendi') ? (
-              <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-            ) : (
-              <Zap className="h-5 w-5 text-amber-400" />
-            )}
-          </div>
-          <div className="min-w-0">
-            <div className="text-sm font-bold">{toast.title}</div>
-            <div className="truncate text-xs text-slate-300">{toast.subtitle}</div>
+          </footer>
+        )}
           </div>
         </div>
-      )}
-      <LegalModal
-        activePage={activeLegal}
-        onSelectPage={setActiveLegal}
-        onOpenCookieSettings={() => setCookieSettingsOpen(true)}
-        onClose={() => setActiveLegal(null)}
-      />
-      <CookieConsentBar
-        forceOpen={cookieSettingsOpen}
-        onDismissForceOpen={() => setCookieSettingsOpen(false)}
-        onOpenCookiesPolicy={() => setActiveLegal('cookies')}
-      />
-      <OfflineIndicator />
-    </div>
+
+        <BadgesModal
+          isOpen={badgesOpen}
+          progress={progress}
+          onClose={() => setBadgesOpen(false)}
+          onResetProgress={handleResetProgress}
+        />
+
+        {/* Celebratory toast */}
+        {toast && (
+          <div
+            key={toast.id}
+            role="status"
+            aria-live="polite"
+            className="animate-pop fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-white shadow-2xl"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
+              {toast.kind === 'badge' ? (
+                <Award className="h-5 w-5 text-amber-400" />
+              ) : toast.title.includes('sıfırlandı') ||
+                toast.title.includes('kaldırıldı') ||
+                toast.title.includes('temizlendi') ||
+                toast.title.includes('Aktif') ? (
+                <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+              ) : (
+                <Zap className="h-5 w-5 text-amber-400" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold">{toast.title}</div>
+              <div className="truncate text-xs text-slate-300">{toast.subtitle}</div>
+            </div>
+          </div>
+        )}
+        <LegalModal
+          activePage={activeLegal}
+          onSelectPage={setActiveLegal}
+          onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+          onClose={() => setActiveLegal(null)}
+        />
+        <CookieConsentBar
+          forceOpen={cookieSettingsOpen}
+          onDismissForceOpen={() => setCookieSettingsOpen(false)}
+          onOpenCookiesPolicy={() => setActiveLegal('cookies')}
+        />
+        <TeacherLoginModal
+          isOpen={teacherLoginOpen}
+          onClose={() => setTeacherLoginOpen(false)}
+          onSuccess={handleTeacherLoginSuccess}
+        />
+        <OfflineIndicator />
+      </div>
+    </TeacherProvider>
   );
 }

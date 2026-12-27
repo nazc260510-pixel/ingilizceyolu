@@ -1,49 +1,32 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Compass,
-  Globe,
   GraduationCap,
-  Rocket,
   Search,
-  Sprout,
-  Sun,
   Volume2,
   X,
   Zap,
 } from 'lucide-react';
 import {
   GRADES_META,
-  getReadyUnitCountForGrade,
   getUnitsByGrade,
   searchCurriculum,
 } from '@/src/data/curriculumData';
+import { UnitIllustration } from '@/src/components/illustrations/UnitIllustration';
 import type { GradeLevel, ModuleId, UserProgress } from '@/src/types/curriculum';
 import { speakEnglish } from '@/src/utils/audio';
 import { getTotalCompletedModules, type LearningStats } from '@/src/utils/learningStore';
-import { getGradeCompletionPercent } from '@/src/utils/storage';
+import { getGradeCompletionPercent, getUnitCompletionPercent } from '@/src/utils/storage';
 
 interface HomeViewProps {
   progress: UserProgress;
   learningStats: LearningStats;
   onSelectGrade: (grade: GradeLevel) => void;
   onSelectUnit: (unitId: string, initialModule?: ModuleId) => void;
+  onOpenContact: () => void;
   onOpenMistakes?: () => void;
-}
-
-function GradeIcon({ name, className }: { name: string; className: string }) {
-  switch (name) {
-    case 'sprout': return <Sprout className={className} />;
-    case 'compass': return <Compass className={className} />;
-    case 'sun': return <Sun className={className} />;
-    case 'rocket': return <Rocket className={className} />;
-    case 'bookOpen': return <BookOpen className={className} />;
-    case 'globe': return <Globe className={className} />;
-    case 'graduationCap': return <GraduationCap className={className} />;
-    default: return <BookOpen className={className} />;
-  }
 }
 
 function getStageBadgeLabel(grade: GradeLevel): string {
@@ -57,10 +40,19 @@ export function HomeView({
   learningStats: _learningStats,
   onSelectGrade,
   onSelectUnit,
+  onOpenContact,
 }: HomeViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedGrade, setSelectedGrade] = useState<GradeLevel>(2);
+  const gradeSectionRef = useRef<HTMLElement | null>(null);
   const searchResults = searchCurriculum(searchQuery, 10);
   const completedModulesCount = getTotalCompletedModules(progress);
+
+  const units = getUnitsByGrade(selectedGrade);
+  const gradePct = getGradeCompletionPercent(
+    progress,
+    units.map((u) => u.id)
+  );
 
   return (
     <div className="animate-fade-up mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
@@ -147,19 +139,21 @@ export function HomeView({
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
           <button
             type="button"
-            onClick={() => onSelectGrade(8)}
+            onClick={() =>
+              gradeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
             className="btn-tactile inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-2xl bg-[#0F766E] px-2.5 py-2.5 font-display text-xs font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#115E59] hover:shadow-md min-[390px]:text-sm sm:px-5 cursor-pointer whitespace-nowrap"
           >
-            <span>8. Sınıf LGS Patikası</span>
+            <span>Sınıfını Seç &amp; Başla</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
 
           <button
             type="button"
-            onClick={() => onSelectGrade(5)}
+            onClick={onOpenContact}
             className="btn-tactile inline-flex min-h-[46px] w-full items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-2.5 py-2.5 font-display text-xs font-bold text-slate-900 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-300 hover:bg-slate-50 min-[390px]:text-sm sm:px-5 cursor-pointer whitespace-nowrap"
           >
-            <span>5. Sınıftan Başla</span>
+            <span>Özel Ders &amp; İletişim</span>
           </button>
         </div>
 
@@ -217,7 +211,7 @@ export function HomeView({
               </div>
               <div className="min-w-0">
                 <div className="truncate text-[11px] font-medium text-slate-500 sm:text-xs">
-                  Tamamlanan Modül
+                  Biten Ünite
                 </div>
                 <div className="mt-0.5 font-display text-lg font-bold tracking-tight text-[#0F766E] tabular-nums sm:text-2xl">
                   {completedModulesCount}
@@ -243,91 +237,106 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Grade Selection Section */}
-      <section className="mt-10 sm:mt-12">
-        <div className="mb-5">
-          <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Sınıfını seç ve patikaya başla
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            2. sınıftan 8. sınıf LGS’ye kadar tüm resmi MEB üniteleri, oyunlar ve çözümlü testler hazır.
-          </p>
+      {/* Compact Grade and Unit Selection Section matching GamesHubView */}
+      <section
+        ref={gradeSectionRef}
+        className="mt-8 scroll-mt-20 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:mt-10 sm:p-6"
+      >
+        {/* Step 1: Grade Selector (2-8) */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-bold text-slate-700">
+            1. Sınıfını Seç (2–8. Sınıf)
+          </div>
+          <span className="text-[11px] font-medium text-slate-500">
+            {getStageBadgeLabel(selectedGrade)}
+          </span>
         </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {GRADES_META.map((gradeMeta) => {
-            const units = getUnitsByGrade(gradeMeta.grade);
-            const pct = getGradeCompletionPercent(
-              progress,
-              units.map((u) => u.id)
-            );
-            const readyCount = getReadyUnitCountForGrade(gradeMeta.grade);
-            const stageLabel = getStageBadgeLabel(gradeMeta.grade);
-            const isLgs = gradeMeta.grade === 8;
-            const displayTitle = isLgs ? '8. Sınıf (LGS)' : gradeMeta.title;
-
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+          {GRADES_META.map((meta) => {
+            const active = meta.grade === selectedGrade;
             return (
               <button
-                key={gradeMeta.grade}
+                key={meta.grade}
                 type="button"
-                onClick={() => onSelectGrade(gradeMeta.grade)}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-300/90 hover:shadow-md cursor-pointer"
+                onClick={() => setSelectedGrade(meta.grade)}
+                className={`btn-tactile min-h-[42px] shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  active
+                    ? 'bg-[#E11D48] text-white shadow-xs ring-2 ring-rose-200'
+                    : 'border border-slate-200/90 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                }`}
               >
-                <div>
-                  <div className="flex items-start justify-between gap-2.5">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                        isLgs
-                          ? 'bg-amber-50 text-[#D97706]'
-                          : 'bg-teal-50 text-[#0F766E]'
-                      }`}
-                    >
-                      <GradeIcon name={gradeMeta.iconName} className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums whitespace-nowrap">
-                      {readyCount} Ünite
-                    </span>
-                  </div>
-
-                  <div className="mt-4">
-                    <div
-                      className={`text-[11px] font-bold uppercase tracking-wider ${
-                        isLgs ? 'text-[#D97706]' : 'text-[#0F766E]'
-                      }`}
-                    >
-                      {stageLabel}
-                    </div>
-                    <h2 className="mt-0.5 font-display text-lg font-bold text-slate-900 transition-colors group-hover:text-[#0F766E]">
-                      {displayTitle}
-                    </h2>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                      {gradeMeta.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 border-t border-slate-100 pt-3.5">
-                  <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-500 tabular-nums">
-                    <span>İlerleme</span>
-                    <span className="font-bold text-slate-900">%{pct}</span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: `${pct}%`,
-                        backgroundColor: isLgs ? '#D97706' : '#0F766E',
-                      }}
-                    />
-                  </div>
-                  <div className="mt-3 flex items-center justify-end gap-1 text-xs font-semibold text-[#0F766E] transition-colors group-hover:text-[#115E59]">
-                    <span>Patikayı Aç</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </div>
-                </div>
+                {meta.grade}. Sınıf
               </button>
             );
           })}
+        </div>
+
+        {/* Step 2: Unit Grid (1-10) */}
+        <div className="mt-5 border-t border-slate-100 pt-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-slate-700">
+                2. Üniteni Seç ({selectedGrade}. Sınıf)
+              </span>
+              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-[#0F766E]">
+                İlerleme: %{gradePct}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectGrade(selectedGrade)}
+              className="inline-flex items-center gap-1 font-bold text-[#0F766E] hover:text-[#115E59] hover:underline cursor-pointer"
+            >
+              <span>Tüm Sınıf Yol Haritasını Gör</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+            {units.map((u) => {
+              const unitPct = getUnitCompletionPercent(progress, u.id);
+              return (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => onSelectUnit(u.id)}
+                  className="btn-tactile group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3 text-left shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md cursor-pointer"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center">
+                      <UnitIllustration unitId={u.id} className="h-full w-full object-cover" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
+                          {u.unitNumber}. Ünite
+                        </span>
+                        <span className="text-[10px] font-bold text-slate-500 tabular-nums">
+                          %{unitPct}
+                        </span>
+                      </div>
+                      <div className="mt-1 truncate font-display text-xs font-bold text-slate-900 transition-colors group-hover:text-[#0F766E]">
+                        {u.title}
+                      </div>
+                      <div className="truncate text-[10px] text-slate-500">
+                        {u.titleTr}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Progress bar inside unit card */}
+                  <div className="mt-2.5">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className="h-full rounded-full bg-[#0F766E] transition-all duration-300"
+                        style={{ width: `${unitPct}%` }}
+                      />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

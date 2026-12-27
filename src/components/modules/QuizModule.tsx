@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, KeyRound, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { GradeLevel, QuizQuestion } from '@/src/types/curriculum';
 import { playTone } from '@/src/utils/soundFx';
 
@@ -14,6 +15,8 @@ interface QuizModuleProps {
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
 export function QuizModule({ grade, questions, bestScore, completed, onFinish }: QuizModuleProps) {
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
@@ -91,11 +94,27 @@ export function QuizModule({ grade, questions, bestScore, completed, onFinish }:
         <span className="text-xs font-semibold text-slate-600 tabular-nums">
           {grade === 8 ? 'LGS Tarzı Ünite Testi' : 'Yazılı Formatında Ünite Testi'} · Soru {step + 1} / {questions.length}
         </span>
-        {typeof bestScore === 'number' && (
-          <span className="text-xs font-semibold text-emerald-700 tabular-nums">
-            En yüksek puan: %{bestScore}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {typeof bestScore === 'number' && (
+            <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+              En yüksek puan: %{bestScore}
+            </span>
+          )}
+          {isTeacher && (
+            <button
+              type="button"
+              onClick={() => setShowTeacherKey((v) => !v)}
+              className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                showTeacherKey
+                  ? 'border-amber-300 bg-amber-100 text-amber-950'
+                  : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              <span>{showTeacherKey ? 'Cevabı Gizle' : 'Cevapları Göster'}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
@@ -106,6 +125,16 @@ export function QuizModule({ grade, questions, bestScore, completed, onFinish }:
       </div>
 
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+        {isTeacher && showTeacherKey && current && (
+          <div className="animate-fade-up mb-4 rounded-2xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-950">
+            <div className="font-bold">
+              Öğretmen Cevap Anahtarı: {OPTION_LETTERS[current.correctIndex]}){' '}
+              {current.options[current.correctIndex]}
+            </div>
+            <p className="mt-1 text-amber-900">{current.explanationTr}</p>
+          </div>
+        )}
+
         {current.stimulus && (
           <div className="mb-4 whitespace-pre-line rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800">
             {current.stimulus}

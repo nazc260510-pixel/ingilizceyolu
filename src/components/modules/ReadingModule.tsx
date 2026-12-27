@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BookOpen, CheckCircle2, Volume2, XCircle } from 'lucide-react';
+import { BookOpen, CheckCircle2, KeyRound, Volume2, XCircle } from 'lucide-react';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { ReadingContent } from '@/src/types/curriculum';
 import { speakEnglish } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
@@ -11,6 +12,8 @@ interface ReadingModuleProps {
 }
 
 export function ReadingModule({ content, completed, onComplete }: ReadingModuleProps) {
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [activeHint, setActiveHint] = useState<{ word: string; tr: string } | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
 
@@ -117,7 +120,23 @@ export function ReadingModule({ content, completed, onComplete }: ReadingModuleP
 
       {/* Questions Side */}
       <div className="space-y-4 lg:col-span-5">
-        <h3 className="font-display text-lg font-bold text-slate-900">Okuduğunu Anlama</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-lg font-bold text-slate-900">Okuduğunu Anlama</h3>
+          {isTeacher && (
+            <button
+              type="button"
+              onClick={() => setShowTeacherKey((v) => !v)}
+              className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                showTeacherKey
+                  ? 'border-amber-300 bg-amber-100 text-amber-950'
+                  : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              <span>{showTeacherKey ? 'Cevapları Gizle' : 'Cevapları Göster'}</span>
+            </button>
+          )}
+        </div>
 
         {content.questions.map((q, idx) => {
           const picked = answers[q.id];
@@ -155,6 +174,14 @@ export function ReadingModule({ content, completed, onComplete }: ReadingModuleP
                 <div className={`mt-3 flex items-start gap-2 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`}>
                   {isCorrect ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0" />}
                   <span>{q.explanationTr}</span>
+                </div>
+              )}
+              {isTeacher && showTeacherKey && (
+                <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs text-amber-950">
+                  <div className="font-bold">
+                    Doğru Cevap: <span className="text-emerald-800">{q.options[q.correctIndex]}</span>
+                  </div>
+                  <p className="mt-0.5 text-amber-900">{q.explanationTr}</p>
                 </div>
               )}
             </div>

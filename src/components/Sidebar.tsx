@@ -37,6 +37,7 @@ interface SidebarProps {
   totalModulesCount: number;
   mobileOpen: boolean;
   collapsed: boolean;
+  hasTopBanner?: boolean;
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
   onGoHome: () => void;
@@ -58,6 +59,7 @@ export function Sidebar({
   totalModulesCount,
   mobileOpen,
   collapsed,
+  hasTopBanner = false,
   onToggleCollapse,
   onCloseMobile,
   onGoHome,
@@ -119,7 +121,7 @@ export function Sidebar({
               onClick={() => handleNavClick(onGoHome)}
               className="flex min-w-0 items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white hover:opacity-90 cursor-pointer"
             >
-              <BrandLogo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
+              <BrandLogo className="h-10 w-10 shrink-0 rounded-xl shadow-xs" />
               <span className="truncate">
                 İngilizce <span className="text-emerald-400">Akademi</span>
               </span>
@@ -396,9 +398,9 @@ export function Sidebar({
     <>
       {/* Desktop fixed/collapsible sidebar */}
       <aside
-        className={`hidden shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen transition-all duration-200 border-r border-slate-800/80 ${
-          collapsed ? 'w-[76px]' : 'w-64'
-        }`}
+        className={`hidden shrink-0 lg:sticky lg:block transition-all duration-200 border-r border-slate-800/80 ${
+          hasTopBanner ? 'lg:top-9 lg:h-[calc(100vh-2.25rem)]' : 'lg:top-0 lg:h-screen'
+        } ${collapsed ? 'w-[76px]' : 'w-64'}`}
       >
         {renderSidebarContent(false)}
       </aside>

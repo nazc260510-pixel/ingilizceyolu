@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CheckCircle2, Lightbulb, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, KeyRound, Lightbulb, RotateCcw, XCircle } from 'lucide-react';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { WritingContent } from '@/src/types/curriculum';
 import { normalizeText } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
@@ -11,6 +12,8 @@ interface WritingModuleProps {
 }
 
 export function WritingModule({ content, completed, onComplete }: WritingModuleProps) {
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [scrambleIdx, setScrambleIdx] = useState(0);
   const [pickedIndices, setPickedIndices] = useState<number[]>([]);
   const [scrambleStatus, setScrambleStatus] = useState<boolean | null>(null);
@@ -58,6 +61,23 @@ export function WritingModule({ content, completed, onComplete }: WritingModuleP
 
   return (
     <div className="space-y-6">
+      {isTeacher && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => setShowTeacherKey((v) => !v)}
+            className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+              showTeacherKey
+                ? 'border-amber-300 bg-amber-100 text-amber-950'
+                : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+            }`}
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span>{showTeacherKey ? 'Cevapları Gizle' : 'Cevapları Göster'}</span>
+          </button>
+        </div>
+      )}
+
       {/* Part 1: Scrambled Sentence Builder */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -167,6 +187,24 @@ export function WritingModule({ content, completed, onComplete }: WritingModuleP
             </span>
           )}
         </div>
+
+        {isTeacher && showTeacherKey && (
+          <div className="animate-fade-up mt-4 rounded-xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-950">
+            <div className="font-bold">
+              Cevap ({scrambleIdx + 1}. Cümle):{' '}
+              <span className="font-semibold text-emerald-800">{activeScramble.correctSentence}</span>
+            </div>
+            {content.scramble.length > 1 && (
+              <div className="mt-2 space-y-1 border-t border-amber-200/70 pt-2 text-[11px] text-amber-900">
+                {content.scramble.map((sc, i) => (
+                  <div key={sc.id}>
+                    <span className="font-bold">{i + 1}.</span> {sc.correctSentence}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       {/* Part 2: Turkish to English Translation */}
@@ -233,6 +271,14 @@ export function WritingModule({ content, completed, onComplete }: WritingModuleP
                 <div className="mt-2.5 flex items-start gap-2 text-xs font-semibold text-rose-700">
                   <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>Örnek doğru cevap: “{item.acceptedAnswers[0]}”. {item.explanationTr}</span>
+                </div>
+              )}
+              {isTeacher && showTeacherKey && (
+                <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs text-amber-950">
+                  <span className="font-bold">Cevap Anahtarı: </span>
+                  <span className="font-semibold text-emerald-800">{item.acceptedAnswers[0]}</span>
+                  <span className="mx-1.5 text-amber-400">·</span>
+                  <span>{item.explanationTr}</span>
                 </div>
               )}
             </div>

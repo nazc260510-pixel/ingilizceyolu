@@ -3,12 +3,14 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  KeyRound,
   RotateCcw,
   Square,
   Turtle,
   Volume2,
   XCircle,
 } from 'lucide-react';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { ListeningContent } from '@/src/types/curriculum';
 import { speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
@@ -20,6 +22,8 @@ interface ListeningModuleProps {
 }
 
 export function ListeningModule({ content, completed, onComplete }: ListeningModuleProps) {
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showScript, setShowScript] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -80,14 +84,30 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
             <p className="mt-1 text-sm text-slate-600">{content.contextTr}</p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowScript((s) => !s)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
-          >
-            {showScript ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-            {showScript ? 'Metni Gizle' : 'Metni Göster'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {isTeacher && (
+              <button
+                type="button"
+                onClick={() => setShowTeacherKey((v) => !v)}
+                className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                  showTeacherKey
+                    ? 'border-amber-300 bg-amber-100 text-amber-950'
+                    : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                }`}
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                <span>{showTeacherKey ? 'Cevap & Çeviriyi Gizle' : 'Cevapları Göster / Çeviriyi Aç'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowScript((s) => !s)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+            >
+              {showScript ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              {showScript ? 'Metni Gizle' : 'Metni Göster'}
+            </button>
+          </div>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -119,7 +139,7 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
           )}
         </div>
 
-        {showScript && (
+        {(showScript || (isTeacher && showTeacherKey)) && (
           <div className="animate-fade-up mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
             <div className="font-medium leading-relaxed text-slate-900">{content.script}</div>
             <div className="mt-2 border-t border-slate-200 pt-2 text-xs leading-relaxed text-slate-600">
@@ -167,6 +187,14 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
               {answered && (
                 <div className={`mt-3 flex items-start gap-2 text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`}>
                   {isCorrect ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0" />}
+                  <span>{q.explanationTr}</span>
+                </div>
+              )}
+              {isTeacher && showTeacherKey && (
+                <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs text-amber-950">
+                  <span className="font-bold">Doğru Cevap: </span>
+                  <span className="font-semibold text-emerald-800">{q.options[q.correctIndex]}</span>
+                  <span className="mx-1.5 text-amber-400">·</span>
                   <span>{q.explanationTr}</span>
                 </div>
               )}
@@ -286,6 +314,13 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
             </span>
           )}
         </div>
+
+        {isTeacher && showTeacherKey && (
+          <div className="animate-fade-up mt-4 rounded-xl border border-amber-200 bg-amber-50/90 px-3.5 py-2.5 text-xs text-amber-950">
+            <span className="font-bold">Öğretmen Cevap Anahtarı (Doğru Sıralama): </span>
+            <span className="font-semibold text-emerald-800">{content.orderTask.audioText}</span>
+          </div>
+        )}
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5">

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, RotateCcw, Timer, Trophy, Volume2 } from 'lucide-react';
+import { CheckCircle2, KeyRound, RotateCcw, Timer, Trophy, Volume2 } from 'lucide-react';
+import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { MatchingPair } from '@/src/types/curriculum';
 import { speakEnglish } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
@@ -21,6 +22,8 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export function MatchingModule({ pairs, bestSeconds, completed, onComplete }: MatchingModuleProps) {
+  const { isTeacher } = useTeacherMode();
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [round, setRound] = useState(0);
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [selectedRight, setSelectedRight] = useState<string | null>(null);
@@ -92,15 +95,52 @@ export function MatchingModule({ pairs, bestSeconds, completed, onComplete }: Ma
             <span className="text-emerald-700">En iyi: {bestSeconds} sn</span>
           )}
         </div>
-        <button
-          type="button"
-          onClick={handleRestart}
-          className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Yeniden Karıştır
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {isTeacher && !finished && (
+            <button
+              type="button"
+              onClick={() => setShowTeacherKey((v) => !v)}
+              className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                showTeacherKey
+                  ? 'border-amber-300 bg-amber-100 text-amber-950'
+                  : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              {showTeacherKey ? 'Cevapları Gizle' : 'Cevapları Göster'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleRestart}
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Yeniden Karıştır
+          </button>
+        </div>
       </div>
+
+      {isTeacher && showTeacherKey && !finished && (
+        <div className="animate-fade-up rounded-2xl border border-amber-200 bg-amber-50/90 p-4">
+          <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-amber-950">
+            <KeyRound className="h-3.5 w-3.5 text-amber-700" />
+            <span>Öğretmen Cevap Anahtarı ({pairs.length} Eşleştirme)</span>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {pairs.map((p) => (
+              <div
+                key={p.id}
+                className="flex items-center justify-between gap-2 rounded-xl border border-amber-200/80 bg-white px-3 py-2 text-xs"
+              >
+                <span className="font-bold text-slate-900">{p.left}</span>
+                <span className="text-slate-400">↔</span>
+                <span className="font-semibold text-[#0F766E] text-right">{p.right}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {finished ? (
         <div className="animate-pop rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center">
