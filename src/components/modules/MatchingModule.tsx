@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, KeyRound, RotateCcw, Timer, Trophy, Volume2 } from 'lucide-react';
 import { useTeacherMode } from '@/src/context/TeacherContext';
-import type { MatchingPair } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import type { GradeLevel, MatchingPair } from '@/src/types/curriculum';
+import { LISTENING_NORMAL_RATE, speakEnglish } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 
 interface MatchingModuleProps {
+  grade?: GradeLevel;
   pairs: MatchingPair[];
   bestSeconds?: number;
   completed: boolean;
@@ -21,7 +22,7 @@ function shuffle<T>(arr: T[]): T[] {
   return copy;
 }
 
-export function MatchingModule({ pairs, bestSeconds, completed, onComplete }: MatchingModuleProps) {
+export function MatchingModule({ grade, pairs, bestSeconds, completed, onComplete }: MatchingModuleProps) {
   const { isTeacher } = useTeacherMode();
   const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [round, setRound] = useState(0);
@@ -188,7 +189,7 @@ export function MatchingModule({ pairs, bestSeconds, completed, onComplete }: Ma
                     type="button"
                     disabled={isMatched}
                     onClick={() => {
-                      speakEnglish(item.left, 0.95);
+                      speakEnglish(item.left, LISTENING_NORMAL_RATE, undefined, undefined, { grade });
                       setSelectedLeft(item.id);
                     }}
                     className="flex flex-1 items-center justify-between gap-2 text-left text-sm font-semibold disabled:cursor-default cursor-pointer"
@@ -198,7 +199,7 @@ export function MatchingModule({ pairs, bestSeconds, completed, onComplete }: Ma
                   </button>
                   <button
                     type="button"
-                    onClick={() => speakEnglish(item.left, 0.92)}
+                    onClick={() => speakEnglish(item.left, LISTENING_NORMAL_RATE, undefined, undefined, { grade })}
                     aria-label={`${item.left} seslendir`}
                     className="rounded-lg p-1 text-slate-400 hover:bg-white/70 hover:text-emerald-700 cursor-pointer"
                   >

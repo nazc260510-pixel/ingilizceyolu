@@ -1,21 +1,29 @@
-import { useState } from 'react';
-import { BookOpen, CheckCircle2, KeyRound, Volume2, XCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BookOpen, CheckCircle2, KeyRound, Loader2, Volume2, XCircle } from 'lucide-react';
 import { useTeacherMode } from '@/src/context/TeacherContext';
-import type { ReadingContent } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import type { GradeLevel, ReadingContent } from '@/src/types/curriculum';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 
 interface ReadingModuleProps {
+  grade?: GradeLevel;
   content: ReadingContent;
   completed: boolean;
   onComplete: () => void;
 }
 
-export function ReadingModule({ content, completed, onComplete }: ReadingModuleProps) {
+export function ReadingModule({ grade, content, completed, onComplete }: ReadingModuleProps) {
   const { isTeacher } = useTeacherMode();
   const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [activeHint, setActiveHint] = useState<{ word: string; tr: string } | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   // Highlight glossary terms safely without raw HTML injection
   const renderHighlightedParagraph = (text: string) => {
@@ -73,11 +81,33 @@ export function ReadingModule({ content, completed, onComplete }: ReadingModuleP
 
             <button
               type="button"
-              onClick={() => speakEnglish(content.paragraphs.join(' '), 0.9)}
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
+              disabled={isAudioLoading}
+              onClick={() =>
+                speakEnglish(
+                  content.paragraphs.join(' '),
+                  LISTENING_NORMAL_RATE,
+                  () => setIsAudioLoading(false),
+                  () => setIsAudioLoading(false),
+                  {
+                    grade,
+                    onLoadingChange: setIsAudioLoading,
+                    onError: () => setIsAudioLoading(false),
+                  }
+                )
+              }
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 disabled:opacity-75 cursor-pointer"
             >
-              <Volume2 className="h-4 w-4" />
-              Parçayı Dinle
+              {isAudioLoading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Hazırlanıyor...
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-4 w-4" />
+                  Parçayı Dinle
+                </>
+              )}
             </button>
           </div>
 
@@ -102,7 +132,11 @@ export function ReadingModule({ content, completed, onComplete }: ReadingModuleP
                 </div>
                 <button
                   type="button"
-                  onClick={() => speakEnglish(activeHint.word, 0.9)}
+                  onClick={() =>
+                    speakEnglish(activeHint.word, LISTENING_NORMAL_RATE, undefined, undefined, {
+                      grade,
+                    })
+                  }
                   className="rounded-lg bg-white p-1.5 text-amber-800 hover:bg-amber-100 cursor-pointer"
                 >
                   <Volume2 className="h-4 w-4" />

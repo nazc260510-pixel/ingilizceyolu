@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -11,10 +11,16 @@ import {
   Turtle,
   Volume2,
 } from 'lucide-react';
-import type { VocabItem } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import type { GradeLevel, VocabItem } from '@/src/types/curriculum';
+import {
+  LISTENING_NORMAL_RATE,
+  LISTENING_SLOW_RATE,
+  speakEnglish,
+  stopSpeaking,
+} from '@/src/utils/audio';
 
 interface VocabularyModuleProps {
+  grade?: GradeLevel;
   unitTitle: string;
   items: VocabItem[];
   learnedVocabIds: string[];
@@ -24,6 +30,7 @@ interface VocabularyModuleProps {
 }
 
 export function VocabularyModule({
+  grade,
   unitTitle,
   items,
   learnedVocabIds,
@@ -68,7 +75,14 @@ export function VocabularyModule({
     URL.revokeObjectURL(url);
   };
 
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
   const goCard = (nextIdx: number) => {
+    stopSpeaking();
     setFlipped(false);
     setIndex((nextIdx + items.length) % items.length);
   };
@@ -164,7 +178,7 @@ export function VocabularyModule({
                 >
                   <button
                     type="button"
-                    onClick={() => speakEnglish(current.en, 0.95)}
+                    onClick={() => speakEnglish(current.en, LISTENING_NORMAL_RATE, undefined, undefined, { grade })}
                     className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                   >
                     <Volume2 className="h-4 w-4" />
@@ -172,7 +186,7 @@ export function VocabularyModule({
                   </button>
                   <button
                     type="button"
-                    onClick={() => speakEnglish(current.en, 0.6)}
+                    onClick={() => speakEnglish(current.en, LISTENING_SLOW_RATE, undefined, undefined, { grade })}
                     className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
                   >
                     <Turtle className="h-4 w-4" />
@@ -204,7 +218,7 @@ export function VocabularyModule({
                 <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => speakEnglish(current.exampleEn, 0.9)}
+                    onClick={() => speakEnglish(current.exampleEn, LISTENING_NORMAL_RATE, undefined, undefined, { grade })}
                     className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
                   >
                     <Volume2 className="h-4 w-4" />
@@ -304,7 +318,7 @@ export function VocabularyModule({
                         <div className="inline-flex items-center gap-1">
                           <button
                             type="button"
-                            onClick={() => speakEnglish(item.en, 0.95)}
+                            onClick={() => speakEnglish(item.en, LISTENING_NORMAL_RATE, undefined, undefined, { grade })}
                             title="Normal hızda oku"
                             className="rounded-lg p-1.5 text-emerald-700 hover:bg-emerald-50 cursor-pointer"
                           >
@@ -312,7 +326,7 @@ export function VocabularyModule({
                           </button>
                           <button
                             type="button"
-                            onClick={() => speakEnglish(item.en, 0.6)}
+                            onClick={() => speakEnglish(item.en, LISTENING_SLOW_RATE, undefined, undefined, { grade })}
                             title="Yavaş hızda oku"
                             className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
                           >

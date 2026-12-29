@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react';
-import { Check, Lightbulb, RotateCcw, Volume2, X, Zap } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Lightbulb, Loader2, RotateCcw, Volume2, X, Zap } from 'lucide-react';
 import type { UnitContent, UnitMeta } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 import { GameSummaryModal } from './GameSummaryModal';
 
@@ -194,12 +194,33 @@ export function SentenceBuilderGame({
   const [done, setDone] = useState(false);
   const [earnedXp, setEarnedXp] = useState(0);
   const [dragUid, setDragUid] = useState<string | null>(null);
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
   const awardedRef = useRef(false);
 
   const current = sentences[index];
   const remainingPool = current
     ? current.shuffledWords.filter((item) => !placed.some((p) => p.uid === item.uid))
     : [];
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const playSentenceAudio = (sentence: string) => {
+    speakEnglish(
+      sentence,
+      LISTENING_NORMAL_RATE,
+      () => setIsAudioLoading(false),
+      () => setIsAudioLoading(false),
+      {
+        grade: unit.grade,
+        onLoadingChange: setIsAudioLoading,
+        onError: () => setIsAudioLoading(false),
+      }
+    );
+  };
 
   const handlePlaceWord = (item: { uid: string; word: string }) => {
     if (status === 'correct') return;
@@ -225,7 +246,7 @@ export function SentenceBuilderGame({
       if (!wrongAttempt) setFirstTryCount((c) => c + 1);
       setStatus('correct');
       playTone('correct');
-      speakEnglish(current.correctSentence, 0.9);
+      playSentenceAudio(current.correctSentence);
       onCelebrate();
     } else {
       setWrongAttempt(true);
@@ -235,6 +256,8 @@ export function SentenceBuilderGame({
   };
 
   const handleNext = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     if (index + 1 >= sentences.length) {
       const xp = Math.max(25, Math.round(score / 15));
       setEarnedXp(xp);
@@ -255,6 +278,8 @@ export function SentenceBuilderGame({
   };
 
   const handleRestart = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     awardedRef.current = false;
     setSeed((s) => s + 1);
     setIndex(0);
@@ -345,11 +370,21 @@ export function SentenceBuilderGame({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => speakEnglish(current.correctSentence, 0.85)}
-              className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 cursor-pointer"
+              disabled={isAudioLoading}
+              onClick={() => playSentenceAudio(current.correctSentence)}
+              className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 disabled:opacity-75 cursor-pointer"
             >
-              <Volume2 className="h-4 w-4 text-sky-600" />
-              <span>Dinle</span>
+              {isAudioLoading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin text-sky-600" />
+                  <span>Hazırlanıyor...</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-4 w-4 text-sky-600" />
+                  <span>Dinle</span>
+                </>
+              )}
             </button>
             <button
               type="button"

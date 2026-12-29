@@ -37,7 +37,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
         heading: 'Misyonumuz',
         paragraphs: [
           'İngilizce Akademi; ilkokul ve ortaokul öğrencilerinin (2, 3, 4, 5, 6, 7 ve 8. sınıflar) İngilizceyi sevmesini, eğlenerek tekrar yapmasını ve okul sınavları ile LGS’ye güvenli bir şekilde hazırlanmasını amaçlayan ücretsiz bir çevrimiçi eğitim platformudur.',
-          'Tüm içerikler; MEB İngilizce öğretim programındaki resmi ünite sırası esas alınarak hazırlanmış konu anlatımları, sesli kelime kartları, eşleştirme oyunları, boşluk doldurma, dinleme, konuşma, okuma, yazma ve çoktan seçmeli test modüllerinden oluşur.',
+          'Tüm içerikler; ilkokul ve ortaokul öğrencileri için okul derslerini destekleyecek şekilde hazırlanmış konu anlatımları, sesli kelime kartları, eşleştirme oyunları, boşluk doldurma, dinleme, konuşma, okuma, yazma ve çoktan seçmeli test modüllerinden oluşur.',
         ],
       },
       {
@@ -88,7 +88,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: '4. Çocukların Çevrimiçi Gizliliği (COPPA) ve Aile Dostu Yaklaşım',
         paragraphs: [
-          'Platformumuz 2–8. sınıf öğrencilerine yönelik eğitim içeriği sunduğundan çocukların çevrimiçi gizliliğine azami özen gösterilir. Çocuklardan bilerek kişisel kimlik verisi toplanmaz, davranışsal profilleme yapılmaz ve çocuklara yönelik kişiselleştirilmiş (hedefli) reklam gösterimi kapalı tutulur.',
+          'Platformumuz ilkokul ve ortaokul öğrencilerine yönelik eğitim içeriği sunduğundan çocukların çevrimiçi gizliliğine azami özen gösterilir. Çocuklardan bilerek kişisel kimlik verisi toplanmaz, davranışsal profilleme yapılmaz ve çocuklara yönelik kişiselleştirilmiş (hedefli) reklam gösterimi kapalı tutulur.',
         ],
       },
       {
@@ -186,9 +186,9 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
         ],
       },
       {
-        heading: '5. MEB Müfredatı Referansı ve Güncellemeler',
+        heading: '5. Eğitim İçerikleri ve Güncellemeler',
         paragraphs: [
-          'Sınıf düzeyleri ve ünite başlıkları, Millî Eğitim Bakanlığı (MEB) İngilizce Dersi Öğretim Programı’na uyum sağlamak amacıyla referans olarak kullanılmıştır. İngilizce Akademi bağımsız bir eğitim platformudur; mevzuat veya hizmet güncellemeleri doğrultusunda bu koşulları güncelleme hakkını saklı tutar.',
+          'İngilizce Akademi bağımsız bir eğitim platformudur; tüm sınıf düzeylerindeki etkinlikler ve konu başlıkları ilkokul ve ortaokul öğrencilerinin okul derslerini destekleyici kaynak olarak sunulmuştur. Hizmet güncellemeleri doğrultusunda bu koşulları güncelleme hakkını saklı tutar.',
         ],
       },
     ],
@@ -201,18 +201,18 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     icon: Mail,
     sections: [
       {
-        heading: 'Birebir Özel Ders ve Randevu',
+        heading: 'Birebir Özel Ders ve İletişim',
         paragraphs: [
-          'İlkokul 2. sınıftan ortaokul 8. sınıfa kadar tüm kademelerde MEB müfredatına uyumlu okul takviyesi, kelime ve gramer gelişimi, konuşma pratiği ve 8. sınıf LGS hazırlık süreçleri için birebir İngilizce özel ders veriyorum. Öğrencinizin seviyesine özel bir ders programı oluşturmak, müsaitlik durumunu öğrenmek ve randevu almak için aşağıdaki alandan bana doğrudan mesaj gönderebilirsiniz.',
+          'İlkokul ve ortaokul kademelerinde okul derslerini destekleyici takviye, kelime ve gramer gelişimi, konuşma pratiği ve LGS hazırlık süreçleri için birebir İngilizce özel ders veriyorum. Öğrencinizin seviyesine özel bir ders programı oluşturmak ve müsaitlik durumunu öğrenmek için aşağıdaki alandan bana doğrudan mesaj gönderebilirsiniz.',
         ],
       },
     ],
   },
 ];
 
-export const CONTACT_TITLE = 'Birebir Özel Ders ve Randevu';
+export const CONTACT_TITLE = 'Birebir Özel Ders ve İletişim';
 export const CONTACT_DESCRIPTION =
-  'İlkokul 2. sınıftan ortaokul 8. sınıfa kadar tüm kademelerde MEB müfredatına uyumlu okul takviyesi, kelime ve gramer gelişimi, konuşma pratiği ve 8. sınıf LGS hazırlık süreçleri için birebir İngilizce özel ders veriyorum. Öğrencinizin seviyesine özel bir ders programı oluşturmak, müsaitlik durumunu öğrenmek ve randevu almak için aşağıdaki alandan bana doğrudan mesaj gönderebilirsiniz.';
+  'İlkokul ve ortaokul kademelerinde okul derslerini destekleyici takviye, kelime ve gramer gelişimi, konuşma pratiği ve LGS hazırlık süreçleri için birebir İngilizce özel ders veriyorum. Öğrencinizin seviyesine özel bir ders programı oluşturmak ve müsaitlik durumunu öğrenmek için aşağıdaki alandan bana doğrudan mesaj gönderebilirsiniz.';
 
 const WEB3FORMS_ACCESS_KEY = '65017d09-3e85-42a0-966a-bcb18d9d9b08';
 
@@ -310,7 +310,7 @@ export function ContactForm({
           </div>
           <div className="min-w-0 flex-1 pt-0.5">
             <p className="font-display text-sm font-bold leading-snug text-emerald-900 sm:text-base">
-              Randevu talebiniz alınmıştır, en kısa sürede dönüş yapılacaktır.
+              Mesajınız alınmıştır, en kısa sürede dönüş yapılacaktır.
             </p>
           </div>
         </div>
@@ -353,7 +353,7 @@ export function ContactForm({
                 setErrorMsg('');
               }
             }}
-            placeholder="Lütfen mesajınızda adınızı soyadınızı, öğrencinin kaçıncı sınıf olduğunu (2-8. sınıf), ders amacını (okul takviye, LGS vb.), uygun gün/saat aralıklarını ve size dönüş yapabileceğim iletişim tercihini belirtiniz."
+            placeholder="Lütfen mesajınızda adınızı soyadınızı, öğrencinin kaçıncı sınıf olduğunu, ders amacını (okul takviye, LGS vb.), uygun gün/saat aralıklarını ve size dönüş yapabileceğim iletişim tercihini belirtiniz."
             className="w-full resize-y min-h-[132px] rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
           />
         </div>
@@ -381,7 +381,7 @@ export function ContactForm({
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                <span>Randevu Talebi Gönder</span>
+                <span>Mesaj Gönder</span>
               </>
             )}
           </button>
@@ -506,7 +506,7 @@ export function LegalModal({
                     </button>
                   </div>
                 )}
-              {doc.id === 'contact' && section.heading === 'Birebir Özel Ders ve Randevu' && (
+              {doc.id === 'contact' && section.heading === 'Birebir Özel Ders ve İletişim' && (
                 <div className="pt-2">
                   <ContactForm />
                 </div>

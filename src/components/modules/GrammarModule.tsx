@@ -1,9 +1,15 @@
-import { CheckCircle2, Lightbulb, MessageCircle, Volume2 } from 'lucide-react';
+import { CheckCircle2, Lightbulb, Volume2 } from 'lucide-react';
 import { InteractiveDialogueCard } from '@/src/components/dialogue/InteractiveDialogueCard';
-import type { GrammarContent, GrammarFormulaPart, GrammarRule } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import type {
+  GradeLevel,
+  GrammarContent,
+  GrammarFormulaPart,
+  GrammarRule,
+} from '@/src/types/curriculum';
+import { LISTENING_NORMAL_RATE, speakEnglish } from '@/src/utils/audio';
 
 interface GrammarModuleProps {
+  grade?: GradeLevel;
   content: GrammarContent;
   completed: boolean;
   onComplete: () => void;
@@ -28,7 +34,7 @@ const FORMULA_ROLE_STYLES: Record<GrammarFormulaPart['role'], string> = {
   time: 'bg-slate-200 text-slate-800 border-slate-300',
 };
 
-export function GrammarModule({ content, completed, onComplete }: GrammarModuleProps) {
+export function GrammarModule({ grade, content, completed, onComplete }: GrammarModuleProps) {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
@@ -83,7 +89,9 @@ export function GrammarModule({ content, completed, onComplete }: GrammarModuleP
                     </div>
                     <button
                       type="button"
-                      onClick={() => speakEnglish(ex.en, 0.92)}
+                      onClick={() =>
+                        speakEnglish(ex.en, LISTENING_NORMAL_RATE, undefined, undefined, { grade })
+                      }
                       aria-label="Örneği sesli dinle"
                       className="shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-emerald-700 cursor-pointer"
                     >
@@ -106,7 +114,7 @@ export function GrammarModule({ content, completed, onComplete }: GrammarModuleP
 
       {/* Interactive Dialogue Section with Person A & B Speech Bubbles */}
       {content.dialogue && content.dialogue.lines.length > 0 && (
-        <InteractiveDialogueCard dialogue={content.dialogue} />
+        <InteractiveDialogueCard grade={grade} dialogue={content.dialogue} />
       )}
 
       {/* Completion Action */}

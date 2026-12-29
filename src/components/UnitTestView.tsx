@@ -27,6 +27,10 @@ import {
 } from '@/src/data/unitQuizData';
 import type { GradeLevel } from '@/src/types/curriculum';
 import { playTone } from '@/src/utils/soundFx';
+import {
+  parseStructuredPassage,
+  type ParsedStimulusTable,
+} from '@/src/utils/stimulusTableParser';
 
 interface UnitTestViewProps {
   grade: GradeLevel;
@@ -85,6 +89,108 @@ function clearSession(grade: GradeLevel, unitNumber: number) {
   }
 }
 
+function renderTableCellContent(cell: string) {
+  const checkMatch = cell.match(/^(.*?)\s*\((✓|✗|×)\)\s*$/);
+  if (checkMatch) {
+    const label = checkMatch[1].trim();
+    const isYes = checkMatch[2] === '✓';
+    return (
+      <span className="inline-flex items-center gap-2">
+        {label && <span>{label}</span>}
+        <span
+          className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+            isYes
+              ? 'bg-emerald-100 text-emerald-700'
+              : 'bg-rose-100 text-rose-700'
+          }`}
+          aria-label={isYes ? 'Yes' : 'No'}
+        >
+          {isYes ? '✓' : '✗'}
+        </span>
+      </span>
+    );
+  }
+  return cell;
+}
+
+export function StructuredTableCard({
+  table,
+  label = 'Information & Table',
+}: {
+  table: ParsedStimulusTable;
+  label?: string;
+}) {
+  const isNarrowIndexCol = table.headers[0] === '#' || table.headers[0] === 'Step';
+
+  return (
+    <div className="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-sky-50/80 px-4 py-2.5">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-sky-800">
+          <BookOpen className="h-3.5 w-3.5 shrink-0" />
+          <span>{table.caption || label}</span>
+        </div>
+        {table.caption && (
+          <span className="text-[11px] font-semibold text-sky-700/80">{label}</span>
+        )}
+      </div>
+
+      {table.introText && (
+        <p className="border-b border-slate-200 bg-slate-50/60 px-4 py-3 text-sm font-medium leading-relaxed text-slate-800">
+          {table.introText}
+        </p>
+      )}
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[360px] border-collapse text-left text-sm">
+          <thead>
+            <tr className="bg-slate-900 text-white">
+              {table.headers.map((head, hIdx) => (
+                <th
+                  key={`${head}-${hIdx}`}
+                  className={`border-r border-slate-700/60 px-3.5 py-2.5 text-xs font-bold whitespace-nowrap last:border-r-0 ${
+                    hIdx === 0 && isNarrowIndexCol ? 'w-12 text-center' : ''
+                  }`}
+                >
+                  {head}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, rIdx) => (
+              <tr
+                key={rIdx}
+                className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'}
+              >
+                {row.map((cell, cIdx) => (
+                  <td
+                    key={`${rIdx}-${cIdx}`}
+                    className={`border-t border-r border-slate-200 px-3.5 py-2.5 align-middle last:border-r-0 ${
+                      cIdx === 0
+                        ? isNarrowIndexCol
+                          ? 'text-center font-bold text-sky-800 tabular-nums'
+                          : 'font-bold text-slate-900 whitespace-nowrap'
+                        : 'text-slate-700'
+                    }`}
+                  >
+                    {renderTableCellContent(cell)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {table.footerQuote && (
+        <div className="border-t border-slate-200 bg-slate-50/70 px-4 py-2.5 text-center text-xs font-semibold italic text-slate-600">
+          {table.footerQuote}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function QuestionStimulus({ question }: { question: Pick<UnitQuizQuestion, 'format' | 'dialogueLines' | 'passage' | 'invitation' | 'chatMessages' | 'table'> }) {
   if (question.format === 'dialogue' && question.dialogueLines) {
     return (
@@ -104,17 +210,16 @@ export function QuestionStimulus({ question }: { question: Pick<UnitQuizQuestion
   }
 
   if (question.format === 'reading' && question.passage) {
-    const isTableLike =
-      question.passage.includes('\n') &&
-      (question.passage.includes('|') ||
-        question.passage.includes('→') ||
-        question.passage.includes('•') ||
-        question.passage.toLowerCase().includes('table'));
+    const parsedTable = parseStructuredPassage(question.passage);
+    if (parsedTable) {
+      return <StructuredTableCard table={parsedTable} />;
+    }
+
     return (
       <div className="mb-5 rounded-2xl border border-sky-200 bg-sky-50/50 p-4 sm:p-5">
         <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-sky-800">
           <BookOpen className="h-3.5 w-3.5" />
-          {isTableLike ? 'Information & Table' : 'Reading Passage'}
+          Reading Passage
         </div>
         <p className="whitespace-pre-line text-sm font-medium leading-relaxed text-slate-800 sm:text-base">
           {question.passage}
@@ -254,14 +359,6 @@ export function QuestionStimulus({ question }: { question: Pick<UnitQuizQuestion
   return null;
 }
 
-function AdSlot({ label }: { label: string }) {
-  return (
-    <div className="ad-slot" role="complementary" aria-label={label}>
-      <span className="ad-slot-label">Reklam Alanı</span>
-      <span className="ad-slot-hint">{label}</span>
-    </div>
-  );
-}
 
 export function UnitTestView({
   grade,
@@ -493,7 +590,6 @@ export function UnitTestView({
           <span className="tabular-nums">Sonuç Ekranı</span>
         </div>
 
-        <AdSlot label="AdSense uyumlu içerik arası reklam yer tutucu" />
 
         {/* Başarı Karnesi */}
         <section
@@ -719,8 +815,6 @@ export function UnitTestView({
         />
       </div>
 
-      {/* AdSense placeholder right above the question card */}
-      <AdSlot label="Soru kartı üstü reklam alanı (AdSense uyumlu)" />
 
       {/* Question Card */}
       <article
@@ -914,9 +1008,6 @@ export function UnitTestView({
         </div>
       </article>
 
-      {isChecked && (
-        <AdSlot label="Açıklama altı reklam alanı (temiz boşluklu)" />
-      )}
 
       {/* Bottom link back to unit topic */}
       <div className="mt-6 text-center">

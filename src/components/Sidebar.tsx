@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   BarChart3,
+  BookOpen,
   BookOpenCheck,
   ChevronDown,
   ChevronRight,
@@ -12,6 +13,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Timer,
+  Wrench,
   X,
 } from 'lucide-react';
 import { BrandLogo } from '@/src/components/BrandLogo';
@@ -23,6 +25,8 @@ export type SidebarActiveSection =
   | 'classes'
   | 'lgsMock'
   | 'vocabulary'
+  | 'workshop'
+  | 'stories'
   | 'mistakes'
   | 'analytics'
   | 'contact'
@@ -44,6 +48,8 @@ interface SidebarProps {
   onSelectGrade: (grade: GradeLevel) => void;
   onOpenLgsMock: () => void;
   onOpenVocabulary: () => void;
+  onOpenWorkshop: () => void;
+  onOpenStories: () => void;
   onOpenMistakes: () => void;
   onOpenAnalytics: () => void;
   onOpenContact: () => void;
@@ -66,6 +72,8 @@ export function Sidebar({
   onSelectGrade,
   onOpenLgsMock,
   onOpenVocabulary,
+  onOpenWorkshop,
+  onOpenStories,
   onOpenMistakes,
   onOpenAnalytics,
   onOpenContact,
@@ -159,17 +167,17 @@ export function Sidebar({
           aria-label="Ana kenar menüsü"
           className="flex-1 overflow-y-auto px-3 py-4 space-y-1.5"
         >
-          {/* 1. Genel Durum (Ana Sayfa) */}
+          {/* 1. Ana Sayfa */}
           <button
             type="button"
             onClick={() => handleNavClick(onGoHome)}
-            title={isCollapsed ? 'Genel Durum' : undefined}
+            title={isCollapsed ? 'Ana Sayfa' : undefined}
             className={`${navItemClass(activeSection === 'home')} ${
               isCollapsed ? 'justify-center px-0' : ''
             }`}
           >
             <LayoutDashboard className="h-5 w-5 shrink-0" />
-            {!isCollapsed && <span className="truncate">Genel Durum</span>}
+            {!isCollapsed && <span className="truncate">Ana Sayfa</span>}
           </button>
 
           {/* 2. Sınıflar & Ünite Testleri (Accordion) */}
@@ -263,6 +271,32 @@ export function Sidebar({
           >
             <Layers className="h-5 w-5 shrink-0" />
             {!isCollapsed && <span className="truncate">Kelime Kartları</span>}
+          </button>
+
+          {/* 5. Pratik & Kelime Atölyesi */}
+          <button
+            type="button"
+            onClick={() => handleNavClick(onOpenWorkshop)}
+            title={isCollapsed ? 'Pratik & Kelime Atölyesi' : undefined}
+            className={`${navItemClass(activeSection === 'workshop')} ${
+              isCollapsed ? 'justify-center px-0' : ''
+            }`}
+          >
+            <Wrench className="h-5 w-5 shrink-0" />
+            {!isCollapsed && <span className="truncate">Pratik &amp; Kelime Atölyesi</span>}
+          </button>
+
+          {/* 6. Hikaye Kitapları */}
+          <button
+            type="button"
+            onClick={() => handleNavClick(onOpenStories)}
+            title={isCollapsed ? 'Hikaye Kitapları' : undefined}
+            className={`${navItemClass(activeSection === 'stories')} ${
+              isCollapsed ? 'justify-center px-0' : ''
+            }`}
+          >
+            <BookOpen className="h-5 w-5 shrink-0" />
+            {!isCollapsed && <span className="truncate">Hikaye Kitapları</span>}
           </button>
 
           {/* 4. Hata Defterim */}

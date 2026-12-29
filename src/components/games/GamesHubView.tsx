@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Gamepad2, Play, Trophy } from 'lucide-react';
+import { ArrowLeft, BookOpen, Gamepad2, GraduationCap, Play, Trophy } from 'lucide-react';
 import {
   GRADES_META,
   getGradeMeta,
@@ -9,6 +9,7 @@ import {
 } from '@/src/data/curriculumData';
 import { UnitIllustration } from '@/src/components/illustrations/UnitIllustration';
 import type { GradeLevel } from '@/src/types/curriculum';
+import { setActiveSpeechGrade, stopSpeaking } from '@/src/utils/audio';
 import { CityExplorerGame } from './CityExplorerGame';
 import { DialogueMasterGame } from './DialogueMasterGame';
 import { MemoryFlipGame } from './MemoryFlipGame';
@@ -255,10 +256,21 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
   const [highScores, setHighScores] = useState<GameScoreMap>(() => loadGameHighScores());
 
   useEffect(() => {
+    setActiveSpeechGrade(selectedGrade);
+  }, [selectedGrade]);
+
+  useEffect(() => {
     if (!activeGame) {
+      stopSpeaking();
       setHighScores(loadGameHighScores());
     }
   }, [activeGame]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   const units = getUnitsByGrade(selectedGrade);
   const gradeMeta = getGradeMeta(selectedGrade);
@@ -396,10 +408,11 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
         </div>
       </div>
 
-      {/* Step 1: Grade selector (2-8) */}
+      {/* Grade selector (2-8) */}
       <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="mb-3 text-xs font-semibold text-slate-500">
-          1. Sınıfını Seç (2–8. Sınıf)
+        <div className="mb-3 flex items-center gap-1.5 text-xs font-bold text-slate-700">
+          <GraduationCap className="h-4 w-4 text-emerald-700" />
+          <span>Sınıfını Seç</span>
         </div>
         <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {GRADES_META.map((meta) => {
@@ -422,11 +435,12 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
           })}
         </div>
 
-        {/* Step 2: Unit selector (1-10) */}
+        {/* Unit selector (1-10) */}
         <div className="mt-5 border-t border-slate-100 pt-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-slate-500">
-              2. Üniteni Seç ({selectedGrade}. Sınıf)
+            <span className="flex items-center gap-1.5 font-bold text-slate-700">
+              <BookOpen className="h-4 w-4 text-emerald-700" />
+              <span>Üniteni Seç</span>
             </span>
             {currentUnit && (
               <span className="font-semibold text-emerald-700">
@@ -466,11 +480,12 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
         </div>
       </section>
 
-      {/* Step 3: 8 Mini-Game Selection Cards */}
+      {/* 8 Mini-Game Selection Cards */}
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-semibold text-slate-500">
-            3. Mini Oyununu Seç ve Oyna ({GAME_CARDS.length} Oyun)
+          <span className="flex items-center gap-1.5 font-bold text-slate-700">
+            <Gamepad2 className="h-4 w-4 text-emerald-700" />
+            <span>Mini Oyununu Seç ve Oyna ({GAME_CARDS.length} Oyun)</span>
           </span>
           {currentUnit && (
             <span className="font-semibold text-slate-600">

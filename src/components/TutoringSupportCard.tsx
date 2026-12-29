@@ -22,7 +22,7 @@ export function TutoringSupportCard({ onOpenContact }: TutoringSupportCardProps)
             Eksik kaldığın konularda birebir rehberlik ve özel ders desteği almak ister misin?
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-            2. sınıftan 8. sınıf LGS’ye kadar seviyene özel ders planı ve randevu bilgisi için hemen ulaşabilirsin.
+            Seviyene özel ders planı ve bilgi için hemen ulaşabilirsin.
           </p>
         </div>
       </div>

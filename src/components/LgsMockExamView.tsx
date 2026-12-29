@@ -303,17 +303,15 @@ export function LgsMockExamView({
         };
       });
 
-      const net = Math.max(0, correctCount - wrongCount / 3);
       const score =
         activeExam.questions.length > 0
-          ? Math.max(0, Math.round((net / activeExam.questions.length) * 100))
+          ? Math.round((correctCount / activeExam.questions.length) * 100)
           : 0;
 
       const updatedResults = saveLgsExamResult({
         examId: activeExam.id,
         completed: true,
         score,
-        net: Number(net.toFixed(2)),
         correct: correctCount,
         wrong: wrongCount,
         blank: blankCount,
@@ -362,7 +360,6 @@ export function LgsMockExamView({
         correct: 0,
         wrong: 0,
         blank: 0,
-        net: 0,
         score: 0,
         elapsedSeconds: 0,
         unitStats: [] as Array<{
@@ -410,10 +407,9 @@ export function LgsMockExamView({
       unitMap.set(item.unitNumber, existing);
     });
 
-    const net = Math.max(0, correct - wrong / 3);
     const score =
       activeExam.questions.length > 0
-        ? Math.max(0, Math.round((net / activeExam.questions.length) * 100))
+        ? Math.round((correct / activeExam.questions.length) * 100)
         : 0;
     const elapsedSeconds = Math.max(0, EXAM_DURATION_SECONDS - timeLeft);
 
@@ -421,7 +417,6 @@ export function LgsMockExamView({
       correct,
       wrong,
       blank,
-      net,
       score,
       elapsedSeconds,
       unitStats: Array.from(unitMap.values()).sort((a, b) => a.unitNumber - b.unitNumber),
@@ -441,13 +436,13 @@ export function LgsMockExamView({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E]">
               <GraduationCap className="h-4 w-4" />
-              <span>8. Sınıf MEB Uyumlu Sınav Merkezi</span>
+              <span>Okul Derslerini Destekleyici Etkinlik ve Testler</span>
             </div>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               LGS Deneme Sınavları
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
-              Gerçek MEB LGS formatında grafik, tablo, mesajlaşma ekranı, diyalog, paragraf ve senaryo analizlerinden oluşan 10 soruluk özgün deneme sınavları.
+              8. sınıf LGS soru tarzını destekleyen grafik, tablo, mesajlaşma ekranı, diyalog, paragraf ve senaryo analizlerinden oluşan 10 soruluk özgün deneme sınavları.
             </p>
           </div>
 
@@ -492,9 +487,9 @@ export function LgsMockExamView({
               <Target className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs font-medium text-slate-500">Değerlendirme Kuralı</div>
+              <div className="text-xs font-medium text-slate-500">Süre ve Değerlendirme</div>
               <div className="font-display text-sm font-bold text-slate-900">
-                15 Dk · 3 Yanlış 1 Doğruyu Götürür
+                15 Dk · Doğru / Yanlış / Başarı (%)
               </div>
             </div>
           </div>
@@ -527,7 +522,12 @@ export function LgsMockExamView({
                         </span>
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900 tabular-nums">
                           <Award className="h-3.5 w-3.5 text-amber-600" />
-                          <span>{record.score} Puan ({record.net.toFixed(2)} Net)</span>
+                          <span>
+                            %{exam.questions.length > 0
+                              ? Math.round((record.correct / exam.questions.length) * 100)
+                              : record.score}{' '}
+                            Başarı ({record.correct} D / {record.wrong} Y)
+                          </span>
                         </span>
                       </div>
                     ) : (
@@ -631,17 +631,16 @@ export function LgsMockExamView({
             </p>
           </div>
 
-          {/* Net / Puan Summary Table */}
+          {/* Summary Table */}
           <div className="mt-7 overflow-hidden rounded-2xl border border-slate-200">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[460px] border-collapse text-center text-sm">
+              <table className="w-full min-w-[360px] border-collapse text-center text-sm">
                 <thead>
                   <tr className="bg-slate-900 text-white">
                     <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Doğru</th>
                     <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Yanlış</th>
                     <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Boş</th>
-                    <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">LGS Net</th>
-                    <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Puan</th>
+                    <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide">Başarı</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -650,17 +649,11 @@ export function LgsMockExamView({
                     <td className="px-4 py-4 text-rose-600">{results.wrong}</td>
                     <td className="px-4 py-4 text-slate-500">{results.blank}</td>
                     <td className="bg-emerald-50/70 px-4 py-4 text-emerald-800">
-                      {results.net.toFixed(2)}
-                    </td>
-                    <td className="bg-amber-50/60 px-4 py-4 text-amber-800">
-                      {results.score} / 100
+                      %{results.score}
                     </td>
                   </tr>
                 </tbody>
               </table>
-            </div>
-            <div className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-xs font-medium text-slate-600">
-              MEB LGS değerlendirme kuralına göre 3 yanlış 1 doğruyu götürür (Net = Doğru − Yanlış / 3).
             </div>
           </div>
 
@@ -850,8 +843,8 @@ export function LgsMockExamView({
 
         <ShareResultCard
           title={`İngilizce Akademi · ${activeExam.title} Sonucum`}
-          summaryLine={`LGS Net: ${results.net.toFixed(2)} · ${results.score} Puan (${results.correct} doğru, ${results.wrong} yanlış, ${results.blank} boş)`}
-          shareText={`İngilizce Akademi ${activeExam.title} sonucum: ${results.score} Puan (${results.net.toFixed(2)} Net)! (${results.correct} doğru, ${results.wrong} yanlış, ${results.blank} boş · Süre: ${formatTimer(results.elapsedSeconds)})`}
+          summaryLine={`Başarı: %${results.score} (${results.correct} doğru, ${results.wrong} yanlış, ${results.blank} boş)`}
+          shareText={`İngilizce Akademi ${activeExam.title} sonucum: %${results.score} başarı! (${results.correct} doğru, ${results.wrong} yanlış, ${results.blank} boş · Süre: ${formatTimer(results.elapsedSeconds)})`}
         />
 
         <TutoringSupportCard onOpenContact={onOpenContact} />
@@ -1117,7 +1110,7 @@ export function LgsMockExamView({
               className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800 cursor-pointer"
             >
               <Flag className="h-4 w-4" />
-              <span>Sınavı Bitir ve Neti Gör</span>
+              <span>Sınavı Bitir ve Sonucu Gör</span>
             </button>
           )}
         </div>

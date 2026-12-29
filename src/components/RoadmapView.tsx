@@ -80,7 +80,7 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnit
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className={`text-xs font-semibold ${gradeMeta.accentText}`}>
-              {gradeMeta.stage} · MEB İngilizce Müfredatı
+              {gradeMeta.stage} · İngilizce Öğrenme Yolu
             </div>
             <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900">
               {gradeMeta.title} Yol Haritası

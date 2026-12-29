@@ -19,11 +19,13 @@ import { UnitTestView } from '@/src/components/UnitTestView';
 import { UnitWorkspace } from '@/src/components/UnitWorkspace';
 import { VocabularyHubView } from '@/src/components/VocabularyHubView';
 import { GamesHubView } from '@/src/components/games/GamesHubView';
+import { StorybooksView } from '@/src/components/stories/StorybooksView';
+import { PracticeWorkshopView } from '@/src/components/workshop/PracticeWorkshopView';
 import { TeacherProvider } from '@/src/context/TeacherContext';
 import { ALL_UNITS_META, getUnitMeta } from '@/src/data/curriculumMeta';
 import type { UnitQuizQuestion } from '@/src/data/unitQuizData';
 import type { GradeLevel, ModuleId, UserProgress } from '@/src/types/curriculum';
-import { MODULES } from '@/src/utils/audio';
+import { MODULES, stopSpeaking } from '@/src/utils/audio';
 import { initConsentOnBoot } from '@/src/utils/consent';
 import {
   clearTeacherSession,
@@ -58,6 +60,8 @@ type ViewState =
   | { kind: 'home' }
   | { kind: 'lgsMock' }
   | { kind: 'vocabulary' }
+  | { kind: 'workshop' }
+  | { kind: 'stories' }
   | { kind: 'mistakes' }
   | { kind: 'analytics' }
   | { kind: 'contact' }
@@ -65,6 +69,19 @@ type ViewState =
   | { kind: 'roadmap'; grade: GradeLevel }
   | { kind: 'unit'; unitId: string; initialModule?: ModuleId }
   | { kind: 'unitTest'; grade: GradeLevel; unitNumber: number; questionNumber: number; showResult: boolean };
+
+const COMPLETED_STORIES_KEY = 'ingilizce_akademi_completed_stories_v1';
+
+function loadCompletedStoryIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(COMPLETED_STORIES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
 
 function parseParamInt(raw: string | null): number {
   const digits = String(raw ?? '').replace(/\D/g, '');
@@ -135,6 +152,9 @@ export default function App() {
   );
   const [teacherLoginOpen, setTeacherLoginOpen] = useState(false);
   const [teacherMode, setTeacherMode] = useState(false);
+  const [completedStoryIds, setCompletedStoryIds] = useState<string[]>(() =>
+    loadCompletedStoryIds()
+  );
 
   useEffect(() => {
     initConsentOnBoot();
@@ -230,6 +250,57 @@ export default function App() {
     setTeacherMode(false);
     setView({ kind: 'games' });
     scrollTop();
+  }, []);
+
+  const handleOpenStories = useCallback(() => {
+    stopSpeaking();
+    clearTestQueryParams();
+    setTeacherMode(false);
+    setView({ kind: 'stories' });
+    scrollTop();
+  }, []);
+
+  const handleOpenWorkshop = useCallback(() => {
+    stopSpeaking();
+    clearTestQueryParams();
+    setTeacherMode(false);
+    setView({ kind: 'workshop' });
+    scrollTop();
+  }, []);
+
+  const handleCompleteStory = useCallback((storyId: string, correctCount: number) => {
+    setCompletedStoryIds((prev) => {
+      if (prev.includes(storyId)) return prev;
+      const next = [...prev, storyId];
+      try {
+        window.localStorage.setItem(COMPLETED_STORIES_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+
+    setProgress((prev) => {
+      const xpBonus = 20 + correctCount * 5;
+      const res = recordGameBonus(prev, xpBonus);
+      if (res.newlyUnlockedBadges.length > 0) {
+        const badge = getBadgeById(res.newlyUnlockedBadges[0]);
+        setToast({
+          id: Date.now(),
+          kind: 'badge',
+          title: `Yeni Rozet: ${badge?.title || 'Hikaye Tamamlandı!'}`,
+          subtitle: `Hikaye Kitabı (${correctCount}/4) · +${res.xpEarned} XP kazandın`,
+        });
+      } else {
+        setToast({
+          id: Date.now(),
+          kind: 'xp',
+          title: `Hikaye Tamamlandı: +${res.xpEarned} XP`,
+          subtitle: `Anlama Testi: ${correctCount} / 4 doğru · Toplam: ${res.nextProgress.xp} XP`,
+        });
+      }
+      return res.nextProgress;
+    });
   }, []);
 
   const handleCelebrate = useCallback(() => {
@@ -432,7 +503,7 @@ export default function App() {
         ? ['first-step', 'lgs-candidate', 'perfect-score']
         : ['first-step', 'lgs-candidate'];
       const xpBonus = 60;
-      const net = Math.max(0, correctCount - wrongCount / 3).toFixed(2);
+      const pct = items.length > 0 ? Math.round((correctCount / items.length) * 100) : 0;
 
       setProgress((prev) => {
         const res = grantBadges(prev, toGrant, xpBonus);
@@ -446,14 +517,14 @@ export default function App() {
             id: Date.now(),
             kind: 'badge',
             title: `Yeni Rozet: ${badge?.title || 'LGS Adayı'}`,
-            subtitle: `LGS Net: ${net} · +${xpBonus} XP kazandın`,
+            subtitle: `%${pct} başarı (${correctCount} D / ${wrongCount} Y) · +${xpBonus} XP kazandın`,
           });
         } else {
           setToast({
             id: Date.now(),
             kind: 'xp',
             title: `LGS Denemesi Tamamlandı! +${xpBonus} XP`,
-            subtitle: `LGS Net: ${net} (${correctCount} D / ${wrongCount} Y)`,
+            subtitle: `%${pct} başarı (${correctCount} D / ${wrongCount} Y)`,
           });
         }
         return res.nextProgress;
@@ -493,6 +564,8 @@ export default function App() {
       case 'home': return 'home';
       case 'lgsMock': return 'lgsMock';
       case 'vocabulary': return 'vocabulary';
+      case 'workshop': return 'workshop';
+      case 'stories': return 'stories';
       case 'mistakes': return 'mistakes';
       case 'analytics': return 'analytics';
       case 'contact': return 'contact';
@@ -571,6 +644,8 @@ export default function App() {
               onSelectGrade={handleSelectGrade}
               onOpenLgsMock={handleOpenLgsMock}
               onOpenVocabulary={handleOpenVocabulary}
+              onOpenWorkshop={handleOpenWorkshop}
+              onOpenStories={handleOpenStories}
               onOpenMistakes={handleOpenMistakes}
               onOpenAnalytics={handleOpenAnalytics}
               onOpenContact={handleOpenContact}
@@ -583,9 +658,13 @@ export default function App() {
               <Header
                 progress={progress}
                 hasTopBanner={showTeacherTopBar}
+                isStoriesActive={view.kind === 'stories'}
+                isWorkshopActive={view.kind === 'workshop'}
                 onGoHome={handleGoHome}
                 onOpenMobileMenu={() => setMobileMenuOpen(true)}
                 onSelectUnit={handleSelectUnit}
+                onOpenStories={handleOpenStories}
+                onOpenWorkshop={handleOpenWorkshop}
                 onOpenBadges={() => setBadgesOpen(true)}
               />
             )}
@@ -593,12 +672,11 @@ export default function App() {
             <main className={`flex-1 ${isTeacherModeActive ? 'w-full' : ''}`}>
           {view.kind === 'home' && (
             <HomeView
-              progress={progress}
-              learningStats={learningStats}
               onSelectGrade={handleSelectGrade}
-              onSelectUnit={handleSelectUnit}
+              onOpenVocabulary={handleOpenVocabulary}
+              onOpenAnalytics={handleOpenAnalytics}
+              onOpenStories={handleOpenStories}
               onOpenContact={handleOpenContact}
-              onOpenMistakes={handleOpenMistakes}
             />
           )}
 
@@ -617,6 +695,21 @@ export default function App() {
               onToggleLearnedVocab={handleToggleLearnedVocab}
               onCompleteModule={handleCompleteModule}
               onOpenUnit={handleSelectUnit}
+            />
+          )}
+
+          {view.kind === 'workshop' && (
+            <PracticeWorkshopView
+              onCelebrate={handleCelebrate}
+              onAwardXp={handleAwardGameXp}
+            />
+          )}
+
+          {view.kind === 'stories' && (
+            <StorybooksView
+              completedStoryIds={completedStoryIds}
+              onCompleteStory={handleCompleteStory}
+              onCelebrate={handleCelebrate}
             />
           )}
 
@@ -704,7 +797,32 @@ export default function App() {
           )}
         </main>
 
-        {!isTeacherModeActive && (
+        {!isTeacherModeActive && view.kind === 'home' && (
+          <footer className="border-t border-slate-200/80 bg-white py-6">
+            <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
+              <div className="flex items-center gap-2.5">
+                <BrandLogo className="h-7 w-7 shrink-0 rounded-lg shadow-2xs" />
+                <span className="font-display text-sm font-bold tracking-tight text-slate-900">
+                  İngilizce <span className="text-emerald-600">Akademi</span>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                <span>© {new Date().getFullYear()} İngilizce Akademi</span>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={handleOpenContact}
+                  className="font-medium text-slate-600 transition-colors hover:text-[#0F766E] cursor-pointer"
+                >
+                  İletişim
+                </button>
+              </div>
+            </div>
+          </footer>
+        )}
+
+        {!isTeacherModeActive && view.kind !== 'home' && (
           <footer className="border-t border-slate-200/80 bg-white py-7">
             <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 text-xs text-slate-500 sm:px-6">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -715,7 +833,7 @@ export default function App() {
                       İngilizce <span className="text-emerald-600">Akademi</span>
                     </div>
                     <div className="mt-0.5 text-xs text-slate-600">
-                      2–8. Sınıf Güncel MEB Müfredatı ve LGS Hazırlık Platformu
+                      Öğrenciler İçin Özel Hazırlanmış İngilizce Kaynaklar
                     </div>
                   </div>
                 </div>

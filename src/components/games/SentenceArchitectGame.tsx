@@ -1,15 +1,16 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   Lightbulb,
+  Loader2,
   RotateCcw,
   Volume2,
   XCircle,
 } from 'lucide-react';
 import { getUnitContent, getUnitsByGrade } from '@/src/data/curriculumData';
 import type { UnitContent, UnitMeta } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 import { GameSummaryModal } from './GameSummaryModal';
 import { recordGameHighScore } from './gameHighScores';
@@ -173,8 +174,30 @@ export function SentenceArchitectGame({
     isNewRecord: false,
   });
 
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
+
   const awardedRef = useRef(false);
   const current = rounds[roundIdx];
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const playSentenceAudio = (sentence: string) => {
+    speakEnglish(
+      sentence,
+      LISTENING_NORMAL_RATE,
+      () => setIsAudioLoading(false),
+      () => setIsAudioLoading(false),
+      {
+        grade: unit.grade,
+        onLoadingChange: setIsAudioLoading,
+        onError: () => setIsAudioLoading(false),
+      }
+    );
+  };
 
   const usedIds = useMemo(() => new Set(selected.map((s) => s.uid)), [selected]);
   const availableWords = useMemo(
@@ -233,7 +256,7 @@ export function SentenceArchitectGame({
       setCorrectCount((c) => c + 1);
       setStatus('correct');
       playTone('correct');
-      speakEnglish(current.correctSentence, 0.92);
+      playSentenceAudio(current.correctSentence);
     } else {
       setStatus('wrong');
       playTone('wrong');
@@ -241,6 +264,8 @@ export function SentenceArchitectGame({
   };
 
   const handleNext = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     if (roundIdx + 1 >= rounds.length) {
       const finalScore = score;
       const rec = recordGameHighScore('architect', finalScore);
@@ -264,6 +289,8 @@ export function SentenceArchitectGame({
   };
 
   const handleRestart = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     awardedRef.current = false;
     setSeed((s) => s + 1);
     setRoundIdx(0);
@@ -422,11 +449,21 @@ export function SentenceArchitectGame({
             </div>
             <button
               type="button"
-              onClick={() => speakEnglish(current.correctSentence, 0.9)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100 cursor-pointer"
+              disabled={isAudioLoading}
+              onClick={() => playSentenceAudio(current.correctSentence)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100 disabled:opacity-75 cursor-pointer"
             >
-              <Volume2 className="h-4 w-4" />
-              <span>Dinle</span>
+              {isAudioLoading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Hazırlanıyor...</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-4 w-4" />
+                  <span>Dinle</span>
+                </>
+              )}
             </button>
           </div>
         )}

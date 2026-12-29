@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight, Layers } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, ChevronDown, Layers } from 'lucide-react';
 import { VocabularyModule } from '@/src/components/modules/VocabularyModule';
 import {
   GRADES_META,
@@ -8,6 +8,7 @@ import {
   getUnitsByGrade,
 } from '@/src/data/curriculumData';
 import type { GradeLevel, ModuleId, UserProgress } from '@/src/types/curriculum';
+import { setActiveSpeechGrade, stopSpeaking } from '@/src/utils/audio';
 
 interface VocabularyHubViewProps {
   progress: UserProgress;
@@ -36,6 +37,17 @@ export function VocabularyHubView({
   const unitProg = activeUnit ? progress.units[activeUnit.id] : undefined;
   const learnedIds = unitProg?.learnedVocabIds || [];
   const isCompleted = Boolean(unitProg?.completedModules?.vocabulary);
+
+  useEffect(() => {
+    setActiveSpeechGrade(selectedGrade);
+    stopSpeaking();
+  }, [selectedGrade, selectedUnitId]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   const handleGradeChange = (grade: GradeLevel) => {
     setSelectedGrade(grade);
@@ -73,21 +85,24 @@ export function VocabularyHubView({
         )}
       </div>
 
-      {/* Grade selector */}
-      <div className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-        <div className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-          1. Sınıf Seç
-        </div>
-        <div className="flex flex-wrap gap-2">
+      {/* Compact Grade Strip & Unit Dropdown */}
+      <div className="mb-4 space-y-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs sm:p-4">
+        <div
+          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:gap-2"
+          role="tablist"
+          aria-label="Sınıf seçimi"
+        >
           {GRADES_META.map((meta) => {
             const active = meta.grade === selectedGrade;
             return (
               <button
                 key={meta.grade}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => handleGradeChange(meta.grade)}
                 style={active ? { backgroundColor: meta.accentHex, borderColor: meta.accentHex } : undefined}
-                className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer sm:text-sm ${
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
                   active
                     ? 'text-white shadow-xs'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
@@ -99,37 +114,33 @@ export function VocabularyHubView({
           })}
         </div>
 
-        <div className="mt-4 mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-          2. Ünite Seç ({gradeMeta.title})
-        </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
-          {units.map((u) => {
-            const isSelected = u.id === activeUnit?.id;
-            const vocabCount = getUnitContent(u.id)?.vocabulary.length || 0;
-            const learnedCount = progress.units[u.id]?.learnedVocabIds?.length || 0;
-            return (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => setSelectedUnitId(u.id)}
-                className={`flex flex-col rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
-                  isSelected
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-950 shadow-xs'
-                    : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-white hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1 text-[11px] font-bold">
-                  <span className={isSelected ? 'text-emerald-700' : 'text-slate-500'}>
-                    Ünite {u.unitNumber}
-                  </span>
-                  <span className="tabular-nums text-slate-400">
-                    {learnedCount}/{vocabCount}
-                  </span>
-                </div>
-                <div className="mt-0.5 truncate text-xs font-semibold">{u.title}</div>
-              </button>
-            );
-          })}
+        <div className="relative w-full sm:max-w-md">
+          <label htmlFor="vocab-unit-select" className="sr-only">
+            Ünite seçimi
+          </label>
+          <span
+            className="pointer-events-none absolute left-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-white"
+            style={{ backgroundColor: gradeMeta.accentHex }}
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+          </span>
+          <select
+            id="vocab-unit-select"
+            value={activeUnit?.id || ''}
+            onChange={(e) => setSelectedUnitId(e.target.value)}
+            className="min-h-[44px] w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/70 pl-11 pr-9 text-sm font-bold text-slate-900 shadow-2xs transition-colors hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-100 cursor-pointer"
+          >
+            {units.map((u) => {
+              const vocabCount = getUnitContent(u.id)?.vocabulary.length || 0;
+              const learnedCount = progress.units[u.id]?.learnedVocabIds?.length || 0;
+              return (
+                <option key={u.id} value={u.id}>
+                  Ünite {u.unitNumber}: {u.title} ({learnedCount}/{vocabCount} Kelime)
+                </option>
+              );
+            })}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
         </div>
       </div>
 
@@ -147,6 +158,7 @@ export function VocabularyHubView({
 
           <VocabularyModule
             key={activeUnit.id}
+            grade={selectedGrade}
             unitTitle={`${selectedGrade}-sinif-unite-${activeUnit.unitNumber}-${activeUnit.title}`}
             items={content.vocabulary}
             learnedVocabIds={learnedIds}

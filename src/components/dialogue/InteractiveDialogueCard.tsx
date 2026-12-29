@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
   KeyRound,
   Languages,
@@ -9,10 +9,11 @@ import {
   Volume2,
 } from 'lucide-react';
 import { useTeacherMode } from '@/src/context/TeacherContext';
-import type { GrammarDialogueLine } from '@/src/types/curriculum';
-import { speakEnglish, stopSpeaking } from '@/src/utils/audio';
+import type { GradeLevel, GrammarDialogueLine } from '@/src/types/curriculum';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 
 interface InteractiveDialogueCardProps {
+  grade?: GradeLevel;
   dialogue: {
     title: string;
     lines: GrammarDialogueLine[];
@@ -20,7 +21,7 @@ interface InteractiveDialogueCardProps {
   onComplete?: () => void;
 }
 
-export function InteractiveDialogueCard({ dialogue }: InteractiveDialogueCardProps) {
+export function InteractiveDialogueCard({ grade, dialogue }: InteractiveDialogueCardProps) {
   const { isTeacher } = useTeacherMode();
   const [openTranslations, setOpenTranslations] = useState<Record<number, boolean>>({});
   const [isPlayingAll, setIsPlayingAll] = useState(false);
@@ -51,7 +52,13 @@ export function InteractiveDialogueCard({ dialogue }: InteractiveDialogueCardPro
     }
   };
 
-  // Play full dialogue line by line
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  // Play full dialogue using Gemini multi-speaker TTS (two distinct voices)
   const handlePlayFullDialogue = useCallback(() => {
     if (isPlayingAll) {
       stopSpeaking();
@@ -62,38 +69,36 @@ export function InteractiveDialogueCard({ dialogue }: InteractiveDialogueCardPro
 
     if (lines.length === 0) return;
 
-    setIsPlayingAll(true);
-    let currentLine = 0;
+    const fullDialogueScript = lines
+      .map((line) => `${line.speaker}: ${line.en}`)
+      .join('\n');
 
-    const playNext = () => {
-      if (currentLine >= lines.length) {
+    setIsPlayingAll(true);
+    setActiveSpeakingIdx(null);
+    speakEnglish(
+      fullDialogueScript,
+      LISTENING_NORMAL_RATE,
+      () => setIsPlayingAll(true),
+      () => {
         setIsPlayingAll(false);
         setActiveSpeakingIdx(null);
-        return;
-      }
-
-      setActiveSpeakingIdx(currentLine);
-      const line = lines[currentLine];
-      currentLine += 1;
-
-      // Speak with slight delay between sentences
-      speakEnglish(line.en, 0.9);
-      const estDurationMs = Math.max(1800, line.en.split(' ').length * 480);
-      setTimeout(playNext, estDurationMs);
-    };
-
-    playNext();
-  }, [isPlayingAll, lines]);
+      },
+      { grade }
+    );
+  }, [grade, isPlayingAll, lines]);
 
   // Single line speaker
   const handleSpeakLine = (idx: number, text: string) => {
     stopSpeaking();
     setIsPlayingAll(false);
     setActiveSpeakingIdx(idx);
-    speakEnglish(text, 0.9);
-    setTimeout(() => {
-      setActiveSpeakingIdx((prev) => (prev === idx ? null : prev));
-    }, Math.max(1500, text.split(' ').length * 450));
+    speakEnglish(
+      text,
+      LISTENING_NORMAL_RATE,
+      () => setActiveSpeakingIdx(idx),
+      () => setActiveSpeakingIdx((prev) => (prev === idx ? null : prev)),
+      { grade }
+    );
   };
 
   if (lines.length === 0) {

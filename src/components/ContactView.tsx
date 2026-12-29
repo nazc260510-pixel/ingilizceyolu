@@ -36,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'books',
     question: 'Ekstra kitap almamız gerekiyor mu?',
     answer:
-      'Hayır. Ekstra kitap veya yardımcı kaynak masrafı yapmanıza gerek yoktur; 2–8. sınıf tüm konu anlatımları, diyaloglar, kelime oyunları ve ünite testleri sitemizde ücretsiz ve eksiksiz olarak sunulmaktadır.',
+      'Hayır. Ekstra kitap veya yardımcı kaynak masrafı yapmanıza gerek yoktur; tüm sınıf düzeylerindeki konu anlatımları, diyaloglar, kelime oyunları ve ünite testleri sitemizde ücretsiz ve eksiksiz olarak sunulmaktadır.',
   },
   {
     id: 'duration',
@@ -114,7 +114,7 @@ export function ContactView() {
           onClick={scrollToForm}
           className="btn-tactile inline-flex self-start sm:self-auto items-center gap-1.5 rounded-xl bg-[#0F766E] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#115E59] transition-colors cursor-pointer"
         >
-          <span>Randevu Formuna Geç</span>
+          <span>İletişim Formuna Geç</span>
           <ArrowDown className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -166,7 +166,7 @@ export function ContactView() {
           </div>
         </section>
 
-        {/* 2. Eğitim Yol Haritası (2–8. Sınıf ve LGS) */}
+        {/* 2. Eğitim Yol Haritası */}
         <section className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-7">
           <div className="mb-4 flex items-center gap-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0F766E]">
@@ -174,10 +174,10 @@ export function ContactView() {
             </div>
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900">
-                Eğitim Yol Haritası (2–8. Sınıf ve LGS)
+                Eğitim Yol Haritası
               </h2>
               <p className="text-xs text-slate-500">
-                MEB müfredatına %100 uyumlu, sınıf düzeyine göre kademeli ve oyunlaştırılmış ders sistemi
+                Öğrenciler için özel hazırlanmış, sınıf düzeyine göre kademeli ve oyunlaştırılmış ders sistemi
               </p>
             </div>
           </div>
@@ -191,7 +191,7 @@ export function ContactView() {
                   <span>İlkokul Kademesi (2–4. Sınıf)</span>
                 </div>
                 <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200">
-                  30 MEB Ünitesi
+                  30 Ünite
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
@@ -207,7 +207,7 @@ export function ContactView() {
                   <span>Ortaokul & LGS (5–8. Sınıf)</span>
                 </div>
                 <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-[#D97706] border border-amber-200">
-                  40 MEB Ünitesi
+                  40 Ünite
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
@@ -273,7 +273,7 @@ export function ContactView() {
       >
         <div className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E]">
           <GraduationCap className="h-4 w-4" />
-          <span>Tanışma Dersi & Birebir Randevu Başvurusu</span>
+          <span>Tanışma Dersi &amp; Birebir Özel Ders Başvurusu</span>
         </div>
 
         <p className="mb-6 text-sm leading-relaxed text-slate-700 sm:text-base">

@@ -1,30 +1,37 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
   Keyboard,
+  Loader2,
   Mic,
   MicOff,
   RotateCcw,
+  Square,
   Turtle,
   Volume2,
 } from 'lucide-react';
-import type { SpeakingItem } from '@/src/types/curriculum';
+import type { GradeLevel, SpeakingItem } from '@/src/types/curriculum';
 import {
+  LISTENING_NORMAL_RATE,
+  LISTENING_SLOW_RATE,
   getSpeechRecognitionConstructor,
   scorePronunciation,
   speakEnglish,
   startListeningSpeech,
+  stopSpeaking,
   type WordComparison,
 } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 
 interface SpeakingModuleProps {
+  grade?: GradeLevel;
   items: SpeakingItem[];
   completed: boolean;
   onComplete: () => void;
 }
 
-export function SpeakingModule({ items, completed, onComplete }: SpeakingModuleProps) {
+export function SpeakingModule({ grade, items, completed, onComplete }: SpeakingModuleProps) {
   const [step, setStep] = useState(0);
   const [practiceMode, setPracticeMode] = useState<'mic' | 'alt'>(
     getSpeechRecognitionConstructor() ? 'mic' : 'alt'
@@ -35,9 +42,58 @@ export function SpeakingModule({ items, completed, onComplete }: SpeakingModuleP
   const [result, setResult] = useState<{ score: number; comparisons: WordComparison[] } | null>(null);
   const [altInput, setAltInput] = useState('');
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const [activeAudioRate, setActiveAudioRate] = useState<number | null>(null);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
 
   const current = items[step];
+
+  useEffect(() => {
+    return () => {
+      stopRef.current?.();
+      stopSpeaking();
+    };
+  }, []);
+
+  const handlePlaySentence = (rate: typeof LISTENING_NORMAL_RATE | typeof LISTENING_SLOW_RATE) => {
+    setAudioError(null);
+    setActiveAudioRate(rate);
+    speakEnglish(
+      current.sentence,
+      rate,
+      () => {
+        setIsAudioLoading(false);
+        setIsAudioPlaying(true);
+      },
+      () => {
+        setIsAudioLoading(false);
+        setIsAudioPlaying(false);
+        setActiveAudioRate(null);
+      },
+      {
+        grade,
+        onLoadingChange: (loading) => {
+          setIsAudioLoading(loading);
+          if (loading) setIsAudioPlaying(false);
+        },
+        onError: (msg) => {
+          setAudioError(msg);
+          setIsAudioLoading(false);
+          setIsAudioPlaying(false);
+          setActiveAudioRate(null);
+        },
+      }
+    );
+  };
+
+  const handleStopAudio = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
+    setIsAudioPlaying(false);
+    setActiveAudioRate(null);
+  };
 
   const handleToggleMic = () => {
     if (isRecording) {
@@ -95,6 +151,8 @@ export function SpeakingModule({ items, completed, onComplete }: SpeakingModuleP
 
   const handleSelectStep = (idx: number) => {
     stopRef.current?.();
+    handleStopAudio();
+    setAudioError(null);
     setIsRecording(false);
     setStep(idx);
     setTranscript('');
@@ -167,21 +225,58 @@ export function SpeakingModule({ items, completed, onComplete }: SpeakingModuleP
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => speakEnglish(current.sentence, 0.92)}
-            className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-200 cursor-pointer"
+            disabled={isAudioLoading && activeAudioRate === LISTENING_NORMAL_RATE}
+            onClick={() => handlePlaySentence(LISTENING_NORMAL_RATE)}
+            className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-200 disabled:opacity-75 cursor-pointer"
           >
-            <Volume2 className="h-4 w-4 text-emerald-600" />
-            Önce Dinle
+            {isAudioLoading && activeAudioRate === LISTENING_NORMAL_RATE ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
+                Ses hazırlanıyor...
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-4 w-4 text-emerald-600" />
+                Önce Dinle
+              </>
+            )}
           </button>
           <button
             type="button"
-            onClick={() => speakEnglish(current.sentence, 0.6)}
-            className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
+            disabled={isAudioLoading && activeAudioRate === LISTENING_SLOW_RATE}
+            onClick={() => handlePlaySentence(LISTENING_SLOW_RATE)}
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200 disabled:opacity-75 cursor-pointer"
           >
-            <Turtle className="h-4 w-4" />
-            Yavaş Dinle
+            {isAudioLoading && activeAudioRate === LISTENING_SLOW_RATE ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Hazırlanıyor...
+              </>
+            ) : (
+              <>
+                <Turtle className="h-4 w-4" />
+                Yavaş Dinle
+              </>
+            )}
           </button>
+          {(isAudioPlaying || isAudioLoading) && (
+            <button
+              type="button"
+              onClick={handleStopAudio}
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
+            >
+              <Square className="h-3.5 w-3.5 fill-current" />
+              Durdur
+            </button>
+          )}
         </div>
+
+        {audioError && (
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{audioError}</span>
+          </div>
+        )}
 
         {errorMsg && (
           <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900">

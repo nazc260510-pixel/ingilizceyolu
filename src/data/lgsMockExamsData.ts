@@ -44,7 +44,6 @@ export interface LgsExamResultRecord {
   examId: string;
   completed: boolean;
   score: number; // 0 - 100
-  net: number;
   correct: number;
   wrong: number;
   blank: number;
@@ -73,7 +72,6 @@ export function saveLgsExamResult(record: LgsExamResultRecord): Record<string, L
     [record.examId]: {
       ...record,
       score: prev ? Math.max(prev.score, record.score) : record.score,
-      net: prev ? Math.max(prev.net, record.net) : record.net,
     },
   };
   if (typeof window !== 'undefined') {
@@ -96,7 +94,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
     id: 'lgs-deneme-1',
     title: 'LGS Deneme 1 (1–5. Üniteler Sarmal)',
     subtitle:
-      '1–5. ünitelerin MEB kazanımlarını ölçen; afiş, anket grafiği, mesajlaşma ekranı, telefon görüşmesi, paragraf ve senaryo analizlerinden oluşan sarmal LGS provası.',
+      '1–5. ünitelerin konularını destekleyen; afiş, anket grafiği, mesajlaşma ekranı, telefon görüşmesi, paragraf ve senaryo analizlerinden oluşan sarmal LGS provası.',
     scopeLabel: '1–5. Üniteler Sarmal',
     durationMinutes: 15,
     unitNumbers: [1, 2, 3, 4, 5],
@@ -470,7 +468,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
     id: 'lgs-deneme-2',
     title: 'LGS Deneme 2 (1–10. Üniteler Genel)',
     subtitle:
-      '8. sınıfın 10 ünitesinin tamamını kapsayan gerçek MEB LGS provası. Tablo/tarif yorumlama, telefon ve mesaj diyalogları, paragraf çıkarımları ve senaryo analizleri içerir.',
+      '8. sınıfın 10 ünitesinin tamamını kapsayan kapsamlı LGS denemesi. Tablo/tarif yorumlama, telefon ve mesaj diyalogları, paragraf çıkarımları ve senaryo analizleri içerir.',
     scopeLabel: '1–10. Üniteler Genel',
     durationMinutes: 15,
     unitNumbers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],

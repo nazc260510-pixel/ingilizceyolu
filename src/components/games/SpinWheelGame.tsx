@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, RotateCw, Volume2, XCircle, Zap } from 'lucide-react';
+import { CheckCircle2, Loader2, RotateCw, Volume2, XCircle, Zap } from 'lucide-react';
 import type { UnitContent, UnitMeta } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone, playWheelTick } from '@/src/utils/soundFx';
 import { GameSummaryModal } from './GameSummaryModal';
 
@@ -166,6 +166,7 @@ export function SpinWheelGame({
   const [lastPointsWon, setLastPointsWon] = useState(0);
   const [pointerBounce, setPointerBounce] = useState(false);
   const [earnedXp, setEarnedXp] = useState(0);
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
 
   const rafRef = useRef<number | null>(null);
   const angleRef = useRef(0);
@@ -178,8 +179,23 @@ export function SpinWheelGame({
   useEffect(() => {
     return () => {
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+      stopSpeaking();
     };
   }, []);
+
+  const playQuestionAudio = (text: string) => {
+    speakEnglish(
+      text,
+      LISTENING_NORMAL_RATE,
+      () => setIsAudioLoading(false),
+      () => setIsAudioLoading(false),
+      {
+        grade: unit.grade,
+        onLoadingChange: setIsAudioLoading,
+        onError: () => setIsAudioLoading(false),
+      }
+    );
+  };
 
   const handleSpin = () => {
     if (phase !== 'ready' || !currentQuestion) return;
@@ -227,7 +243,7 @@ export function SpinWheelGame({
         setActiveSlice(landed);
         setPhase('question');
         if (currentQuestion.speakText) {
-          speakEnglish(currentQuestion.speakText, 0.92);
+          playQuestionAudio(currentQuestion.speakText);
         }
       }
     };
@@ -259,6 +275,8 @@ export function SpinWheelGame({
   };
 
   const handleNextRound = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     if (roundIndex + 1 >= questions.length) {
       const computedXp = Math.max(20, Math.round(score / 18) + correctCount * 6);
       setEarnedXp(computedXp);
@@ -278,6 +296,8 @@ export function SpinWheelGame({
   };
 
   const handleRestart = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     awardedRef.current = false;
     setSeed((s) => s + 1);
@@ -517,11 +537,16 @@ export function SpinWheelGame({
                   {currentQuestion.speakText && (
                     <button
                       type="button"
-                      onClick={() => speakEnglish(currentQuestion.speakText!, 0.9)}
+                      disabled={isAudioLoading}
+                      onClick={() => playQuestionAudio(currentQuestion.speakText!)}
                       aria-label="Kelimeyi seslendir"
-                      className="btn-tactile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer"
+                      className="btn-tactile flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-75 cursor-pointer"
                     >
-                      <Volume2 className="h-5 w-5" />
+                      {isAudioLoading ? (
+                        <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
+                      ) : (
+                        <Volume2 className="h-5 w-5" />
+                      )}
                     </button>
                   )}
                 </div>

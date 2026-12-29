@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
   Eye,
   EyeOff,
   KeyRound,
+  Loader2,
   RotateCcw,
   Square,
   Turtle,
@@ -11,20 +13,25 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useTeacherMode } from '@/src/context/TeacherContext';
-import type { ListeningContent } from '@/src/types/curriculum';
-import { speakEnglish, stopSpeaking } from '@/src/utils/audio';
+import type { GradeLevel, ListeningContent } from '@/src/types/curriculum';
+import { setActivePlaybackRate, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 
 interface ListeningModuleProps {
+  grade?: GradeLevel;
   content: ListeningContent;
   completed: boolean;
   onComplete: () => void;
 }
 
-export function ListeningModule({ content, completed, onComplete }: ListeningModuleProps) {
+export function ListeningModule({ grade, content, completed, onComplete }: ListeningModuleProps) {
   const { isTeacher } = useTeacherMode();
   const [showTeacherKey, setShowTeacherKey] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState<0.75 | 1.0>(1.0);
+  const [activeSource, setActiveSource] = useState<'script' | 'order' | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const [showScript, setShowScript] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
 
@@ -32,19 +39,58 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [orderChecked, setOrderChecked] = useState<boolean | null>(null);
 
-  const handlePlay = (rate: number, text: string = content.script) => {
-    setIsPlaying(true);
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const handleSpeedSelect = (rate: 0.75 | 1.0) => {
+    setPlaybackRate(rate);
+    setActivePlaybackRate(rate);
+  };
+
+  const handlePlay = (
+    rate: 0.75 | 1.0,
+    text: string = content.script,
+    source: 'script' | 'order' = 'script'
+  ) => {
+    setAudioError(null);
+    setPlaybackRate(rate);
+    setActiveSource(source);
     speakEnglish(
       text,
       rate,
-      () => setIsPlaying(true),
-      () => setIsPlaying(false)
+      () => {
+        setIsLoading(false);
+        setIsPlaying(true);
+      },
+      () => {
+        setIsLoading(false);
+        setIsPlaying(false);
+        setActiveSource(null);
+      },
+      {
+        grade,
+        onLoadingChange: (loading) => {
+          setIsLoading(loading);
+          if (loading) setIsPlaying(false);
+        },
+        onError: (msg) => {
+          setAudioError(msg);
+          setIsLoading(false);
+          setIsPlaying(false);
+          setActiveSource(null);
+        },
+      }
     );
   };
 
   const handleStop = () => {
     stopSpeaking();
+    setIsLoading(false);
     setIsPlaying(false);
+    setActiveSource(null);
   };
 
   const handlePickAnswer = (qId: string, idx: number, correctIdx: number) => {
@@ -113,21 +159,56 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => handlePlay(0.92)}
-            className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 cursor-pointer"
+            disabled={isLoading && activeSource === 'script'}
+            onClick={() => handlePlay(playbackRate, content.script, 'script')}
+            className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-75 cursor-pointer"
           >
-            <Volume2 className="h-4 w-4" />
-            {isPlaying ? 'Tekrar Başlat' : 'Normal Hızda Dinle'}
+            {isLoading && activeSource === 'script' ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Ses hazırlanıyor...
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-4 w-4" />
+                {isPlaying && activeSource === 'script' ? 'Tekrar Başlat' : 'Dinle'}
+              </>
+            )}
           </button>
-          <button
-            type="button"
-            onClick={() => handlePlay(0.65)}
-            className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-200 cursor-pointer"
+
+          <div
+            className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100 p-1"
+            role="group"
+            aria-label="Dinleme hızı"
           >
-            <Turtle className="h-4 w-4" />
-            Yavaş Dinle
-          </button>
-          {isPlaying && (
+            <button
+              type="button"
+              onClick={() => handleSpeedSelect(0.75)}
+              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                playbackRate === 0.75
+                  ? 'bg-white text-sky-700 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+              title="Tane tane dinleme (0.75x)"
+            >
+              <Turtle className="h-3.5 w-3.5" />
+              0.75x
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSpeedSelect(1.0)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                playbackRate === 1.0
+                  ? 'bg-white text-sky-700 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+              title="Normal hız (1.0x)"
+            >
+              1.0x
+            </button>
+          </div>
+
+          {(isPlaying || isLoading) && (
             <button
               type="button"
               onClick={handleStop}
@@ -138,6 +219,13 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
             </button>
           )}
         </div>
+
+        {audioError && (
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{audioError}</span>
+          </div>
+        )}
 
         {(showScript || (isTeacher && showTeacherKey)) && (
           <div className="animate-fade-up mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
@@ -151,7 +239,7 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
 
       {/* Comprehension Questions */}
       <section className="space-y-4">
-        <h3 className="font-display text-lg font-bold text-slate-900">1. Dinlediğini Anlama Soruları</h3>
+        <h3 className="font-display text-lg font-bold text-slate-900">Dinlediğini Anlama Soruları</h3>
         {content.questions.map((q, qIdx) => {
           const picked = answers[q.id];
           const answered = picked !== undefined;
@@ -207,7 +295,7 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
       <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-lg font-bold text-slate-900">2. Duyduğun Cümleyi Sırala</h3>
+            <h3 className="font-display text-lg font-bold text-slate-900">Duyduğun Cümleyi Sırala</h3>
             <p className="mt-0.5 text-xs text-slate-600">
               İpucu: {content.orderTask.translationTr}
             </p>
@@ -215,19 +303,30 @@ export function ListeningModule({ content, completed, onComplete }: ListeningMod
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => handlePlay(0.9, content.orderTask.audioText)}
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-700 cursor-pointer"
+              disabled={isLoading && activeSource === 'order'}
+              onClick={() => handlePlay(1.0, content.orderTask.audioText, 'order')}
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-75 cursor-pointer"
             >
-              <Volume2 className="h-3.5 w-3.5" />
-              Cümleyi Çal
+              {isLoading && activeSource === 'order' ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Hazırlanıyor...
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-3.5 w-3.5" />
+                  Cümleyi Çal (1.0x)
+                </>
+              )}
             </button>
             <button
               type="button"
-              onClick={() => handlePlay(0.6, content.orderTask.audioText)}
-              className="btn-tactile inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
+              disabled={isLoading && activeSource === 'order'}
+              onClick={() => handlePlay(0.75, content.orderTask.audioText, 'order')}
+              className="btn-tactile inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 disabled:opacity-75 cursor-pointer"
             >
               <Turtle className="h-3.5 w-3.5" />
-              Yavaş
+              0.75x
             </button>
           </div>
         </div>

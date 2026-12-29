@@ -139,35 +139,143 @@
   animation: match-glow 0.75s ease-out;
 }
 
-/* AdSense-friendly clean ad placeholder container */
-.ad-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 92px;
-  margin: 20px 0;
-  padding: 14px 16px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 16px;
-  background-color: #f8fafc;
-  color: #94a3b8;
-  text-align: center;
+
+/* 3D Storybook Page-Flip Animations */
+.book-stage {
+  perspective: 2200px;
 }
 
-.ad-slot-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #94a3b8;
+.book-spread-shadow {
+  box-shadow:
+    0 22px 45px -16px rgba(15, 23, 42, 0.22),
+    0 4px 14px -4px rgba(15, 23, 42, 0.1),
+    inset 0 0 0 1px rgba(148, 163, 184, 0.22);
 }
 
-.ad-slot-hint {
-  margin-top: 2px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748b;
+.book-spine-left {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0) 86%, rgba(120, 53, 15, 0.06) 96%, rgba(15, 23, 42, 0.14) 100%);
+}
+
+.book-spine-right {
+  background: linear-gradient(270deg, rgba(15, 23, 42, 0) 86%, rgba(120, 53, 15, 0.06) 96%, rgba(15, 23, 42, 0.14) 100%);
+}
+
+.book-flip-sheet-next {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 236, 214, 0.98) 0%,
+    rgba(255, 253, 247, 0.99) 22%,
+    rgba(251, 245, 230, 0.98) 78%,
+    rgba(226, 212, 182, 0.96) 100%
+  );
+}
+
+.book-flip-sheet-prev {
+  background: linear-gradient(
+    270deg,
+    rgba(245, 236, 214, 0.98) 0%,
+    rgba(255, 253, 247, 0.99) 22%,
+    rgba(251, 245, 230, 0.98) 78%,
+    rgba(226, 212, 182, 0.96) 100%
+  );
+}
+
+@keyframes page-flip-forward {
+  0% {
+    transform: perspective(1800px) rotateY(0deg) skewY(0deg);
+    opacity: 0.96;
+    box-shadow: -8px 8px 24px rgba(15, 23, 42, 0.16);
+  }
+  32% {
+    transform: perspective(1800px) rotateY(-58deg) skewY(1.6deg);
+    opacity: 0.98;
+    box-shadow: -28px 16px 46px rgba(15, 23, 42, 0.28);
+  }
+  58% {
+    transform: perspective(1800px) rotateY(-112deg) skewY(1.2deg);
+    opacity: 0.9;
+    box-shadow: -20px 12px 34px rgba(15, 23, 42, 0.22);
+  }
+  100% {
+    transform: perspective(1800px) rotateY(-178deg) skewY(0deg);
+    opacity: 0;
+    box-shadow: 8px 6px 18px rgba(15, 23, 42, 0.08);
+  }
+}
+
+@keyframes page-flip-backward {
+  0% {
+    transform: perspective(1800px) rotateY(0deg) skewY(0deg);
+    opacity: 0.96;
+    box-shadow: 8px 8px 24px rgba(15, 23, 42, 0.16);
+  }
+  32% {
+    transform: perspective(1800px) rotateY(58deg) skewY(-1.6deg);
+    opacity: 0.98;
+    box-shadow: 28px 16px 46px rgba(15, 23, 42, 0.28);
+  }
+  58% {
+    transform: perspective(1800px) rotateY(112deg) skewY(-1.2deg);
+    opacity: 0.9;
+    box-shadow: 20px 12px 34px rgba(15, 23, 42, 0.22);
+  }
+  100% {
+    transform: perspective(1800px) rotateY(178deg) skewY(0deg);
+    opacity: 0;
+    box-shadow: -8px 6px 18px rgba(15, 23, 42, 0.08);
+  }
+}
+
+@keyframes page-flip-cast-shadow {
+  0% { opacity: 0; }
+  35% { opacity: 0.34; }
+  100% { opacity: 0; }
+}
+
+@keyframes page-content-reveal {
+  0% {
+    opacity: 0.42;
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes page-content-reveal-prev {
+  0% {
+    opacity: 0.42;
+    transform: translateX(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-book-flip-next {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: page-flip-forward 0.62s cubic-bezier(0.24, 0.92, 0.32, 1) forwards;
+}
+
+.animate-book-flip-prev {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  animation: page-flip-backward 0.62s cubic-bezier(0.24, 0.92, 0.32, 1) forwards;
+}
+
+.animate-book-flip-shadow {
+  animation: page-flip-cast-shadow 0.62s ease-out forwards;
+}
+
+.animate-page-reveal {
+  animation: page-content-reveal 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-page-reveal-prev {
+  animation: page-content-reveal-prev 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

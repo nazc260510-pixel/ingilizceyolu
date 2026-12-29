@@ -24,7 +24,7 @@ import {
   isUnitReady,
 } from '@/src/data/curriculumData';
 import type { ModuleId, UserProgress } from '@/src/types/curriculum';
-import { MODULES, stopSpeaking } from '@/src/utils/audio';
+import { MODULES, setActiveSpeechGrade, stopSpeaking } from '@/src/utils/audio';
 import { getUnitCompletionPercent } from '@/src/utils/storage';
 import { InteractiveDialogueCard } from './dialogue/InteractiveDialogueCard';
 import { TeacherWhiteboard } from './whiteboard/TeacherWhiteboard';
@@ -90,8 +90,11 @@ export function UnitWorkspace({
 
   useEffect(() => {
     setActiveTab(initialModule);
+    if (unitMeta) {
+      setActiveSpeechGrade(unitMeta.grade);
+    }
     stopSpeaking();
-  }, [unitId, initialModule]);
+  }, [unitId, initialModule, unitMeta]);
 
   useEffect(() => {
     return () => stopSpeaking();
@@ -365,6 +368,7 @@ export function UnitWorkspace({
       <div className="animate-fade-up" key={`${unitId}-${activeTab}`}>
         {activeTab === 'grammar' && (
           <GrammarModule
+            grade={unitMeta.grade}
             content={content.grammar}
             completed={isCompleted('grammar')}
             onComplete={() => onCompleteModule(unitId, 'grammar')}
@@ -373,6 +377,7 @@ export function UnitWorkspace({
 
         {activeTab === 'vocabulary' && (
           <VocabularyModule
+            grade={unitMeta.grade}
             unitTitle={unitMeta.title}
             items={content.vocabulary}
             learnedVocabIds={unitProg.learnedVocabIds || []}
@@ -384,6 +389,7 @@ export function UnitWorkspace({
 
         {activeTab === 'matching' && (
           <MatchingModule
+            grade={unitMeta.grade}
             pairs={content.matching}
             bestSeconds={unitProg.matchingBestSeconds}
             completed={isCompleted('matching')}
@@ -403,6 +409,7 @@ export function UnitWorkspace({
 
         {activeTab === 'listening' && (
           <ListeningModule
+            grade={unitMeta.grade}
             content={content.listening}
             completed={isCompleted('listening')}
             onComplete={() => onCompleteModule(unitId, 'listening')}
@@ -411,6 +418,7 @@ export function UnitWorkspace({
 
         {activeTab === 'speaking' && (
           <SpeakingModule
+            grade={unitMeta.grade}
             items={content.speaking}
             completed={isCompleted('speaking')}
             onComplete={() => onCompleteModule(unitId, 'speaking')}
@@ -419,6 +427,7 @@ export function UnitWorkspace({
 
         {activeTab === 'reading' && (
           <ReadingModule
+            grade={unitMeta.grade}
             content={content.reading}
             completed={isCompleted('reading')}
             onComplete={() => onCompleteModule(unitId, 'reading')}
@@ -446,7 +455,7 @@ export function UnitWorkspace({
         )}
 
         {activeTab === 'dialogue' && content.grammar.dialogue && (
-          <InteractiveDialogueCard dialogue={content.grammar.dialogue} />
+          <InteractiveDialogueCard grade={unitMeta.grade} dialogue={content.grammar.dialogue} />
         )}
       </div>
     </div>

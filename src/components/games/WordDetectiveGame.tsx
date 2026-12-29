@@ -1,15 +1,16 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   Lightbulb,
+  Loader2,
   Star,
   Volume2,
   XCircle,
 } from 'lucide-react';
 import { getUnitContent, getUnitsByGrade } from '@/src/data/curriculumData';
 import type { UnitContent, UnitMeta, VocabItem } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 import { GameSummaryModal } from './GameSummaryModal';
 import { recordGameHighScore } from './gameHighScores';
@@ -90,8 +91,30 @@ export function WordDetectiveGame({
     isNewRecord: false,
   });
 
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
+
   const awardedRef = useRef(false);
   const current = words[caseIdx];
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const playWordAudio = (word: string) => {
+    speakEnglish(
+      word,
+      LISTENING_NORMAL_RATE,
+      () => setIsAudioLoading(false),
+      () => setIsAudioLoading(false),
+      {
+        grade: unit.grade,
+        onLoadingChange: setIsAudioLoading,
+        onError: () => setIsAudioLoading(false),
+      }
+    );
+  };
   const targetUpper = current ? current.en.toUpperCase() : '';
   const uniqueLetters = useMemo(() => Array.from(new Set(targetUpper.split(''))), [targetUpper]);
 
@@ -112,7 +135,7 @@ export function WordDetectiveGame({
         const gained = 60 + livesLeft * 15 - (hintUsed ? 15 : 0);
         setScore((s) => s + Math.max(30, gained));
         setSolvedCount((c) => c + 1);
-        speakEnglish(current.en, 0.92);
+        playWordAudio(current.en);
       }
     } else {
       setWrongCount((w) => w + 1);
@@ -130,6 +153,8 @@ export function WordDetectiveGame({
   };
 
   const handleNext = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     if (caseIdx + 1 >= words.length) {
       const rec = recordGameHighScore('detective', score);
       setRecordInfo(rec);
@@ -149,6 +174,8 @@ export function WordDetectiveGame({
   };
 
   const handleRestart = () => {
+    stopSpeaking();
+    setIsAudioLoading(false);
     awardedRef.current = false;
     setSeed((s) => s + 1);
     setCaseIdx(0);
@@ -288,11 +315,21 @@ export function WordDetectiveGame({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => speakEnglish(current.en, 0.9)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-800 ring-1 ring-slate-200 hover:bg-slate-50 cursor-pointer"
+                disabled={isAudioLoading}
+                onClick={() => playWordAudio(current.en)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-800 ring-1 ring-slate-200 hover:bg-slate-50 disabled:opacity-75 cursor-pointer"
               >
-                <Volume2 className="h-4 w-4" />
-                <span>Dinle</span>
+                {isAudioLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin text-teal-600" />
+                    <span>Hazırlanıyor...</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-4 w-4" />
+                    <span>Dinle</span>
+                  </>
+                )}
               </button>
               <button
                 type="button"

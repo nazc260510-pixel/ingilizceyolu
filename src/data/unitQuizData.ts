@@ -793,7 +793,7 @@ function adaptCurriculumQuestion(
       ? `Reading & Table · Grade ${grade}`
       : q.questionType === 'dialogue'
       ? `Dialogue · Grade ${grade}`
-      : `MEB · Grade ${grade} · Unit ${unitNumber}`;
+      : `Grade ${grade} · Unit ${unitNumber}`;
 
   if (q.stimulus && q.stimulus.trim().length > 0) {
     const stimDialogue = q.questionType === 'dialogue' ? parseDialogueLines(q.stimulus) : null;

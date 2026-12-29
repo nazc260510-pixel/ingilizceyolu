@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Check, HelpCircle, RotateCcw, Sparkles, Timer, Volume2 } from 'lucide-react';
 import type { UnitContent, UnitMeta } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 import { GameSummaryModal } from './GameSummaryModal';
 
@@ -107,7 +107,14 @@ export function MemoryFlipGame({
     };
   }, [started, done]);
 
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
   const handleRestart = (nextCount?: 6 | 8) => {
+    stopSpeaking();
     if (timerRef.current) window.clearInterval(timerRef.current);
     lockRef.current = false;
     awardedRef.current = false;
@@ -124,11 +131,23 @@ export function MemoryFlipGame({
   };
 
   const handleFlip = (card: CardItem) => {
-    if (lockRef.current || done) return;
-    if (matched.includes(card.pairId) || flipped.includes(card.uid)) return;
+    if (done) return;
+    if (matched.includes(card.pairId) || flipped.includes(card.uid)) {
+      if (card.speakText) {
+        speakEnglish(card.speakText, LISTENING_NORMAL_RATE, undefined, undefined, {
+          grade: unit.grade,
+        });
+      }
+      return;
+    }
+    if (lockRef.current) return;
 
     if (!started) setStarted(true);
-    if (card.speakText) speakEnglish(card.speakText, 0.92);
+    if (card.speakText) {
+      speakEnglish(card.speakText, LISTENING_NORMAL_RATE, undefined, undefined, {
+        grade: unit.grade,
+      });
+    }
 
     const nextFlipped = [...flipped, card.uid];
     setFlipped(nextFlipped);

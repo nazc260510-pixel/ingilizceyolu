@@ -158,51 +158,301 @@ export const BADGES: BadgeDefinition[] = [
   },
 ];
 
-export function isSpeechSynthesisSupported(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+// ──────────────────────────────────────────────────────────────────────────
+// Gemini TTS HTML5 Audio Engine (replaces window.speechSynthesis completely)
+// ──────────────────────────────────────────────────────────────────────────
+
+export const LISTENING_NORMAL_RATE = 1.0 as const;
+export const LISTENING_SLOW_RATE = 0.75 as const;
+
+export interface SpeakOptions {
+  grade?: 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  onLoadingChange?: (loading: boolean) => void;
+  onError?: (message: string) => void;
+  onCached?: (fromCache: boolean) => void;
+  onTimeUpdate?: (currentTime: number, duration: number) => void;
+}
+
+const ttsBlobUrlCache = new Map<string, string>();
+const inFlightTtsRequests = new Map<string, Promise<string>>();
+
+let activeAudio: HTMLAudioElement | null = null;
+let activePlaybackToken = 0;
+let activeGrade: 2 | 3 | 4 | 5 | 6 | 7 | 8 = 5;
+let activeEndCallback: (() => void) | null = null;
+let activeLoadingCallback: ((loading: boolean) => void) | null = null;
+let activeTimeTimer: number | null = null;
+
+export function setActiveSpeechGrade(grade: 2 | 3 | 4 | 5 | 6 | 7 | 8): void {
+  activeGrade = grade;
+}
+
+/**
+ * Prepends a standard 44-byte RIFF/WAVE PCM header to base64-encoded raw PCM
+ * (24000 Hz, 1 channel, 16-bit little-endian) and returns an audio/wav Object URL.
+ */
+export function pcmBase64ToWavBlobUrl(
+  base64Pcm: string,
+  sampleRate: number = 24000,
+  numChannels: number = 1,
+  bitsPerSample: number = 16
+): string {
+  const binaryString = window.atob(base64Pcm);
+  const pcmLength = binaryString.length;
+  const pcmBytes = new Uint8Array(pcmLength);
+  for (let i = 0; i < pcmLength; i += 1) {
+    pcmBytes[i] = binaryString.charCodeAt(i);
+  }
+
+  const blockAlign = (numChannels * bitsPerSample) / 8;
+  const byteRate = sampleRate * blockAlign;
+  const wavBuffer = new ArrayBuffer(44 + pcmLength);
+  const view = new DataView(wavBuffer);
+
+  const writeAscii = (offset: number, value: string) => {
+    for (let i = 0; i < value.length; i += 1) {
+      view.setUint8(offset + i, value.charCodeAt(i));
+    }
+  };
+
+  // RIFF chunk descriptor
+  writeAscii(0, 'RIFF');
+  view.setUint32(4, 36 + pcmLength, true);
+  writeAscii(8, 'WAVE');
+
+  // fmt sub-chunk
+  writeAscii(12, 'fmt ');
+  view.setUint32(16, 16, true); // PCM chunk size
+  view.setUint16(20, 1, true); // AudioFormat = PCM (1)
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, byteRate, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitsPerSample, true);
+
+  // data sub-chunk
+  writeAscii(36, 'data');
+  view.setUint32(40, pcmLength, true);
+
+  // Copy raw PCM samples right after the 44-byte header
+  new Uint8Array(wavBuffer, 44).set(pcmBytes);
+
+  const blob = new Blob([wavBuffer], { type: 'audio/wav' });
+  return URL.createObjectURL(blob);
+}
+
+export function getTtsCacheKey(text: string, grade: number): string {
+  const bucket = grade <= 4 ? 'elem' : 'mid';
+  return `${bucket}:${text.trim()}`;
+}
+
+export function isTtsCached(text: string, grade: number = activeGrade): boolean {
+  return ttsBlobUrlCache.has(getTtsCacheKey(text, grade));
+}
+
+export function setActivePlaybackRate(rate: number): void {
+  if (activeAudio) {
+    activeAudio.playbackRate = Math.max(0.5, Math.min(2.0, rate));
+  }
 }
 
 export function stopSpeaking(): void {
-  if (isSpeechSynthesisSupported()) {
-    window.speechSynthesis.cancel();
+  activePlaybackToken += 1;
+  if (activeTimeTimer !== null) {
+    window.clearInterval(activeTimeTimer);
+    activeTimeTimer = null;
   }
+  if (activeLoadingCallback) {
+    activeLoadingCallback(false);
+    activeLoadingCallback = null;
+  }
+  if (activeAudio) {
+    activeAudio.onended = null;
+    activeAudio.onerror = null;
+    activeAudio.ontimeupdate = null;
+    activeAudio.pause();
+    try {
+      activeAudio.currentTime = 0;
+    } catch {
+      // Ignore if media isn't ready
+    }
+    activeAudio = null;
+  }
+  if (activeEndCallback) {
+    const cb = activeEndCallback;
+    activeEndCallback = null;
+    cb();
+  }
+}
+
+async function fetchGeminiTtsBlobUrl(text: string, grade: 2 | 3 | 4 | 5 | 6 | 7 | 8): Promise<{
+  url: string;
+  fromCache: boolean;
+}> {
+  const key = getTtsCacheKey(text, grade);
+  const existing = ttsBlobUrlCache.get(key);
+  if (existing) {
+    return { url: existing, fromCache: true };
+  }
+
+  let promise = inFlightTtsRequests.get(key);
+  if (!promise) {
+    promise = (async () => {
+      const response = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, grade }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        audioData?: string;
+        sampleRate?: number;
+        channels?: number;
+        bitDepth?: number;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.audioData) {
+        throw new Error(
+          payload.error || 'Ses oluşturulurken bir sorun oluştu. Lütfen tekrar deneyin.'
+        );
+      }
+
+      const wavUrl = pcmBase64ToWavBlobUrl(
+        payload.audioData,
+        payload.sampleRate || 24000,
+        payload.channels || 1,
+        payload.bitDepth || 16
+      );
+      ttsBlobUrlCache.set(key, wavUrl);
+      return wavUrl;
+    })().finally(() => {
+      inFlightTtsRequests.delete(key);
+    });
+    inFlightTtsRequests.set(key, promise);
+  }
+
+  const url = await promise;
+  return { url, fromCache: false };
 }
 
 export function speakEnglish(
   text: string,
-  rate: number = 0.95,
+  rate: number = 1.0,
   onStart?: () => void,
-  onEnd?: () => void
+  onEnd?: () => void,
+  options?: SpeakOptions
 ): boolean {
-  if (!isSpeechSynthesisSupported()) {
+  const cleanText = text.trim();
+  if (!cleanText || typeof window === 'undefined') {
     onEnd?.();
     return false;
   }
 
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = rate;
-  utterance.pitch = 1;
+  stopSpeaking();
 
-  const voices = window.speechSynthesis.getVoices();
-  const preferredVoice =
-    voices.find((v) => v.lang === 'en-GB' && v.localService) ||
-    voices.find((v) => v.lang === 'en-US' && v.localService) ||
-    voices.find((v) => v.lang.startsWith('en-GB')) ||
-    voices.find((v) => v.lang.startsWith('en-US')) ||
-    voices.find((v) => v.lang.startsWith('en'));
+  const token = activePlaybackToken;
+  const resolvedGrade = options?.grade ?? activeGrade;
+  const clampedRate = Math.max(0.5, Math.min(2.0, rate));
+  const alreadyCached = isTtsCached(cleanText, resolvedGrade);
 
-  if (preferredVoice) {
-    utterance.voice = preferredVoice;
-    utterance.lang = preferredVoice.lang;
+  activeEndCallback = onEnd ?? null;
+  activeLoadingCallback = options?.onLoadingChange ?? null;
+
+  if (!alreadyCached) {
+    options?.onLoadingChange?.(true);
   }
 
-  utterance.onstart = () => onStart?.();
-  utterance.onend = () => onEnd?.();
-  utterance.onerror = () => onEnd?.();
+  fetchGeminiTtsBlobUrl(cleanText, resolvedGrade)
+    .then(({ url, fromCache }) => {
+      if (token !== activePlaybackToken) return;
 
-  window.speechSynthesis.speak(utterance);
+      options?.onCached?.(fromCache);
+      if (activeLoadingCallback) {
+        activeLoadingCallback(false);
+        activeLoadingCallback = null;
+      }
+
+      const audio = new Audio(url);
+      audio.playbackRate = clampedRate;
+      audio.preload = 'auto';
+      activeAudio = audio;
+
+      const emitProgress = () => {
+        if (token !== activePlaybackToken) return;
+        if (options?.onTimeUpdate && Number.isFinite(audio.duration) && audio.duration > 0) {
+          options.onTimeUpdate(audio.currentTime, audio.duration);
+        }
+      };
+
+      audio.ontimeupdate = emitProgress;
+
+      audio.onplay = () => {
+        if (token !== activePlaybackToken) return;
+        if (activeTimeTimer !== null) {
+          window.clearInterval(activeTimeTimer);
+        }
+        if (options?.onTimeUpdate) {
+          activeTimeTimer = window.setInterval(emitProgress, 110);
+        }
+        onStart?.();
+        emitProgress();
+      };
+
+      audio.onended = () => {
+        if (token !== activePlaybackToken) return;
+        if (activeTimeTimer !== null) {
+          window.clearInterval(activeTimeTimer);
+          activeTimeTimer = null;
+        }
+        activeAudio = null;
+        const cb = activeEndCallback;
+        activeEndCallback = null;
+        cb?.();
+      };
+
+      audio.onerror = () => {
+        if (token !== activePlaybackToken) return;
+        if (activeTimeTimer !== null) {
+          window.clearInterval(activeTimeTimer);
+          activeTimeTimer = null;
+        }
+        activeAudio = null;
+        const cb = activeEndCallback;
+        activeEndCallback = null;
+        options?.onError?.('Ses oynatılamadı. Lütfen tekrar deneyin.');
+        cb?.();
+      };
+
+      audio.play().catch(() => {
+        if (token !== activePlaybackToken) return;
+        if (activeTimeTimer !== null) {
+          window.clearInterval(activeTimeTimer);
+          activeTimeTimer = null;
+        }
+        activeAudio = null;
+        const cb = activeEndCallback;
+        activeEndCallback = null;
+        options?.onError?.('Tarayıcı ses oynatmayı engelledi. Lütfen tekrar tıklayın.');
+        cb?.();
+      });
+    })
+    .catch((err: unknown) => {
+      if (token !== activePlaybackToken) return;
+      if (activeLoadingCallback) {
+        activeLoadingCallback(false);
+        activeLoadingCallback = null;
+      }
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Ses oluşturulurken bir bağlantı hatası oluştu.';
+      options?.onError?.(message);
+      const cb = activeEndCallback;
+      activeEndCallback = null;
+      cb?.();
+    });
+
   return true;
 }
 

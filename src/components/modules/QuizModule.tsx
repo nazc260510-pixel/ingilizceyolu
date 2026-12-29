@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, KeyRound, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { StructuredTableCard } from '@/src/components/UnitTestView';
 import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { GradeLevel, QuizQuestion } from '@/src/types/curriculum';
 import { playTone } from '@/src/utils/soundFx';
+import { parseStructuredPassage } from '@/src/utils/stimulusTableParser';
 
 interface QuizModuleProps {
   grade: GradeLevel;
@@ -135,11 +137,17 @@ export function QuizModule({ grade, questions, bestScore, completed, onFinish }:
           </div>
         )}
 
-        {current.stimulus && (
-          <div className="mb-4 whitespace-pre-line rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800">
-            {current.stimulus}
-          </div>
-        )}
+        {current.stimulus && (() => {
+          const parsedTable = parseStructuredPassage(current.stimulus);
+          if (parsedTable) {
+            return <StructuredTableCard table={parsedTable} />;
+          }
+          return (
+            <div className="mb-4 whitespace-pre-line rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800">
+              {current.stimulus}
+            </div>
+          );
+        })()}
 
         <h3 className="whitespace-pre-line font-display text-lg font-bold leading-snug text-slate-900 sm:text-xl">
           {current.question}

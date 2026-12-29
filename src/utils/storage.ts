@@ -1,7 +1,8 @@
 import type { ModuleId, UnitProgress, UserProgress } from '@/src/types/curriculum';
 import { BADGES, MODULES } from './audio';
 
-const STORAGE_KEY = 'ingilizceyolu_progress_v1';
+const STORAGE_KEY = 'ingilizce_akademi_progress_v1';
+const LEGACY_STORAGE_KEY = 'ingilizceyolu_progress_v1';
 
 function getTodayIso(): string {
   const d = new Date();
@@ -36,8 +37,14 @@ export function getDefaultProgress(): UserProgress {
 export function loadProgress(): UserProgress {
   if (typeof window === 'undefined') return getDefaultProgress();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ||
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return getDefaultProgress();
+    if (!window.localStorage.getItem(STORAGE_KEY)) {
+      window.localStorage.setItem(STORAGE_KEY, raw);
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    }
     const parsed = JSON.parse(raw) as Partial<UserProgress>;
     return {
       ...getDefaultProgress(),

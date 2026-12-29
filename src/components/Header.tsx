@@ -1,33 +1,51 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, Flame, Menu, Search, Volume2, X, Zap } from 'lucide-react';
+import { Award, Flame, Menu, Search, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { searchCurriculum, type SearchResultItem } from '@/src/data/curriculumData';
 import type { ModuleId, UserProgress } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish } from '@/src/utils/audio';
+import {
+  isSiteSoundMuted,
+  subscribeSiteSoundMuted,
+  toggleSiteSoundMuted,
+} from '@/src/utils/soundFx';
 import { PWAInstallButton } from '@/src/components/PWAInstallButton';
 import { BrandLogo } from '@/src/components/BrandLogo';
 
 interface HeaderProps {
   progress: UserProgress;
   hasTopBanner?: boolean;
+  isStoriesActive?: boolean;
+  isWorkshopActive?: boolean;
   onGoHome: () => void;
   onOpenMobileMenu: () => void;
   onSelectUnit: (unitId: string, initialModule?: ModuleId) => void;
+  onOpenStories: () => void;
+  onOpenWorkshop: () => void;
   onOpenBadges: () => void;
 }
 
 export function Header({
   progress,
   hasTopBanner = false,
+  isStoriesActive = false,
+  isWorkshopActive = false,
   onGoHome,
   onOpenMobileMenu,
   onSelectUnit,
+  onOpenStories,
+  onOpenWorkshop,
   onOpenBadges,
 }: HeaderProps) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(() => isSiteSoundMuted());
   const searchWrapRef = useRef<HTMLDivElement | null>(null);
 
   const results = useMemo(() => searchCurriculum(query, 10), [query]);
+
+  useEffect(() => {
+    return subscribeSiteSoundMuted(setSoundMuted);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -51,7 +69,7 @@ export function Header({
         hasTopBanner ? 'top-9' : 'top-0'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:gap-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         {/* Zone 1: Mobile Hamburger + Brand (desktop shows brand in sidebar) */}
         <div className="flex items-center gap-2 shrink-0">
           <button
@@ -75,8 +93,8 @@ export function Header({
           </button>
         </div>
 
-        {/* Zone 2: Quick curriculum & vocabulary search */}
-        <div ref={searchWrapRef} className="relative hidden flex-1 max-w-md md:block">
+        {/* Zone 2: Quick curriculum & vocabulary search (desktop width where sidebar holds brand) */}
+        <div ref={searchWrapRef} className="relative hidden flex-1 max-w-sm lg:block">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -130,7 +148,13 @@ export function Header({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            speakEnglish(item.vocab!.en, 0.92);
+                            speakEnglish(
+                              item.vocab!.en,
+                              LISTENING_NORMAL_RATE,
+                              undefined,
+                              undefined,
+                              { grade: item.unit.grade }
+                            );
                           }}
                           aria-label={`${item.vocab.en} kelimesini seslendir`}
                           className="rounded-lg p-2 text-slate-500 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer"
@@ -146,25 +170,44 @@ export function Header({
           )}
         </div>
 
-        {/* Zone 3: Gamification summary & badges trigger */}
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+        {/* Zone 3: Gamification & Badges */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <div
             title="Toplam Puan (XP)"
-            className="hidden min-[430px]:flex items-center gap-1 text-sm font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0"
+            className="hidden xl:flex items-center gap-1 text-sm font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0"
           >
             <Zap className="h-4 w-4 text-amber-500" />
             <span>{progress.xp}</span>
-            <span className="hidden text-xs font-medium text-slate-500 lg:inline">XP</span>
+            <span className="text-xs font-medium text-slate-500">XP</span>
           </div>
 
           <div
             title="Günlük Çalışma Serisi"
-            className="hidden sm:flex items-center gap-1 text-sm font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0"
+            className="hidden xl:flex items-center gap-1 text-sm font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0"
           >
             <Flame className={`h-4 w-4 ${progress.streak > 0 ? 'text-orange-500' : 'text-slate-400'}`} />
             <span>{progress.streak}</span>
-            <span className="hidden text-xs font-medium text-slate-500 lg:inline">gün</span>
+            <span className="text-xs font-medium text-slate-500">gün</span>
           </div>
+
+          <button
+            type="button"
+            onClick={() => toggleSiteSoundMuted()}
+            aria-label={soundMuted ? 'Site sesini aç' : 'Site sesini kapat'}
+            aria-pressed={soundMuted}
+            title={soundMuted ? 'Site ses efektleri kapalı — açmak için tıkla' : 'Site ses efektlerini kapat'}
+            className={`btn-tactile flex h-9 w-9 items-center justify-center rounded-xl border transition-colors shrink-0 cursor-pointer ${
+              soundMuted
+                ? 'border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+            }`}
+          >
+            {soundMuted ? (
+              <VolumeX className="h-4 w-4" />
+            ) : (
+              <Volume2 className="h-4 w-4" />
+            )}
+          </button>
 
           <PWAInstallButton />
 

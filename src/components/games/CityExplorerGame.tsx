@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
@@ -7,11 +8,12 @@ import {
   Check,
   Compass,
   HelpCircle,
+  Loader2,
   Volume2,
   Zap,
 } from 'lucide-react';
 import type { UnitMeta } from '@/src/types/curriculum';
-import { speakEnglish } from '@/src/utils/audio';
+import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
 import { GameSummaryModal } from './GameSummaryModal';
 
@@ -297,10 +299,39 @@ export function CityExplorerGame({
   const [hadWrongThisRound, setHadWrongThisRound] = useState(false);
   const [done, setDone] = useState(false);
   const [earnedXp, setEarnedXp] = useState(0);
+  const [isAudioLoading, setIsAudioLoading] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const awardedRef = useRef(false);
 
   const mission = missions[missionIndex];
   const currentBuilding = getBuildingAt(pos[0], pos[1]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const playInstructionAudio = useCallback(
+    (instruction: string) => {
+      setAudioError(null);
+      speakEnglish(
+        instruction,
+        LISTENING_NORMAL_RATE,
+        () => setIsAudioLoading(false),
+        () => setIsAudioLoading(false),
+        {
+          grade: unit.grade,
+          onLoadingChange: setIsAudioLoading,
+          onError: (msg) => {
+            setIsAudioLoading(false);
+            setAudioError(msg);
+          },
+        }
+      );
+    },
+    [unit.grade]
+  );
 
   useEffect(() => {
     if (mission) {
@@ -309,9 +340,19 @@ export function CityExplorerGame({
       setWrongBuilding(null);
       setShowHint(false);
       setHadWrongThisRound(false);
-      speakEnglish(mission.instructionEn, 0.9);
+      setAudioError(null);
+      speakEnglish(
+        mission.instructionEn,
+        LISTENING_NORMAL_RATE,
+        () => setIsAudioLoading(false),
+        () => setIsAudioLoading(false),
+        {
+          grade: unit.grade,
+          onLoadingChange: setIsAudioLoading,
+        }
+      );
     }
-  }, [missionIndex, mission]);
+  }, [missionIndex, mission, unit.grade]);
 
   const checkDestination = useCallback(
     (building: BuildingDef) => {
@@ -389,6 +430,8 @@ export function CityExplorerGame({
   };
 
   const handleRestart = () => {
+    stopSpeaking();
+    setAudioError(null);
     awardedRef.current = false;
     setSeed((s) => s + 1);
     setMissionIndex(0);
@@ -458,11 +501,21 @@ export function CityExplorerGame({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => speakEnglish(mission.instructionEn, 0.88)}
-                className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 cursor-pointer"
+                disabled={isAudioLoading}
+                onClick={() => playInstructionAudio(mission.instructionEn)}
+                className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 disabled:opacity-75 cursor-pointer"
               >
-                <Volume2 className="h-4 w-4 text-emerald-600" />
-                <span>Dinle</span>
+                {isAudioLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
+                    <span>Hazırlanıyor...</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-4 w-4 text-emerald-600" />
+                    <span>Dinle</span>
+                  </>
+                )}
               </button>
               <button
                 type="button"
@@ -474,6 +527,12 @@ export function CityExplorerGame({
               </button>
             </div>
           </div>
+          {audioError && (
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{audioError}</span>
+            </div>
+          )}
         </div>
       )}
 

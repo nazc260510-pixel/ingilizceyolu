@@ -1,6 +1,6 @@
 {
-  "name": "İngilizceYolu",
-  "description": "MEB 2-8. sınıf İngilizce müfredatına %100 uyumlu, oyunlaştırılmış, sesli ve interaktif İngilizce eğitim platformu.",
+  "name": "İngilizce Akademi",
+  "description": "Öğrenciler için özel hazırlanmış, okul derslerini destekleyici, sesli ve interaktif İngilizce öğrenme platformu.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

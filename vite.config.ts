@@ -24,12 +24,12 @@ export default defineConfig(() => {
         manifest: {
           id: '/',
           name: 'İngilizce Akademi',
-          short_name: 'İng. Akademi',
+          short_name: 'İngilizce Akademi',
           description:
-            'MEB 2-8. sınıf İngilizce müfredatına uyumlu, sesli ve oyunlaştırılmış interaktif İngilizce öğrenme uygulaması.',
+            'İlkokul ve ortaokul düzeyine uygun, sesli ve oyunlaştırılmış interaktif İngilizce öğrenme uygulaması.',
           lang: 'tr',
-          theme_color: '#059669',
-          background_color: '#059669',
+          theme_color: '#0F766E',
+          background_color: '#ECFDF5',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -104,8 +104,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -113,15 +113,21 @@ export default defineConfig(() => {
         },
       },
     ],
-    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
-    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
+    // Pre-bundle all React entry points at boot so lazy discovery cannot split React instances.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'lucide-react',
+      ],
     },
     resolve: {
-      dedupe: ['react', 'react-dom'],
+      dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
