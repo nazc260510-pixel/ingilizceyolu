@@ -122,13 +122,11 @@ export function HomeView({
         <div className="mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
           <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
             <img
-              src="/assets/aistudio/IMG_4664_b5676c27.jpeg"
-              alt="İngilizce Akademi öğrenme yolu ve baykuş maskotu illüstrasyonu"
-              width={1170}
-              height={711}
-              className="block h-auto w-full object-contain"
-              loading="eager"
-              decoding="async"
+              src="/assets/aistudio/IMG_4664_924046e3.jpeg"
+              alt="İngilizce Akademi öğrenme yolu, renkli öğrenme taşları, ABC konuşma balonları, kulaklıklar, parlak kemer kapı ve kitaplar üzerindeki yeşil baykuş maskot"
+              width={961}
+              height={629}
+              className="block h-auto w-full object-cover"
             />
           </div>
         </div>

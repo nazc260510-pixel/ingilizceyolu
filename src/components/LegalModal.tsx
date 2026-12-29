@@ -82,7 +82,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: '3. İletişim / Görüş Formu ve Web3Forms Altyapısı',
         paragraphs: [
-          'Web sitemizdeki iletişim / görüş formuna kullanıcı tarafından isteğe bağlı olarak girilen ad ve mesaj / öneri bilgileri, yalnızca geri bildirimleri değerlendirmek ve destek taleplerini yanıtlamak amacıyla işlenir. Form mesajlarının güvenli iletimi için üçüncü taraf Web3Forms altyapısı kullanılmaktadır. Güvenliğiniz için mesajlarınızda şifre, T.C. kimlik numarası veya hassas kişisel veriler paylaşmamanız önerilir.',
+          'Web sitemizdeki iletişim / görüş formuna kullanıcı tarafından girilen mesaj / öneri bilgileri, yalnızca geri bildirimleri değerlendirmek ve destek taleplerini yanıtlamak amacıyla işlenir. Form mesajlarının güvenli iletimi için üçüncü taraf Web3Forms altyapısı kullanılmaktadır. Güvenliğiniz için mesajlarınızda şifre, T.C. kimlik numarası veya hassas kişisel veriler paylaşmamanız önerilir.',
         ],
       },
       {
@@ -155,40 +155,40 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
   },
   {
     id: 'terms',
-    title: 'Kullanım Koşulları',
-    shortLabel: 'Kullanım Koşulları',
+    title: 'Kullanım Şartları',
+    shortLabel: 'Kullanım Şartları',
     updatedAt: 'Son güncelleme: 2026',
     icon: FileText,
     sections: [
       {
-        heading: '1. Genel Koşullar ve Eğitim Amacı',
+        heading: '1. Hizmetin Amacı ve Ücretsiz Kullanım',
         paragraphs: [
-          'İngilizce Akademi web sitesini ve kurulabilir mobil web uygulamasını (PWA) ziyaret ederek işbu kullanım koşullarını kabul etmiş sayılırsınız. Sitedeki tüm İngilizce ders içerikleri, konu anlatımları, kelime listeleri, alıştırmalar, oyunlar ve testler yalnızca bireysel eğitim ve okul derslerine yardımcı olma amacıyla ücretsiz sunulmaktadır.',
+          'İngilizce Akademi; 2, 3, 4, 5, 6, 7 ve 8. sınıf öğrencilerinin İngilizce derslerini desteklemek amacıyla hazırlanmış ücretsiz bir çevrimiçi eğitim platformudur. Sitedeki tüm konu anlatımları, kelime kartları, hikaye kitapları, oyunlar, ünite testleri ve LGS denemeleri bireysel öğrenme ve okul derslerine yardımcı olma amacıyla sunulur.',
         ],
       },
       {
-        heading: '2. Telif Hakları ve Ticari Kullanım Yasağı',
+        heading: '2. Üyelik Gerektirmeyen Yapı ve İlerleme',
         paragraphs: [
-          'Platformun arayüz tasarımı, yazılım kodları, özgün çizimleri, kelime listeleri, ders içerikleri ve alıştırma kurguları İngilizce Akademi’ye aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır.',
-          'Sitedeki içeriklerin izin alınmaksızın kopyalanması, başka bir web sitesi veya uygulamada yayınlanması, dağıtılması ya da ticari amaçla çoğaltılması kesinlikle yasaktır. Öğrenciler ve öğretmenler içerikleri bireysel ve sınıf içi eğitim için ücretsiz kullanabilir.',
+          'Platformda hesap oluşturma veya şifre girişi gerekmez. Kazanılan XP puanları, rozetler, günlük seri ve test sonuçları yalnızca kullanıcının kendi tarayıcısında (localStorage) saklanır; tarayıcı verilerinin silinmesi hâlinde bu kayıtlar sıfırlanabilir.',
         ],
       },
       {
-        heading: '3. Yapay Zeka (Google Gemini) İçerikleri',
+        heading: '3. Telif Hakları ve İçerik Kullanımı',
         paragraphs: [
-          'Platformda sunulabilecek yapay zeka destekli (Google Gemini API) açıklama, öneri veya alıştırma yanıtları yalnızca eğitim destek amaçlıdır. Bu yanıtlar zaman zaman hata veya eksiklik içerebileceğinden sınav ve resmi değerlendirmelerde ders kitabı ve öğretmen rehberliği esas alınmalıdır.',
+          'Sitedeki tasarım, yazılım kodları, sorular, konu anlatımları, seslendirmeler ve görseller İngilizce Akademi’ye aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur.',
+          'Öğrenciler, veliler ve öğretmenler içerikleri bireysel çalışma ve sınıf içi eğitim amacıyla ücretsiz kullanabilir. İzin alınmadan kopyalanması, başka platformlarda yeniden yayınlanması veya ticari amaçla çoğaltılması yasaktır.',
         ],
       },
       {
-        heading: '4. Kötüye Kullanım Yasağı',
+        heading: '4. Güvenli ve Uygun Kullanım',
         paragraphs: [
-          'Kullanıcılar siteyi yasalara aykırı biçimde kötüye kullanamaz; iletişim / görüş formunu spam, reklam, hakaret veya zararlı içerik göndermek amacıyla istismar edemez, sitenin güvenliğine, sunucu/istemci altyapısına veya diğer kullanıcıların deneyimine zarar verecek otomatik araçlar ve girişimler kullanamaz.',
+          'Kullanıcılar platformu yasalara ve eğitim etiğine uygun biçimde kullanmalıdır. İletişim formunun spam, reklam veya zararlı içerik için kullanılması ya da sitenin güvenliğini tehdit eden otomatik erişim ve müdahaleler yasaktır.',
         ],
       },
       {
-        heading: '5. Eğitim İçerikleri ve Güncellemeler',
+        heading: '5. Güncellemeler ve Sorumluluk Sınırı',
         paragraphs: [
-          'İngilizce Akademi bağımsız bir eğitim platformudur; tüm sınıf düzeylerindeki etkinlikler ve konu başlıkları ilkokul ve ortaokul öğrencilerinin okul derslerini destekleyici kaynak olarak sunulmuştur. Hizmet güncellemeleri doğrultusunda bu koşulları güncelleme hakkını saklı tutar.',
+          'İngilizce Akademi bağımsız ve yardımcı bir eğitim kaynağıdır; resmi okul sınavları veya merkezi değerlendirmelerde ders kitapları ve öğretmen yönlendirmesi esas alınmalıdır. İçerikler ve işbu Kullanım Şartları gerektiğinde güncellenebilir.',
         ],
       },
     ],
@@ -427,7 +427,7 @@ export function LegalModal({
         className="animate-fade-up relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
               <Icon className="h-5 w-5" />
@@ -452,19 +452,20 @@ export function LegalModal({
           </button>
         </div>
 
-        {/* Quick navigation tabs between the 4 legal pages */}
-        <div className="flex gap-1.5 overflow-x-auto border-b border-slate-100 bg-slate-50/70 px-6 py-2.5">
+        {/* Quick navigation tabs between legal pages */}
+        <div className="grid shrink-0 grid-cols-2 gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:flex sm:flex-wrap sm:items-center sm:px-6">
           {LEGAL_DOCUMENTS.map((item) => {
             const isActive = item.id === doc.id;
+            const spanFullOnMobile = item.id === 'contact' ? 'col-span-2 sm:col-span-1' : '';
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelectPage(item.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`h-auto rounded-lg px-3 py-2 text-center text-xs font-semibold leading-[1.3] transition-colors cursor-pointer sm:whitespace-nowrap ${spanFullOnMobile} ${
                   isActive
                     ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                    : 'bg-white/70 text-slate-600 ring-1 ring-slate-200/70 hover:bg-white hover:text-slate-900 sm:bg-transparent sm:ring-0'
                 }`}
               >
                 {item.shortLabel}
@@ -473,7 +474,7 @@ export function LegalModal({
           })}
         </div>
 
-        <div className="overflow-y-auto px-6 py-5 space-y-5 text-sm leading-relaxed text-slate-700">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5 space-y-5 text-sm leading-relaxed text-slate-700">
           {doc.sections.map((section) => (
             <section key={section.heading} className="space-y-2">
               <h3 className="font-display text-base font-bold text-slate-900">
@@ -515,7 +516,7 @@ export function LegalModal({
           ))}
         </div>
 
-        <div className="flex items-center justify-end border-t border-slate-100 bg-slate-50/70 px-6 py-3.5">
+        <div className="flex shrink-0 items-center justify-end border-t border-slate-100 bg-slate-50/70 px-6 py-3.5">
           <button
             type="button"
             onClick={onClose}

@@ -890,7 +890,7 @@ export default function App() {
                     onClick={() => setActiveLegal('terms')}
                     className="transition-colors hover:text-emerald-700 cursor-pointer"
                   >
-                    Kullanım Koşulları
+                    Kullanım Şartları
                   </button>
                   <button
                     type="button"

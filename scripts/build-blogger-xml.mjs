@@ -91,6 +91,15 @@ const faviconSvgUri = toDataUri('public/icon.svg', 'image/svg+xml');
 const faviconPngUri = toDataUri('public/favicon.ico', 'image/png');
 const appleTouchPngUri = toDataUri('public/apple-touch-icon.png', 'image/png');
 const pwa192PngUri = toDataUri('public/pwa-192x192.png', 'image/png');
+const heroImgAbsPath = path.join(rootDir, 'public/assets/aistudio/IMG_4664_924046e3.jpeg');
+if (!fs.existsSync(heroImgAbsPath)) {
+  throw new Error('Missing local hero image: public/assets/aistudio/IMG_4664_924046e3.jpeg');
+}
+const heroWebpBuffer = execSync(
+  `convert "${heroImgAbsPath}" -strip -resize 860x -quality 80 webp:-`,
+  { maxBuffer: 10 * 1024 * 1024 }
+);
+const heroWebpDataUri = `data:image/webp;base64,${heroWebpBuffer.toString('base64')}`;
 
 const BLOGGER_MANIFEST = {
   id: '/',
@@ -123,12 +132,12 @@ const PUBLIC_ASSET_ORIGIN =
 // Replace heavy local assets with crisp vector SVG URIs or remote asset URLs
 const staticAssetReplacements = [
   {
-    target: '/assets/aistudio/IMG_4640_7d1ffd70.jpeg',
-    dataUri: HERO_PATH_SVG_URI,
+    target: '/assets/aistudio/IMG_4664_924046e3.jpeg',
+    dataUri: heroWebpDataUri,
   },
   {
-    target: '/assets/aistudio/IMG_4664_b5676c27.jpeg',
-    dataUri: `${PUBLIC_ASSET_ORIGIN}/assets/aistudio/IMG_4664_b5676c27.jpeg`,
+    target: '/assets/aistudio/IMG_4640_7d1ffd70.jpeg',
+    dataUri: HERO_PATH_SVG_URI,
   },
   {
     target: '/pwa-192x192.png',
