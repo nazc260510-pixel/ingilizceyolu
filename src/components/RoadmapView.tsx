@@ -14,7 +14,7 @@ import {
   getUnitsByGrade,
   isUnitReady,
 } from '@/src/data/curriculumData';
-import { hasUnitQuiz } from '@/src/data/unitQuizData';
+import { getUnitQuizQuestions, hasUnitQuiz } from '@/src/data/unitQuizData';
 import { UnitIllustration } from '@/src/components/illustrations/UnitIllustration';
 import type { GradeLevel, UserProgress } from '@/src/types/curriculum';
 import { MODULES } from '@/src/utils/audio';
@@ -240,7 +240,8 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnit
             const pct = getUnitCompletionPercent(progress, unit.id);
             const completedCount = Object.values(progress.units[unit.id]?.completedModules || {}).filter(Boolean).length;
             const isComplete = pct === 100;
-            const quizAvailable = hasUnitQuiz(grade, unit.unitNumber);
+            const quizCount = getUnitQuizQuestions(grade, unit.unitNumber).length;
+            const quizAvailable = quizCount > 0;
             return (
               <div
                 key={unit.id}
@@ -291,7 +292,7 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnit
 
                 <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                   <span className="text-[11px] font-medium text-slate-500">
-                    {quizAvailable ? '5 soruluk yeni test hazır' : 'Test hazırlanıyor'}
+                    {quizAvailable ? `${quizCount} soruluk test hazır` : 'Test hazırlanıyor'}
                   </span>
                   <button
                     type="button"

@@ -84,6 +84,8 @@ export function Header({
           <button
             type="button"
             onClick={onGoHome}
+            aria-label="Ana sayfaya dön"
+            title="Ana Sayfa"
             className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-900 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 lg:hidden cursor-pointer"
           >
             <BrandLogo className="h-10 w-10 shrink-0 shadow-xs rounded-xl transition-transform duration-150 group-hover:scale-105" />

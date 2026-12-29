@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Award, CheckCircle2, Lock, LogOut, ShieldCheck, Zap } from 'lucide-react';
+import { Award, CheckCircle2, LogOut, ShieldCheck, Zap } from 'lucide-react';
 import { BadgesModal } from '@/src/components/BadgesModal';
 import { BrandLogo } from '@/src/components/BrandLogo';
 import { ConfettiCanvas } from '@/src/components/ConfettiCanvas';
@@ -802,14 +802,12 @@ export default function App() {
             <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
               <div className="flex items-center gap-2.5">
                 <BrandLogo className="h-7 w-7 shrink-0 rounded-lg shadow-2xs" />
-                <span className="font-display text-sm font-bold tracking-tight text-slate-900">
-                  İngilizce <span className="text-emerald-600">Akademi</span>
+                <span className="text-xs font-medium text-slate-500">
+                  © {new Date().getFullYear()}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                <span>© {new Date().getFullYear()} İngilizce Akademi</span>
-                <span aria-hidden="true">·</span>
                 <button
                   type="button"
                   onClick={handleOpenContact}
@@ -828,13 +826,8 @@ export default function App() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3">
                   <BrandLogo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
-                  <div>
-                    <div className="font-display text-sm font-bold tracking-tight text-slate-900">
-                      İngilizce <span className="text-emerald-600">Akademi</span>
-                    </div>
-                    <div className="mt-0.5 text-xs text-slate-600">
-                      Öğrenciler İçin Özel Hazırlanmış İngilizce Kaynaklar
-                    </div>
+                  <div className="text-xs text-slate-600">
+                    Öğrenciler İçin Özel Hazırlanmış İngilizce Kaynaklar
                   </div>
                 </div>
 
@@ -913,7 +906,7 @@ export default function App() {
                     © {new Date().getFullYear()} İngilizce Akademi · İlerleme tarayıcında otomatik saklanır.
                   </span>
 
-                  {teacherAuthenticated ? (
+                  {teacherAuthenticated && (
                     <button
                       type="button"
                       onClick={handleTeacherLogout}
@@ -921,15 +914,6 @@ export default function App() {
                     >
                       <ShieldCheck className="h-3 w-3" />
                       <span>Öğretmen Çıkışı</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setTeacherLoginOpen(true)}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition-colors hover:text-slate-600 cursor-pointer"
-                    >
-                      <Lock className="h-3 w-3" />
-                      <span>Öğretmen Girişi</span>
                     </button>
                   )}
                 </div>

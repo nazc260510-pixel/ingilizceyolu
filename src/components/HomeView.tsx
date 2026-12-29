@@ -92,11 +92,11 @@ export function HomeView({
       <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="mx-auto max-w-2xl text-center lg:col-span-6 lg:mx-0 lg:text-left">
           <h1 className="font-display text-3xl font-bold leading-[1.18] tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl lg:text-[40px]">
-            Öğrenciler İçin Etkileşimli İngilizce Platformu
+            İngilizceyi Ezberleme, Keşfederek Öğren!
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:mt-5 sm:text-lg lg:mx-0">
-            Kelime bilgisi, ünite testleri, etkileşimli hikaye kitapları ve birebir özel ders desteği tek bir yerde.
+            Oyunlarla pratik yap, testlerle kendini dene!
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3 lg:justify-start">
