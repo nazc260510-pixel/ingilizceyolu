@@ -437,7 +437,7 @@ export function PracticeWorkshopView({
             <span>İngilizce Pratikleri</span>
           </div>
           <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Pratik &amp; Kelime Atölyesi
+            Kazanım Etkinlikleri
           </h1>
         </div>
         <div className="hidden shrink-0 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs font-bold text-emerald-800 sm:block">

@@ -38,7 +38,7 @@ export function HomeView({
   const modules: ModuleCardItem[] = [
     {
       id: 'vocabulary',
-      title: 'Ünite & Kelime Çalışması',
+      title: 'Üniteler & Kelimeler',
       description: 'Konu anlatımları ve sesli kelime pratikleri',
       actionLabel: 'Çalışmaya Geç',
       icon: BookOpen,

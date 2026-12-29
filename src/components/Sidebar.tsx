@@ -273,17 +273,17 @@ export function Sidebar({
             {!isCollapsed && <span className="truncate">Kelime Kartları</span>}
           </button>
 
-          {/* 5. Pratik & Kelime Atölyesi */}
+          {/* 5. Kazanım Etkinlikleri */}
           <button
             type="button"
             onClick={() => handleNavClick(onOpenWorkshop)}
-            title={isCollapsed ? 'Pratik & Kelime Atölyesi' : undefined}
+            title={isCollapsed ? 'Kazanım Etkinlikleri' : undefined}
             className={`${navItemClass(activeSection === 'workshop')} ${
               isCollapsed ? 'justify-center px-0' : ''
             }`}
           >
             <Wrench className="h-5 w-5 shrink-0" />
-            {!isCollapsed && <span className="truncate">Pratik &amp; Kelime Atölyesi</span>}
+            {!isCollapsed && <span className="truncate">Kazanım Etkinlikleri</span>}
           </button>
 
           {/* 6. Hikaye Kitapları */}

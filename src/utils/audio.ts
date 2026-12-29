@@ -159,7 +159,7 @@ export const BADGES: BadgeDefinition[] = [
 ];
 
 // ──────────────────────────────────────────────────────────────────────────
-// Gemini TTS HTML5 Audio Engine (replaces window.speechSynthesis completely)
+// Gemini TTS HTML5 Audio Engine (24kHz 16-bit mono PCM -> 44-byte WAV Blob)
 // ──────────────────────────────────────────────────────────────────────────
 
 export const LISTENING_NORMAL_RATE = 1.0 as const;
@@ -182,31 +182,49 @@ let activeGrade: 2 | 3 | 4 | 5 | 6 | 7 | 8 = 5;
 let activeEndCallback: (() => void) | null = null;
 let activeLoadingCallback: ((loading: boolean) => void) | null = null;
 let activeTimeTimer: number | null = null;
+let activeRate = 1.0;
 
 export function setActiveSpeechGrade(grade: 2 | 3 | 4 | 5 | 6 | 7 | 8): void {
   activeGrade = grade;
 }
 
 /**
- * Prepends a standard 44-byte RIFF/WAVE PCM header to base64-encoded raw PCM
- * (24000 Hz, 1 channel, 16-bit little-endian) and returns an audio/wav Object URL.
+ * Converts base64-encoded TTS audio (either a complete RIFF/WAVE file from Gemini 3.8 TTS
+ * or headerless 24kHz 16-bit mono L16 PCM from Gemini 2.5 TTS) into a playable audio/wav Object URL.
  */
 export function pcmBase64ToWavBlobUrl(
-  base64Pcm: string,
+  base64Audio: string,
   sampleRate: number = 24000,
   numChannels: number = 1,
-  bitsPerSample: number = 16
+  bitsPerSample: number = 16,
+  mimeType?: string
 ): string {
-  const binaryString = window.atob(base64Pcm);
-  const pcmLength = binaryString.length;
-  const pcmBytes = new Uint8Array(pcmLength);
-  for (let i = 0; i < pcmLength; i += 1) {
-    pcmBytes[i] = binaryString.charCodeAt(i);
+  const binaryString = window.atob(base64Audio);
+  const byteLength = binaryString.length;
+  const audioBytes = new Uint8Array(byteLength);
+  for (let i = 0; i < byteLength; i += 1) {
+    audioBytes[i] = binaryString.charCodeAt(i);
+  }
+
+  const hasRiffHeader =
+    byteLength >= 12 &&
+    audioBytes[0] === 0x52 && // R
+    audioBytes[1] === 0x49 && // I
+    audioBytes[2] === 0x46 && // F
+    audioBytes[3] === 0x46 && // F
+    audioBytes[8] === 0x57 && // W
+    audioBytes[9] === 0x41 && // A
+    audioBytes[10] === 0x56 && // V
+    audioBytes[11] === 0x45; // E
+
+  if (hasRiffHeader || mimeType?.toLowerCase().includes('audio/wav')) {
+    const blob = new Blob([audioBytes], { type: 'audio/wav' });
+    return URL.createObjectURL(blob);
   }
 
   const blockAlign = (numChannels * bitsPerSample) / 8;
   const byteRate = sampleRate * blockAlign;
-  const wavBuffer = new ArrayBuffer(44 + pcmLength);
+  const wavBuffer = new ArrayBuffer(44 + byteLength);
   const view = new DataView(wavBuffer);
 
   const writeAscii = (offset: number, value: string) => {
@@ -217,7 +235,7 @@ export function pcmBase64ToWavBlobUrl(
 
   // RIFF chunk descriptor
   writeAscii(0, 'RIFF');
-  view.setUint32(4, 36 + pcmLength, true);
+  view.setUint32(4, 36 + byteLength, true);
   writeAscii(8, 'WAVE');
 
   // fmt sub-chunk
@@ -232,10 +250,10 @@ export function pcmBase64ToWavBlobUrl(
 
   // data sub-chunk
   writeAscii(36, 'data');
-  view.setUint32(40, pcmLength, true);
+  view.setUint32(40, byteLength, true);
 
   // Copy raw PCM samples right after the 44-byte header
-  new Uint8Array(wavBuffer, 44).set(pcmBytes);
+  new Uint8Array(wavBuffer, 44).set(audioBytes);
 
   const blob = new Blob([wavBuffer], { type: 'audio/wav' });
   return URL.createObjectURL(blob);
@@ -251,8 +269,10 @@ export function isTtsCached(text: string, grade: number = activeGrade): boolean 
 }
 
 export function setActivePlaybackRate(rate: number): void {
+  const clamped = Math.max(0.5, Math.min(2.0, rate));
+  activeRate = clamped;
   if (activeAudio) {
-    activeAudio.playbackRate = Math.max(0.5, Math.min(2.0, rate));
+    activeAudio.playbackRate = clamped;
   }
 }
 
@@ -267,6 +287,7 @@ export function stopSpeaking(): void {
     activeLoadingCallback = null;
   }
   if (activeAudio) {
+    activeAudio.onplay = null;
     activeAudio.onended = null;
     activeAudio.onerror = null;
     activeAudio.ontimeupdate = null;
@@ -285,7 +306,64 @@ export function stopSpeaking(): void {
   }
 }
 
-async function fetchGeminiTtsBlobUrl(text: string, grade: 2 | 3 | 4 | 5 | 6 | 7 | 8): Promise<{
+const TURKISH_NAME_PHONETIC_MAP: Record<string, string> = {
+  Mert: 'Mért',
+  Kerem: 'Kérém',
+  Emre: 'Emré',
+  Ece: 'Écé',
+  Ayşe: 'Ayshé',
+  Ömer: 'Ömér',
+  Ahmet: 'Ahmét',
+  Mehmet: 'Méhmét',
+  Berke: 'Bérké',
+  Berk: 'Bérk',
+  Beren: 'Bérén',
+  Cemre: 'Jémré',
+  Ceren: 'Jérén',
+  Cem: 'Jém',
+  Defne: 'Défné',
+  Deniz: 'Déniz',
+  Efe: 'Éfé',
+  Ege: 'Égé',
+  Elif: 'Élif',
+  Emir: 'Émir',
+  Eren: 'Érén',
+  Erdem: 'Érdém',
+  Eylül: 'Éylül',
+  Güneş: 'Günesh',
+  Kemal: 'Kémal',
+  Melis: 'Mélis',
+  Merve: 'Mérvé',
+  Nehir: 'Néhir',
+  Özge: 'Özgé',
+  Pelin: 'Pélin',
+  Selin: 'Sélin',
+  Selma: 'Sélma',
+  Sena: 'Séna',
+  Zeynep: 'Zéynép',
+  İpek: 'İpék',
+  Barış: 'Barısh',
+  Yağmur: 'Yagmur',
+  Yiğit: 'Yigit',
+};
+
+const TURKISH_NAME_REGEX = new RegExp(
+  `(^|[^A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü])(${Object.keys(TURKISH_NAME_PHONETIC_MAP)
+    .sort((a, b) => b.length - a.length)
+    .join('|')})(?=$|[^A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü])`,
+  'g'
+);
+
+export function normalizeTurkishNamesForTts(text: string): string {
+  return text.replace(TURKISH_NAME_REGEX, (_full, prefix: string, name: string) => {
+    return `${prefix}${TURKISH_NAME_PHONETIC_MAP[name] ?? name}`;
+  });
+}
+
+async function fetchGeminiTtsBlobUrl(
+  text: string,
+  grade: 2 | 3 | 4 | 5 | 6 | 7 | 8
+): Promise<{
   url: string;
   fromCache: boolean;
 }> {
@@ -298,14 +376,16 @@ async function fetchGeminiTtsBlobUrl(text: string, grade: 2 | 3 | 4 | 5 | 6 | 7 
   let promise = inFlightTtsRequests.get(key);
   if (!promise) {
     promise = (async () => {
+      const ttsText = normalizeTurkishNamesForTts(text);
       const response = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, grade }),
+        body: JSON.stringify({ text: ttsText, grade }),
       });
 
       const payload = (await response.json().catch(() => ({}))) as {
         audioData?: string;
+        mimeType?: string;
         sampleRate?: number;
         channels?: number;
         bitDepth?: number;
@@ -322,7 +402,8 @@ async function fetchGeminiTtsBlobUrl(text: string, grade: 2 | 3 | 4 | 5 | 6 | 7 
         payload.audioData,
         payload.sampleRate || 24000,
         payload.channels || 1,
-        payload.bitDepth || 16
+        payload.bitDepth || 16,
+        payload.mimeType
       );
       ttsBlobUrlCache.set(key, wavUrl);
       return wavUrl;
@@ -358,6 +439,7 @@ export function speakEnglish(
 
   activeEndCallback = onEnd ?? null;
   activeLoadingCallback = options?.onLoadingChange ?? null;
+  activeRate = clampedRate;
 
   if (!alreadyCached) {
     options?.onLoadingChange?.(true);
@@ -374,7 +456,7 @@ export function speakEnglish(
       }
 
       const audio = new Audio(url);
-      audio.playbackRate = clampedRate;
+      audio.playbackRate = activeRate;
       audio.preload = 'auto';
       activeAudio = audio;
 
@@ -418,9 +500,9 @@ export function speakEnglish(
           activeTimeTimer = null;
         }
         activeAudio = null;
+        options?.onError?.('Ses oynatılamadı. Lütfen tekrar deneyin.');
         const cb = activeEndCallback;
         activeEndCallback = null;
-        options?.onError?.('Ses oynatılamadı. Lütfen tekrar deneyin.');
         cb?.();
       };
 
@@ -431,9 +513,9 @@ export function speakEnglish(
           activeTimeTimer = null;
         }
         activeAudio = null;
+        options?.onError?.('Tarayıcı ses oynatmayı engelledi. Lütfen tekrar tıklayın.');
         const cb = activeEndCallback;
         activeEndCallback = null;
-        options?.onError?.('Tarayıcı ses oynatmayı engelledi. Lütfen tekrar tıklayın.');
         cb?.();
       });
     })

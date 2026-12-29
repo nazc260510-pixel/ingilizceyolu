@@ -125,9 +125,10 @@ const manifestDataUri = `data:application/manifest+json;charset=utf-8,${encodeUR
   JSON.stringify(BLOGGER_MANIFEST)
 )}`;
 
-const PUBLIC_ASSET_ORIGIN =
+const rawPublicOrigin =
   process.env.APP_URL?.replace(/\/$/, '') ||
   'https://ais-pre-7jw34ggrhqtpoqmtek6a4y-787976113925.europe-west1.run.app';
+const PUBLIC_ASSET_ORIGIN = rawPublicOrigin.replace('://ais-dev-', '://ais-pre-');
 
 // Replace heavy local assets with crisp vector SVG URIs or remote asset URLs
 const staticAssetReplacements = [
@@ -155,10 +156,14 @@ for (const item of staticAssetReplacements) {
   }
 }
 
-// Dynamically prefix any /src/assets/images/*.jpg with the public origin so Blogger can load them
+// Dynamically prefix any /src/assets/images/*.jpg and /api/tts with the public origin so Blogger can reach them
 jsContent = jsContent.replace(
   /\/src\/assets\/images\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|svg)/g,
   (match) => `${PUBLIC_ASSET_ORIGIN}${match}`
+);
+jsContent = jsContent.replace(
+  /(["'`])\/api\/tts\1/g,
+  `$1${PUBLIC_ASSET_ORIGIN}/api/tts$1`
 );
 
 // Neutralize /sw.js registration on Blogger so it never creates a 404 or references local /sw.js
@@ -167,8 +172,8 @@ jsContent = jsContent.replace(
   'Promise.resolve()'
 );
 
-// Verify no relative local asset paths remain in JS or CSS
-const leftoverPaths = jsContent.match(/["`'](\.?\/(?:assets\/|pwa-|src\/assets\/|sw\.js|manifest\.json|icon\.svg|apple-touch-icon)[^"`']*)["`']/g);
+// Verify no relative local asset or API paths remain in JS or CSS
+const leftoverPaths = jsContent.match(/["`'](\.?\/(?:assets\/|pwa-|src\/assets\/|api\/tts|sw\.js|manifest\.json|icon\.svg|apple-touch-icon)[^"`']*)["`']/g);
 if (leftoverPaths) {
   throw new Error(`Leftover local paths detected in JS bundle: ${leftoverPaths.join(', ')}`);
 }
