@@ -87,39 +87,55 @@ export function HomeView({
   ];
 
   return (
-    <div className="animate-fade-up mx-auto flex max-w-5xl flex-col px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:pt-20">
-      {/* Clean & Focused Hero Section */}
-      <section className="mx-auto max-w-3xl text-center">
-        <h1 className="font-display text-3xl font-bold leading-[1.18] tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl lg:text-[42px]">
-          Öğrenciler İçin Etkileşimli İngilizce Platformu
-        </h1>
+    <div className="animate-fade-up mx-auto flex max-w-5xl flex-col px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:pt-16">
+      {/* Clean & Focused Hero Section with Restored Illustration */}
+      <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mx-auto max-w-2xl text-center lg:col-span-6 lg:mx-0 lg:text-left">
+          <h1 className="font-display text-3xl font-bold leading-[1.18] tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl lg:text-[40px]">
+            Öğrenciler İçin Etkileşimli İngilizce Platformu
+          </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Kelime bilgisi, ünite testleri, etkileşimli hikaye kitapları ve birebir özel ders desteği tek bir yerde.
-        </p>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:mt-5 sm:text-lg lg:mx-0">
+            Kelime bilgisi, ünite testleri, etkileşimli hikaye kitapları ve birebir özel ders desteği tek bir yerde.
+          </p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <button
-            type="button"
-            onClick={() => onSelectGrade(2)}
-            className="btn-tactile inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-6 py-3 font-display text-sm font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#115E59] hover:shadow-md whitespace-nowrap cursor-pointer sm:w-auto sm:text-[15px]"
-          >
-            <span>Hemen Çalışmaya Başla</span>
-            <ArrowRight className="h-4 w-4 shrink-0" />
-          </button>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3 lg:justify-start">
+            <button
+              type="button"
+              onClick={() => onSelectGrade(2)}
+              className="btn-tactile inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-5 py-3 font-display text-sm font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#115E59] hover:shadow-md whitespace-nowrap cursor-pointer sm:w-auto sm:text-[15px]"
+            >
+              <span>Hemen Çalışmaya Başla</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </button>
 
-          <button
-            type="button"
-            onClick={onOpenContact}
-            className="btn-tactile inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3 font-display text-sm font-bold text-slate-800 shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 whitespace-nowrap cursor-pointer sm:w-auto sm:text-[15px]"
-          >
-            <span>Birebir Özel Ders &amp; İletişim</span>
-          </button>
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="btn-tactile inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 font-display text-sm font-bold text-slate-800 shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 whitespace-nowrap cursor-pointer sm:w-auto sm:text-[15px]"
+            >
+              <span>Birebir Özel Ders &amp; İletişim</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+            <img
+              src="/assets/aistudio/IMG_4664_b5676c27.jpeg"
+              alt="İngilizce Akademi öğrenme yolu ve baykuş maskotu illüstrasyonu"
+              width={1170}
+              height={711}
+              className="block h-auto w-full object-contain"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
 
       {/* Hairline Section Separation */}
-      <div aria-hidden="true" className="my-12 h-px w-full bg-slate-200/80 sm:my-14" />
+      <div aria-hidden="true" className="my-10 h-px w-full bg-slate-200/80 sm:my-12" />
 
       {/* 2x2 Equal-Height Main Module Cards */}
       <section aria-label="Ana platform bölümleri">

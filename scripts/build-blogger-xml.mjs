@@ -127,6 +127,10 @@ const staticAssetReplacements = [
     dataUri: HERO_PATH_SVG_URI,
   },
   {
+    target: '/assets/aistudio/IMG_4664_b5676c27.jpeg',
+    dataUri: `${PUBLIC_ASSET_ORIGIN}/assets/aistudio/IMG_4664_b5676c27.jpeg`,
+  },
+  {
     target: '/pwa-192x192.png',
     dataUri: pwa192PngUri,
   },
