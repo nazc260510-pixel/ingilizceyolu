@@ -34,10 +34,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Ev Yapımı Omlet Tarifi',
         lines: [
-          { speaker: 'Aslı', en: 'What are the ingredients for your omelette?', tr: 'Omletin malzemeleri neler?' },
-          { speaker: 'Kerem', en: 'Two eggs, a pinch of salt, some cheese, and butter.', tr: 'İki yumurta, bir tutam tuz, biraz peynir ve tereyağı.' },
-          { speaker: 'Aslı', en: 'How do you make it?', tr: 'Nasıl yapıyorsun?' },
-          { speaker: 'Kerem', en: 'First, whisk the eggs. Next, melt the butter in a pan and pour the mixture in.', tr: 'Önce yumurtaları çırp. Sonra tavada tereyağını erit ve karışımı dök.' },
+          { speaker: 'Anna', en: 'What are the ingredients for your omelette?', tr: 'Omletin malzemeleri neler?' },
+          { speaker: 'Leo', en: 'Two eggs, a pinch of salt, some cheese, and butter.', tr: 'İki yumurta, bir tutam tuz, biraz peynir ve tereyağı.' },
+          { speaker: 'Anna', en: 'How do you make it?', tr: 'Nasıl yapıyorsun?' },
+          { speaker: 'Leo', en: 'First, whisk the eggs. Next, melt the butter in a pan and pour the mixture in.', tr: 'Önce yumurtaları çırp. Sonra tavada tereyağını erit ve karışımı dök.' },
         ],
       },
     },
@@ -142,8 +142,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q83-3',
         questionType: 'lgs',
-        stimulus: 'Ece: I hate greasy and unhealthy food.\nMert: Me too! That’s why I always _____ vegetables instead of frying them.',
-        question: 'Which cooking method fits Mert’s preference?',
+        stimulus: 'Kate: I hate greasy and unhealthy food.\nMert: Me too! That’s why I always _____ vegetables instead of frying them.',
+        question: 'Which cooking method fits Tom’s preference?',
         options: ['deep-fry', 'steam', 'roast in butter', 'cover in oil'],
         correctIndex: 1,
         explanationTr: 'Yağsız ve sağlıklı olan pişirme yöntemi buharda pişirmektir ("steam").',
@@ -169,7 +169,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
           tone: 'sky',
           explanation: 'Bağlamak (put through), bekletmek (hold on / hang on), mesaj bırakmak (leave a message), geri aramak (call back), hattın kesilmesi (bad line).',
           examples: [
-            { en: 'Hold on a moment, please. I’ll put you through to Mr. Kaya.', tr: 'Bir saniye bekleyin lütfen. Sizi Kaya Bey’e bağlayacağım.' },
+            { en: 'Hold on a moment, please. I’ll put you through to Mr. Smith.', tr: 'Bir saniye bekleyin lütfen. Sizi Kaya Bey’e bağlayacağım.' },
             { en: 'She is not available right now. Would you like to leave a message?', tr: 'Şu an müsait değil. Mesaj bırakmak ister misiniz?' },
           ],
           tip: 'LGS İpucu: "May I speak to...?" arayanın sorusu, "Who’s calling?" açan kişinin sorusudur.',
@@ -188,9 +188,9 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
         title: 'Sekreterle Telefon Görüşmesi',
         lines: [
           { speaker: 'Secretary', en: 'Good morning, Atlas Design. How may I help you?', tr: 'Günaydın, Atlas Tasarım. Size nasıl yardımcı olabilirim?' },
-          { speaker: 'Bora', en: 'Hello, may I speak to Ms. Demir, please?', tr: 'Merhaba, Demir Hanım ile görüşebilir miyim lütfen?' },
+          { speaker: 'Jack', en: 'Hello, may I speak to Ms. Brown, please?', tr: 'Merhaba, Demir Hanım ile görüşebilir miyim lütfen?' },
           { speaker: 'Secretary', en: 'I’m afraid she is in a meeting. Would you like to leave a message?', tr: 'Korkarım toplantıda. Mesaj bırakmak ister misiniz?' },
-          { speaker: 'Bora', en: 'Yes, please tell her Bora called about Friday’s seminar.', tr: 'Evet, lütfen cuma günkü seminer hakkında Bora’nın aradığını iletin.' },
+          { speaker: 'Jack', en: 'Yes, please tell her Jack called about Friday’s seminar.', tr: 'Evet, lütfen cuma günkü seminer hakkında Jack’in aradığını iletin.' },
         ],
       },
     },
@@ -200,7 +200,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'v84-3', en: 'hang up', tr: 'telefonu kapatmak', pronunciation: 'heng ap', category: 'Telefon', exampleEn: 'Don’t hang up; I have one more question.', exampleTr: 'Kapatma; bir sorum daha var.' },
       { id: 'v84-4', en: 'engaged / busy', tr: 'meşgul (hat)', pronunciation: 'in-geycıd / bi-zi', category: 'Durum', exampleEn: 'The line is engaged right now.', exampleTr: 'Hat şu anda meşgul.' },
       { id: 'v84-5', en: 'available', tr: 'müsait / uygun', pronunciation: 'ı-vey-lı-bıl', category: 'Durum', exampleEn: 'He isn’t available at the moment.', exampleTr: 'Şu anda müsait değil.' },
-      { id: 'v84-6', en: 'leave a message', tr: 'mesaj bırakmak', pronunciation: 'liiv ı me-sic', category: 'İfade', exampleEn: 'Can I leave a message for Ela?', exampleTr: 'Ela için mesaj bırakabilir miyim?' },
+      { id: 'v84-6', en: 'leave a message', tr: 'mesaj bırakmak', pronunciation: 'liiv ı me-sic', category: 'İfade', exampleEn: 'Can I leave a message for Sarah?', exampleTr: 'Sarah için mesaj bırakabilir miyim?' },
       { id: 'v84-7', en: 'get back to', tr: 'geri dönüş yapmak', pronunciation: 'get bek tu', category: 'Telefon', exampleEn: 'I’ll get back to you in an hour.', exampleTr: 'Bir saat içinde size dönüş yapacağım.' },
       { id: 'v84-8', en: 'bad line', tr: 'bozuk / kötü hat', pronunciation: 'bed layn', category: 'Sorun', exampleEn: 'I can’t hear you; it’s a bad line.', exampleTr: 'Sizi duyamıyorum; hat kötü.' },
       { id: 'v84-9', en: 'pick up', tr: 'telefonu açmak', pronunciation: 'pik ap', category: 'Telefon', exampleEn: 'Nobody picked up the phone.', exampleTr: 'Telefonu kimse açmadı.' },
@@ -215,7 +215,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'm84-6', left: 'keep in touch', right: 'iletişimde kalmak' },
     ],
     fillInBlanks: [
-      { id: 'fb84-1', before: 'Wait a second; I’ll', after: 'you through to Mr. Yılmaz.', answer: 'put', options: ['put', 'hang', 'get'], translationTr: 'Bir saniye; sizi Yılmaz Bey’e bağlayacağım.', explanationTr: '"put someone through" = telefonu bağlamak.' },
+      { id: 'fb84-1', before: 'Wait a second; I’ll', after: 'you through to Mr. Green.', answer: 'put', options: ['put', 'hang', 'get'], translationTr: 'Bir saniye; sizi Yılmaz Bey’e bağlayacağım.', explanationTr: '"put someone through" = telefonu bağlamak.' },
       { id: 'fb84-2', before: 'Sorry, it’s a', after: 'line. Could you speak louder?', answer: 'bad', options: ['bad', 'free', 'cool'], translationTr: 'Üzgünüm, hat kötü. Daha yüksek sesle konuşabilir misiniz?', explanationTr: 'Duyma sorunu yaşatan bağlantı "bad line"dır.' },
       { id: 'fb84-3', before: 'She isn’t', after: 'right now. She has gone out.', answer: 'available', options: ['available', 'engaged', 'hung'], translationTr: 'Şu an müsait değil. Dışarı çıktı.', explanationTr: 'Birinin görüşmeye uygun olmaması "isn’t available" ile söylenir.' },
       { id: 'fb84-4', before: 'Don’t forget to', after: 'in touch after you move to Izmir.', answer: 'keep', options: ['keep', 'hold', 'pick'], translationTr: 'İzmir’e taşındıktan sonra iletişimde kalmayı unutma.', explanationTr: '"keep in touch" = iletişimde kalmak.' },
@@ -223,10 +223,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Kayıtlı Telefon Mesajı',
       contextTr: 'LGS tarzı dinleme: Mesajın amacını ve detaylarını yakala.',
-      script: 'Hi, this is Deniz calling for Mert. I tried his mobile twice, but the line was engaged. Please tell him that our science project meeting moved from Thursday to Friday at 4 p.m. Ask him to call me back before tonight so we can confirm the slides. Thanks a lot!',
-      scriptTr: 'Merhaba, ben Deniz, Mert için arıyorum. Cep telefonunu iki kez denedim ama hat meşguldü. Lütfen ona fen proje toplantımızın perşembeden cuma saat 16.00’ya alındığını iletin. Slaytları onaylamak için bu akşamdan önce beni geri aramasını rica edin. Çok teşekkürler!',
+      script: 'Hi, this is Sam calling for Tom. I tried his mobile twice, but the line was engaged. Please tell him that our science project meeting moved from Thursday to Friday at 4 p.m. Ask him to call me back before tonight so we can confirm the slides. Thanks a lot!',
+      scriptTr: 'Merhaba, ben Sam, Tom için arıyorum. Cep telefonunu iki kez denedim ama hat meşguldü. Lütfen ona fen proje toplantımızın perşembeden cuma saat 16.00’ya alındığını iletin. Slaytları onaylamak için bu akşamdan önce beni geri aramasını rica edin. Çok teşekkürler!',
       questions: [
-        { id: 'lq84-1', question: 'Why couldn’t Deniz reach Mert on his mobile?', options: ['The battery died', 'The line was engaged', 'He got the wrong number'], correctIndex: 1, explanationTr: 'Hat meşgul ("the line was engaged") olduğu için ulaşamadı.' },
+        { id: 'lq84-1', question: 'Why couldn’t Sam reach Tom on his mobile?', options: ['The battery died', 'The line was engaged', 'He got the wrong number'], correctIndex: 1, explanationTr: 'Hat meşgul ("the line was engaged") olduğu için ulaşamadı.' },
         { id: 'lq84-2', question: 'When is the science project meeting now?', options: ['Thursday at 4 p.m.', 'Friday at 4 p.m.', 'Saturday morning'], correctIndex: 1, explanationTr: 'Toplantı cuma saat 16.00’ya alındı.' },
       ],
       orderTask: {
@@ -277,7 +277,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q84-1',
         questionType: 'dialogue',
-        stimulus: 'A: Hello, could I speak to Dr. Arslan?\nB: I’m sorry, he is examining a patient right now. _____?\nA: Yes, please tell him Zeynep called.',
+        stimulus: 'A: Hello, could I speak to Dr. Arslan?\nB: I’m sorry, he is examining a patient right now. _____?\nA: Yes, please tell him Mia called.',
         question: 'Which question completes the dialogue?',
         options: [
           'Is the line engaged',
@@ -291,7 +291,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q84-2',
         questionType: 'lgs',
-        stimulus: 'Phone Memo:\n• Caller: Emre Kaya\n• For: Mr. Demir\n• Message: Call back before 5 p.m. about the design files.\n• Phone: 555-0192',
+        stimulus: 'Phone Memo:\n• Caller: Max Kaya\n• For: Mr. Brown\n• Message: Call back before 5 p.m. about the design files.\n• Phone: 555-0192',
         question: 'Which information is NOT included in the phone memo?',
         options: [
           'The name of the caller',
@@ -305,8 +305,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q84-3',
         questionType: 'dialogue',
-        stimulus: 'Selin: Hi Kaan, can you hear me?\nKaan: Sorry, your voice is breaking up. _____! I’ll call you back.',
-        question: 'Which phrase best completes Kaan’s sentence?',
+        stimulus: 'Lily: Hi Max, can you hear me?\nKaan: Sorry, your voice is breaking up. _____! I’ll call you back.',
+        question: 'Which phrase best completes Max’s sentence?',
         options: [
           'It’s a bad line',
           'We are keeping in touch',
@@ -360,10 +360,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Bağlantı Sorunu ve Güvenlik',
         lines: [
-          { speaker: 'Ege', en: 'I can’t log in to my school account.', tr: 'Okul hesabıma giriş yapamıyorum.' },
-          { speaker: 'Melis', en: 'What do you mean? Did you forget your password?', tr: 'Ne demek istiyorsun? Şifreni mi unuttun?' },
-          { speaker: 'Ege', en: 'No, the Wi-Fi connection keeps dropping.', tr: 'Hayır, Wi-Fi bağlantısı sürekli kopuyor.' },
-          { speaker: 'Melis', en: 'Restart the modem, and make sure you stay off unknown sites!', tr: 'Modemi yeniden başlat ve bilinmeyen sitelerden uzak durduğundan emin ol!' },
+          { speaker: 'Max', en: 'I can’t log in to my school account.', tr: 'Okul hesabıma giriş yapamıyorum.' },
+          { speaker: 'Lucy', en: 'What do you mean? Did you forget your password?', tr: 'Ne demek istiyorsun? Şifreni mi unuttun?' },
+          { speaker: 'Max', en: 'No, the Wi-Fi connection keeps dropping.', tr: 'Hayır, Wi-Fi bağlantısı sürekli kopuyor.' },
+          { speaker: 'Lucy', en: 'Restart the modem, and make sure you stay off unknown sites!', tr: 'Modemi yeniden başlat ve bilinmeyen sitelerden uzak durduğundan emin ol!' },
         ],
       },
     },
@@ -530,10 +530,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Adrenalin Tercihi',
         lines: [
-          { speaker: 'Mert', en: 'Would you rather go rafting or skydiving, Deniz?', tr: 'Rafting mi yoksa gökyüzü dalışı mı yapmayı tercih edersin Deniz?' },
-          { speaker: 'Deniz', en: 'I’d rather go rafting than skydiving. Skydiving is too risky for me!', tr: 'Gökyüzü dalışındansa rafting yapmayı tercih ederim. Dalış benim için çok riskli!' },
-          { speaker: 'Mert', en: 'Really? I find skydiving more fascinating and unforgettable.', tr: 'Gerçekten mi? Ben gökyüzü dalışını daha büyüleyici ve unutulmaz buluyorum.' },
-          { speaker: 'Deniz', en: 'Maybe someday, after I feel braver!', tr: 'Belki bir gün, kendimi daha cesur hissettiğimde!' },
+          { speaker: 'Tom', en: 'Would you rather go rafting or skydiving, Sam?', tr: 'Rafting mi yoksa gökyüzü dalışı mı yapmayı tercih edersin Sam?' },
+          { speaker: 'Sam', en: 'I’d rather go rafting than skydiving. Skydiving is too risky for me!', tr: 'Gökyüzü dalışındansa rafting yapmayı tercih ederim. Dalış benim için çok riskli!' },
+          { speaker: 'Tom', en: 'Really? I find skydiving more fascinating and unforgettable.', tr: 'Gerçekten mi? Ben gökyüzü dalışını daha büyüleyici ve unutulmaz buluyorum.' },
+          { speaker: 'Sam', en: 'Maybe someday, after I feel braver!', tr: 'Belki bir gün, kendimi daha cesur hissettiğimde!' },
         ],
       },
     },
@@ -566,11 +566,11 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'İki Farklı Macera Anlayışı',
       contextTr: 'LGS tarzı dinleme: Konuşmacıların neden o sporları seçtiğini yakala.',
-      script: 'Hi, I am Selin. I am an adrenaline seeker, so I love testing my limits. Last summer I tried paragliding in Ölüdeniz, and the view was absolutely fascinating. On the other hand, my twin brother Bora prefers safer sports. He would rather go trekking or kayaking than jump from a high cliff because he finds air sports too risky.',
-      scriptTr: 'Merhaba, ben Selin. Bir adrenalin tutkunuyum, bu yüzden sınırlarımı zorlamayı severim. Geçen yaz Ölüdeniz’de yamaç paraşütü denedim ve manzara kesinlikle büyüleyiciydi. Öte yandan ikiz kardeşim Bora daha güvenli sporları tercih ediyor. Hava sporlarını çok riskli bulduğu için yüksek uçurumdan atlamaktansa yürüyüşe veya kano yapmaya gitmeyi tercih eder.',
+      script: 'Hi, I am Lily. I am an adrenaline seeker, so I love testing my limits. Last summer I tried paragliding in Ölüdeniz, and the view was absolutely fascinating. On the other hand, my twin brother Jack prefers safer sports. He would rather go trekking or kayaking than jump from a high cliff because he finds air sports too risky.',
+      scriptTr: 'Merhaba, ben Lily. Bir adrenalin tutkunuyum, bu yüzden sınırlarımı zorlamayı severim. Geçen yaz Ölüdeniz’de yamaç paraşütü denedim ve manzara kesinlikle büyüleyiciydi. Öte yandan ikiz kardeşim Jack daha güvenli sporları tercih ediyor. Hava sporlarını çok riskli bulduğu için yüksek uçurumdan atlamaktansa yürüyüşe veya kano yapmaya gitmeyi tercih eder.',
       questions: [
-        { id: 'lq86-1', question: 'What extreme sport did Selin try last summer?', options: ['Caving', 'Paragliding', 'Kayaking'], correctIndex: 1, explanationTr: 'Ölüdeniz’de yamaç paraşütü ("paragliding") denedi.' },
-        { id: 'lq86-2', question: 'Why does Bora avoid air sports?', options: ['They are too cheap', 'They are too risky', 'They are boring'], correctIndex: 1, explanationTr: 'Hava sporlarını çok riskli ("too risky") buluyor.' },
+        { id: 'lq86-1', question: 'What extreme sport did Lily try last summer?', options: ['Caving', 'Paragliding', 'Kayaking'], correctIndex: 1, explanationTr: 'Ölüdeniz’de yamaç paraşütü ("paragliding") denedi.' },
+        { id: 'lq86-2', question: 'Why does Jack avoid air sports?', options: ['They are too cheap', 'They are too risky', 'They are boring'], correctIndex: 1, explanationTr: 'Hava sporlarını çok riskli ("too risky") buluyor.' },
       ],
       orderTask: {
         id: 'lo86-1',
@@ -581,7 +581,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
     },
     speaking: [
       { id: 'sp86-1', sentence: 'I’d rather go kayaking than skydiving.', translationTr: 'Gökyüzü dalışındansa kano yapmayı tercih ederim.', phoneticTip: '"kayaking" → KA-ya-king.', focusWord: 'kayaking' },
-      { id: 'sp86-2', sentence: 'Paragliding over the sea is fascinating.', translationTr: 'Deniz üzerinde yamaç paraşütü yapmak büyüleyici.', phoneticTip: '"fascinating" → FE-si-ney-ting.', focusWord: 'fascinating' },
+      { id: 'sp86-2', sentence: 'Paragliding over the sea is fascinating.', translationTr: 'Sam üzerinde yamaç paraşütü yapmak büyüleyici.', phoneticTip: '"fascinating" → FE-si-ney-ting.', focusWord: 'fascinating' },
       { id: 'sp86-3', sentence: 'Check your safety gear before jumping.', translationTr: 'Atlamadan önce güvenlik donanımını kontrol et.', phoneticTip: '"gear" → GİIR.', focusWord: 'gear' },
       { id: 'sp86-4', sentence: 'Extreme sports let you test your limits.', translationTr: 'Ekstrem sporlar sınırlarını zorlamanı sağlar.', phoneticTip: '"limits" → Lİ-mits.', focusWord: 'limits' },
       { id: 'sp86-5', sentence: 'Rock climbing is challenging, yet unforgettable.', translationTr: 'Kaya tırmanışı zorlayıcı ama unutulmazdır.', phoneticTip: '"challenging" → ÇE-lın-cing.', focusWord: 'challenging' },
@@ -629,7 +629,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
         id: 'q86-2',
         questionType: 'reading-table',
         stimulus: 'Summer Camp Options:\n• Rafting: Water sport | Needs helmet & life jacket | Challenging\n• Caving: Land sport | Needs torch & helmet | Dark & cool\n• Paragliding: Air sport | Needs parachute & instructor | Fascinating',
-        question: 'Ali is afraid of heights and doesn’t like getting wet. Which option suits him best?',
+        question: 'Sam is afraid of heights and doesn’t like getting wet. Which option suits him best?',
         options: ['Rafting', 'Paragliding', 'Caving', 'Scuba diving'],
         correctIndex: 2,
         explanationTr: 'Yükseklikten korktuğu için paragliding olmaz, ıslanmak istemediği için rafting olmaz; en uygunu caving (mağaracılık).',
@@ -637,8 +637,8 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q86-3',
         questionType: 'dialogue',
-        stimulus: 'Kaan: Why do you prefer skydiving to trekking?\nEfe: Because I am an adrenaline seeker and _____.',
-        question: 'Which statement explains Efe’s reason?',
+        stimulus: 'Max: Why do you prefer skydiving to trekking?\nEfe: Because I am an adrenaline seeker and _____.',
+        question: 'Which statement explains Ben’s reason?',
         options: [
           'I find trekking too dangerous',
           'I hate high places',
@@ -692,10 +692,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Tatil Deneyimi Sohbeti',
         lines: [
-          { speaker: 'Ela', en: 'Have you ever traveled to Cappadocia, Mert?', tr: 'Hiç Kapadokya’ya gittin mi Mert?' },
-          { speaker: 'Mert', en: 'Yes! I went there last spring and rode a hot-air balloon.', tr: 'Evet! Geçen ilkbaharda gittim ve sıcak hava balonuna bindim.' },
-          { speaker: 'Ela', en: 'How was the accommodation?', tr: 'Konaklama nasıldı?' },
-          { speaker: 'Mert', en: 'Incredible! We stayed in a boutique cave hotel.', tr: 'İnanılmazdı! Butik bir mağara otelde kaldık.' },
+          { speaker: 'Sarah', en: 'Have you ever traveled to Cappadocia, Tom?', tr: 'Hiç Kapadokya’ya gittin mi Tom?' },
+          { speaker: 'Tom', en: 'Yes! I went there last spring and rode a hot-air balloon.', tr: 'Evet! Geçen ilkbaharda gittim ve sıcak hava balonuna bindim.' },
+          { speaker: 'Sarah', en: 'How was the accommodation?', tr: 'Konaklama nasıldı?' },
+          { speaker: 'Tom', en: 'Incredible! We stayed in a boutique cave hotel.', tr: 'İnanılmazdı! Butik bir mağara otelde kaldık.' },
         ],
       },
     },
@@ -856,10 +856,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Evde Görev Paylaşımı',
         lines: [
-          { speaker: 'Mom', en: 'Everyone has a chore before dinner. Can you set the table, Can?', tr: 'Akşam yemeğinden önce herkesin bir görevi var. Masayı kurar mısın Can?' },
-          { speaker: 'Can', en: 'Sure! I am also responsible for taking out the garbage tonight.', tr: 'Tabii! Bu akşam çöpü çıkarmaktan da ben sorumluyum.' },
+          { speaker: 'Mom', en: 'Everyone has a chore before dinner. Can you set the table, Ben?', tr: 'Akşam yemeğinden önce herkesin bir görevi var. Masayı kurar mısın Ben?' },
+          { speaker: 'Ben', en: 'Sure! I am also responsible for taking out the garbage tonight.', tr: 'Tabii! Bu akşam çöpü çıkarmaktan da ben sorumluyum.' },
           { speaker: 'Mom', en: 'Great! Your sister is in charge of vacuuming the carpets.', tr: 'Harika! Kız kardeşin de halıları süpürmekten sorumlu.' },
-          { speaker: 'Can', en: 'Sharing chores makes everything faster!', tr: 'İşleri paylaşmak her şeyi daha hızlı hale getiriyor!' },
+          { speaker: 'Ben', en: 'Sharing chores makes everything faster!', tr: 'İşleri paylaşmak her şeyi daha hızlı hale getiriyor!' },
         ],
       },
     },
@@ -946,16 +946,16 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q88-1',
         questionType: 'reading-table',
-        stimulus: 'Saturday Chore Chart:\n• Defne: Dust the furniture (✓) | Iron the clothes (✗)\n• Ege: Vacuum the carpets (✓) | Mow the lawn (✓)\n• Mom: Cook dinner (✓) | Do the laundry (✓)',
+        stimulus: 'Saturday Chore Chart:\n• Emma: Dust the furniture (✓) | Iron the clothes (✗)\n• Max: Vacuum the carpets (✓) | Mow the lawn (✓)\n• Mom: Cook dinner (✓) | Do the laundry (✓)',
         question: 'Which statement is CORRECT according to the chart?',
         options: [
-          'Defne is in charge of mowing the lawn.',
-          'Ege has two outdoor and indoor chores to complete.',
+          'Emma is in charge of mowing the lawn.',
+          'Max has two outdoor and indoor chores to complete.',
           'Mom is responsible for vacuuming the carpets.',
-          'Defne loves ironing the clothes.',
+          'Emma loves ironing the clothes.',
         ],
         correctIndex: 1,
-        explanationTr: 'Ege hem ev içi (halı süpürmek) hem ev dışı (çim biçmek) iki görev yapıyor.',
+        explanationTr: 'Max hem ev içi (halı süpürmek) hem ev dışı (çim biçmek) iki görev yapıyor.',
       },
       {
         id: 'q88-2',
@@ -1023,10 +1023,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Bilim Fuarında Sunum',
         lines: [
-          { speaker: 'Arda', en: 'What are you currently working on in the lab, Ela?', tr: 'Laboratuvarda şu sıralar ne üzerinde çalışıyorsun Ela?' },
-          { speaker: 'Ela', en: 'I am examining plant cells under a microscope.', tr: 'Mikroskop altında bitki hücrelerini inceliyorum.' },
-          { speaker: 'Arda', en: 'Sounds cool! Which invention changed the world most in your opinion?', tr: 'Harika görünüyor! Sence dünyayı en çok hangi icat değiştirdi?' },
-          { speaker: 'Ela', en: 'Definitely vaccination—it has saved millions of lives!', tr: 'Kesinlikle aşılama—milyonlarca hayat kurtardı!' },
+          { speaker: 'Leo', en: 'What are you currently working on in the lab, Sarah?', tr: 'Laboratuvarda şu sıralar ne üzerinde çalışıyorsun Sarah?' },
+          { speaker: 'Sarah', en: 'I am examining plant cells under a microscope.', tr: 'Mikroskop altında bitki hücrelerini inceliyorum.' },
+          { speaker: 'Leo', en: 'Sounds cool! Which invention changed the world most in your opinion?', tr: 'Harika görünüyor! Sence dünyayı en çok hangi icat değiştirdi?' },
+          { speaker: 'Sarah', en: 'Definitely vaccination—it has saved millions of lives!', tr: 'Kesinlikle aşılama—milyonlarca hayat kurtardı!' },
         ],
       },
     },
@@ -1184,10 +1184,10 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Afet Hazırlık Planı',
         lines: [
-          { speaker: 'Zeynep', en: 'What do you think the worst threat to Earth will be?', tr: 'Sence Dünya için en kötü tehdit ne olacak?' },
-          { speaker: 'Emre', en: 'Probably global warming and severe droughts.', tr: 'Muhtemelen küresel ısınma ve şiddetli kuraklıklar.' },
-          { speaker: 'Zeynep', en: 'How can we slow it down?', tr: 'Bunu nasıl yavaşlatabiliriz?' },
-          { speaker: 'Emre', en: 'We must save energy, stop deforestation, and switch to solar power.', tr: 'Enerji tasarrufu yapmalı, ormansızlaşmayı durdurmalı ve güneş enerjisine geçmeliyiz.' },
+          { speaker: 'Mia', en: 'What do you think the worst threat to Earth will be?', tr: 'Sence Dünya için en kötü tehdit ne olacak?' },
+          { speaker: 'Max', en: 'Probably global warming and severe droughts.', tr: 'Muhtemelen küresel ısınma ve şiddetli kuraklıklar.' },
+          { speaker: 'Mia', en: 'How can we slow it down?', tr: 'Bunu nasıl yavaşlatabiliriz?' },
+          { speaker: 'Max', en: 'We must save energy, stop deforestation, and switch to solar power.', tr: 'Enerji tasarrufu yapmalı, ormansızlaşmayı durdurmalı ve güneş enerjisine geçmeliyiz.' },
         ],
       },
     },
@@ -1305,7 +1305,7 @@ export const GRADE_8_EXTRA_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q810-4',
         questionType: 'dialogue',
-        stimulus: 'Ali: How can we save our planet from future water shortages?\nEla: We should _____.',
+        stimulus: 'Sam: How can we save our planet from future water shortages?\nEla: We should _____.',
         question: 'Which advice completes the dialogue?',
         options: [
           'take shorter showers and turn off taps',

@@ -20,10 +20,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Süper Kahramanım',
         lines: [
-          { speaker: 'Efe', en: 'Is your uncle tall?', tr: 'Amcan uzun mu?' },
-          { speaker: 'Sena', en: 'Yes, he is very tall and strong!', tr: 'Evet, çok uzun ve güçlüdür!' },
-          { speaker: 'Efe', en: 'Can he play basketball?', tr: 'Basketbol oynayabilir mi?' },
-          { speaker: 'Sena', en: 'Yes, he can play very well!', tr: 'Evet, çok iyi oynayabilir!' },
+          { speaker: 'Ben', en: 'Is your uncle tall?', tr: 'Amcan uzun mu?' },
+          { speaker: 'Anna', en: 'Yes, he is very tall and strong!', tr: 'Evet, çok uzun ve güçlüdür!' },
+          { speaker: 'Ben', en: 'Can he play basketball?', tr: 'Basketbol oynayabilir mi?' },
+          { speaker: 'Anna', en: 'Yes, he can play very well!', tr: 'Evet, çok iyi oynayabilir!' },
         ],
       },
     },
@@ -56,11 +56,11 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'İki Yakın Arkadaş',
       contextTr: 'Çocukların fiziksel özelliklerini ve yeteneklerini dinle.',
-      script: 'Hi! This is my friend Mert. He is tall and slim. He can play basketball and run very fast. His little sister Ela is short and young. She can swim and draw great pictures!',
-      scriptTr: 'Selam! Bu arkadaşım Mert. O uzun ve zayıf. Basketbol oynayabilir ve çok hızlı koşabilir. Küçük kız kardeşi Ela kısa ve genç. Yüzebilir ve harika resimler çizebilir!',
+      script: 'Hi! This is my friend Tom. He is tall and slim. He can play basketball and run very fast. His little sister Sarah is short and young. She can swim and draw great pictures!',
+      scriptTr: 'Selam! Bu arkadaşım Tom. O uzun ve zayıf. Basketbol oynayabilir ve çok hızlı koşabilir. Küçük kız kardeşi Sarah kısa ve genç. Yüzebilir ve harika resimler çizebilir!',
       questions: [
-        { id: 'lq33-1', question: 'What can Mert do?', options: ['Swim and cook', 'Play basketball and run fast', 'Drive a car'], correctIndex: 1, explanationTr: 'Mert basketbol oynar ve hızlı koşar.' },
-        { id: 'lq33-2', question: 'Is Ela tall?', options: ['Yes, she is.', 'No, she is short.', 'She is old.'], correctIndex: 1, explanationTr: 'Ela kısa ve gençtir.' },
+        { id: 'lq33-1', question: 'What can Tom do?', options: ['Swim and cook', 'Play basketball and run fast', 'Drive a car'], correctIndex: 1, explanationTr: 'Tom basketbol oynar ve hızlı koşar.' },
+        { id: 'lq33-2', question: 'Is Sarah tall?', options: ['Yes, she is.', 'No, she is short.', 'She is old.'], correctIndex: 1, explanationTr: 'Sarah kısa ve gençtir.' },
       ],
       orderTask: {
         id: 'lo33-1',
@@ -132,10 +132,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Oyun Sonrası',
         lines: [
-          { speaker: 'Ada', en: 'How do you feel, Mert?', tr: 'Nasıl hissediyorsun Mert?' },
-          { speaker: 'Mert', en: 'I am very tired and thirsty!', tr: 'Çok yorgunum ve susadım!' },
-          { speaker: 'Ada', en: 'Let’s drink juice and sit down.', tr: 'Hadi meyve suyu içelim ve oturalım.' },
-          { speaker: 'Mert', en: 'Good idea! Now I feel happy.', tr: 'İyi fikir! Şimdi mutlu hissediyorum.' },
+          { speaker: 'Anna', en: 'How do you feel, Tom?', tr: 'Nasıl hissediyorsun Tom?' },
+          { speaker: 'Tom', en: 'I am very tired and thirsty!', tr: 'Çok yorgunum ve susadım!' },
+          { speaker: 'Anna', en: 'Let’s drink juice and sit down.', tr: 'Hadi meyve suyu içelim ve oturalım.' },
+          { speaker: 'Tom', en: 'Good idea! Now I feel happy.', tr: 'İyi fikir! Şimdi mutlu hissediyorum.' },
         ],
       },
     },
@@ -248,10 +248,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Oyuncak Odam',
         lines: [
-          { speaker: 'Bora', en: 'Have you got a robot?', tr: 'Robotun var mı?' },
-          { speaker: 'Defne', en: 'No, I haven’t. But I have got a doll and a kite.', tr: 'Hayır, yok. Ama bir bebeğim ve uçurtmam var.' },
-          { speaker: 'Bora', en: 'How many marbles have you got?', tr: 'Kaç tane misketin var?' },
-          { speaker: 'Defne', en: 'I have got ten marbles!', tr: 'On tane misketim var!' },
+          { speaker: 'Jack', en: 'Have you got a robot?', tr: 'Robotun var mı?' },
+          { speaker: 'Emma', en: 'No, I haven’t. But I have got a doll and a kite.', tr: 'Hayır, yok. Ama bir bebeğim ve uçurtmam var.' },
+          { speaker: 'Jack', en: 'How many marbles have you got?', tr: 'Kaç tane misketin var?' },
+          { speaker: 'Emma', en: 'I have got ten marbles!', tr: 'On tane misketim var!' },
         ],
       },
     },
@@ -359,10 +359,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Yeni Evimiz',
         lines: [
-          { speaker: 'Ali', en: 'Is your house big?', tr: 'Eviniz büyük mü?' },
-          { speaker: 'Ece', en: 'Yes! It has a kitchen, a living room, two bedrooms, and a bathroom.', tr: 'Evet! Bir mutfak, bir salon, iki yatak odası ve bir banyosu var.' },
-          { speaker: 'Ali', en: 'Where is the TV?', tr: 'Televizyon nerede?' },
-          { speaker: 'Ece', en: 'It is in the living room, on the table.', tr: 'Salonda, masanın üstünde.' },
+          { speaker: 'Sam', en: 'Is your house big?', tr: 'Eviniz büyük mü?' },
+          { speaker: 'Kate', en: 'Yes! It has a kitchen, a living room, two bedrooms, and a bathroom.', tr: 'Evet! Bir mutfak, bir salon, iki yatak odası ve bir banyosu var.' },
+          { speaker: 'Sam', en: 'Where is the TV?', tr: 'Televizyon nerede?' },
+          { speaker: 'Kate', en: 'It is in the living room, on the table.', tr: 'Salonda, masanın üstünde.' },
         ],
       },
     },
@@ -471,10 +471,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Şehirde Nerede?',
         lines: [
-          { speaker: 'Maya', en: 'Where is Ali?', tr: 'Ali nerede?' },
-          { speaker: 'Cem', en: 'I think he is at the library.', tr: 'Sanırım kütüphanede.' },
+          { speaker: 'Maya', en: 'Where is Sam?', tr: 'Sam nerede?' },
+          { speaker: 'Ben', en: 'I think he is at the library.', tr: 'Sanırım kütüphanede.' },
           { speaker: 'Maya', en: 'And where is your mom?', tr: 'Peki annen nerede?' },
-          { speaker: 'Cem', en: 'She is at the shopping center.', tr: 'O alışveriş merkezinde.' },
+          { speaker: 'Ben', en: 'She is at the shopping center.', tr: 'O alışveriş merkezinde.' },
         ],
       },
     },
@@ -583,10 +583,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Tatil Yolculuğu',
         lines: [
-          { speaker: 'Kaan', en: 'How can I get to İzmir?', tr: 'İzmir’e nasıl gidebilirim?' },
-          { speaker: 'Mert', en: 'You can go by plane or by bus.', tr: 'Uçakla veya otobüsle gidebilirsin.' },
-          { speaker: 'Kaan', en: 'Where is the plane?', tr: 'Uçak nerede?' },
-          { speaker: 'Mert', en: 'It is at the airport!', tr: 'Havaalanında!' },
+          { speaker: 'Max', en: 'How can I get to İzmir?', tr: 'İzmir’e nasıl gidebilirim?' },
+          { speaker: 'Tom', en: 'You can go by plane or by bus.', tr: 'Uçakla veya otobüsle gidebilirsin.' },
+          { speaker: 'Max', en: 'Where is the plane?', tr: 'Uçak nerede?' },
+          { speaker: 'Tom', en: 'It is at the airport!', tr: 'Havaalanında!' },
         ],
       },
     },
@@ -694,10 +694,10 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Hava Durumu Raporu',
         lines: [
-          { speaker: 'Ela', en: 'How is the weather in Erzurum?', tr: 'Erzurum’da hava nasıl?' },
-          { speaker: 'Cem', en: 'It is snowy and freezing!', tr: 'Karlı ve dondurucu soğuk!' },
-          { speaker: 'Ela', en: 'And how is it in Antalya?', tr: 'Peki Antalya’da nasıl?' },
-          { speaker: 'Cem', en: 'It is sunny and warm.', tr: 'Güneşli ve ılık.' },
+          { speaker: 'Sarah', en: 'How is the weather in Erzurum?', tr: 'Erzurum’da hava nasıl?' },
+          { speaker: 'Ben', en: 'It is snowy and freezing!', tr: 'Karlı ve dondurucu soğuk!' },
+          { speaker: 'Sarah', en: 'And how is it in Antalya?', tr: 'Peki Antalya’da nasıl?' },
+          { speaker: 'Ben', en: 'It is sunny and warm.', tr: 'Güneşli ve ılık.' },
         ],
       },
     },
@@ -798,17 +798,17 @@ export const GRADE_3_EXTRA_CONTENT: Record<string, UnitContent> = {
           explanation: 'Doğa canlılarını sevdiğimizi "I like..." ile söyleriz. Tekil bir canlı varsa "There is a...", birden çoksa "There are..." kullanırız.',
           examples: [
             { en: 'There is a whale in the sea.', tr: 'Denizde bir balina var.' },
-            { en: 'I like ladybirds, but I don’t like sharks.', tr: 'Uğur böceklerini severim ama köpek balıklarını sevmem.' },
+            { en: 'I like ladybirds, but I don’t like sharks.', tr: 'Leo böceklerini severim ama köpek balıklarını sevmem.' },
           ],
         },
       ],
       dialogue: {
         title: 'Doğa Yürüyüşü',
         lines: [
-          { speaker: 'Deniz', en: 'Look! There is a frog near the river.', tr: 'Bak! Nehrin yanında bir kurbağa var.' },
-          { speaker: 'Mert', en: 'And look at the green forest and high mountains!', tr: 'Ve yeşil ormana, yüksek dağlara bak!' },
-          { speaker: 'Deniz', en: 'Do you like bees?', tr: 'Arıları sever misin?' },
-          { speaker: 'Mert', en: 'Yes, I do! They make sweet honey.', tr: 'Evet! Tatlı bal yaparlar.' },
+          { speaker: 'Sam', en: 'Look! There is a frog near the river.', tr: 'Bak! Nehrin yanında bir kurbağa var.' },
+          { speaker: 'Tom', en: 'And look at the green forest and high mountains!', tr: 'Ve yeşil ormana, yüksek dağlara bak!' },
+          { speaker: 'Sam', en: 'Do you like bees?', tr: 'Arıları sever misin?' },
+          { speaker: 'Tom', en: 'Yes, I do! They make sweet honey.', tr: 'Evet! Tatlı bal yaparlar.' },
         ],
       },
     },

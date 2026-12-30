@@ -48,8 +48,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       {
         "en": "keep a diary",
         "tr": "günlük tutmak",
-        "exampleEn": "Melis keeps a diary every night.",
-        "exampleTr": "Melis her gece günlük tutar."
+        "exampleEn": "Lucy keeps a diary every night.",
+        "exampleTr": "Lucy her gece günlük tutar."
       },
       {
         "en": "hang around",
@@ -159,8 +159,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w61-l3",
-        "audioText": "On Saturday mornings, Kerem runs errands for his grandmother.",
-        "promptTr": "Kerem cumartesi sabahları ne yapıyor?",
+        "audioText": "On Saturday mornings, Leo runs errands for his grandmother.",
+        "promptTr": "Leo cumartesi sabahları ne yapıyor?",
         "options": [
           "He runs errands for his grandmother",
           "He plays computer games",
@@ -168,7 +168,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"runs errands\" günlük getir-götür işlerini yapmak demektir.",
-        "promptEn": "What does Kerem do on Saturday mornings?"
+        "promptEn": "What does Leo do on Saturday mornings?"
       },
       {
         "id": "w61-l4",
@@ -185,8 +185,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w61-l5",
-        "audioText": "Defne takes care of her little dog before doing her homework.",
-        "promptTr": "Defne ödevinden önce ne ile ilgileniyor?",
+        "audioText": "Emma takes care of her little dog before doing her homework.",
+        "promptTr": "Emma ödevinden önce ne ile ilgileniyor?",
         "options": [
           "With her little dog",
           "With the flowers",
@@ -194,17 +194,17 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"takes care of her little dog\" köpeğinin bakımını üstleniyor demektir.",
-        "promptEn": "What does Defne take care of before doing her homework?"
+        "promptEn": "What does Emma take care of before doing her homework?"
       }
     ],
     "reading": {
-      "title": "Duru’s Busy Weekly Routine",
-      "textEn": "Duru is a 6th-grade student with an active life. On weekdays, her school finishes at half past three. On Mondays and Wednesdays, she attends a step-aerobics course at quarter past four. On Tuesdays, she goes home, takes a nap, and takes care of her cat, Pamuk. Before dinner, she finishes all her homework and writes in her diary. At the weekend, she visits her grandparents and runs errands with her dad.",
-      "textTr": "Duru aktif bir yaşama sahip 6. sınıf öğrencisidir. Hafta içi okulu üç buçukta biter. Pazartesi ve Çarşamba günleri dördü çeyrek geçe step-aerobik kursuna katılır. Salı günleri eve gider, biraz şekerleme yapar ve kedisi Pamuk’la ilgilenir. Akşam yemeğinden önce tüm ödevlerini bitirir ve günlüğüne yazar. Hafta sonu büyükannesiyle büyükbabasını ziyaret eder ve babasıyla dış işleri halleder.",
+      "title": "Kate’s Busy Weekly Routine",
+      "textEn": "Kate is a 6th-grade student with an active life. On weekdays, her school finishes at half past three. On Mondays and Wednesdays, she attends a step-aerobics course at quarter past four. On Tuesdays, she goes home, takes a nap, and takes care of her cat, Pamuk. Before dinner, she finishes all her homework and writes in her diary. At the weekend, she visits her grandparents and runs errands with her dad.",
+      "textTr": "Kate aktif bir yaşama sahip 6. sınıf öğrencisidir. Hafta içi okulu üç buçukta biter. Pazartesi ve Çarşamba günleri dördü çeyrek geçe step-aerobik kursuna katılır. Salı günleri eve gider, biraz şekerleme yapar ve kedisi Pamuk’la ilgilenir. Akşam yemeğinden önce tüm ödevlerini bitirir ve günlüğüne yazar. Hafta sonu büyükannesiyle büyükbabasını ziyaret eder ve babasıyla dış işleri halleder.",
       "questions": [
         {
           "id": "w61-r1",
-          "statementEn": "Duru’s school finishes at 3:15 on weekdays.",
+          "statementEn": "Kate’s school finishes at 3:15 on weekdays.",
           "isTrue": false,
           "explanationTr": "Yanlış! Okul üç buçukta (\"half past three\" - 3:30) bitiyor."
         },
@@ -338,7 +338,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w61-g3",
-        "before": "What does Mert",
+        "before": "What does Tom",
         "after": "after school? — He rests.",
         "options": [
           "do",
@@ -346,12 +346,12 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
           "doing"
         ],
         "answer": "do",
-        "translationTr": "Mert okuldan sonra ne yapar? — Dinlenir.",
+        "translationTr": "Tom okuldan sonra ne yapar? — Dinlenir.",
         "explanationTr": "\"does\" yardımcı fiili varsa ana fiil yalın (do) olur."
       },
       {
         "id": "w61-g4",
-        "before": "Elif",
+        "before": "Lucy",
         "after": "a nap for twenty minutes every afternoon.",
         "options": [
           "take",
@@ -359,8 +359,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
           "taking"
         ],
         "answer": "takes",
-        "translationTr": "Elif her öğleden sonra yirmi dakika şekerleme yapar.",
-        "explanationTr": "Üçüncü tekil şahıs (Elif) geniş zamanda \"-s\" alır."
+        "translationTr": "Lucy her öğleden sonra yirmi dakika şekerleme yapar.",
+        "explanationTr": "Üçüncü tekil şahıs (Lucy) geniş zamanda \"-s\" alır."
       },
       {
         "id": "w61-g5",
@@ -1036,8 +1036,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w63-l5",
-        "audioText": "Can is buying a bottle of water at the kiosk near the park.",
-        "promptTr": "Can nereden su alıyor?",
+        "audioText": "Ben is buying a bottle of water at the kiosk near the park.",
+        "promptTr": "Ben nereden su alıyor?",
         "options": [
           "At the kiosk",
           "At the pharmacy",
@@ -1045,25 +1045,25 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"at the kiosk\" büfeden demektir.",
-        "promptEn": "Where is Can buying a bottle of water?"
+        "promptEn": "Where is Ben buying a bottle of water?"
       }
     ],
     "reading": {
       "title": "City Life vs. Village Life",
-      "textEn": "Ali lives in downtown Ankara, while his cousin Berk lives in a small village. Downtown is very busy right now: cars are stuck in a traffic jam, and people are walking quickly past tall skyscrapers. Ali thinks the city is more exciting, but it is noisier and more expensive. Berk prefers the village because the air is cleaner and life is more relaxing. Right now, Berk is riding his bike and feeding the birds.",
-      "textTr": "Ali Ankara şehir merkezinde yaşarken kuzeni Berk küçük bir köyde yaşıyor. Şehir merkezi şu an çok yoğun: arabalar trafikte sıkışmış ve insanlar yüksek gökdelenlerin önünden hızla yürüyor. Ali şehrin daha heyecan verici olduğunu düşünüyor ama daha gürültülü ve daha pahalı. Berk ise köyü tercih ediyor çünkü hava daha temiz ve yaşam daha rahatlatıcı. Şu anda Berk bisikletini sürüyor ve kuşları besliyor.",
+      "textEn": "Sam lives in downtown Ankara, while his cousin Max lives in a small village. Downtown is very busy right now: cars are stuck in a traffic jam, and people are walking quickly past tall skyscrapers. Sam thinks the city is more exciting, but it is noisier and more expensive. Max prefers the village because the air is cleaner and life is more relaxing. Right now, Max is riding his bike and feeding the birds.",
+      "textTr": "Sam Ankara şehir merkezinde yaşarken kuzeni Max küçük bir köyde yaşıyor. Şehir merkezi şu an çok yoğun: arabalar trafikte sıkışmış ve insanlar yüksek gökdelenlerin önünden hızla yürüyor. Sam şehrin daha heyecan verici olduğunu düşünüyor ama daha gürültülü ve daha pahalı. Max ise köyü tercih ediyor çünkü hava daha temiz ve yaşam daha rahatlatıcı. Şu anda Max bisikletini sürüyor ve kuşları besliyor.",
       "questions": [
         {
           "id": "w63-r1",
-          "statementEn": "Ankara downtown is quieter than Berk’s village.",
+          "statementEn": "Ankara downtown is quieter than Max’s village.",
           "isTrue": false,
           "explanationTr": "Yanlış! Şehir merkezi köyden daha gürültülü (\"noisier\") olarak anlatılıyor."
         },
         {
           "id": "w63-r2",
-          "statementEn": "Ali thinks the city is more exciting.",
+          "statementEn": "Sam thinks the city is more exciting.",
           "isTrue": true,
-          "explanationTr": "Doğru! Ali şehrin daha heyecan verici olduğunu düşünüyor."
+          "explanationTr": "Doğru! Sam şehrin daha heyecan verici olduğunu düşünüyor."
         },
         {
           "id": "w63-r3",
@@ -1073,9 +1073,9 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         },
         {
           "id": "w63-r4",
-          "statementEn": "Berk is waiting in a traffic jam right now.",
+          "statementEn": "Max is waiting in a traffic jam right now.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Berk bisikletini sürüyor ve kuşları besliyor."
+          "explanationTr": "Yanlış! Max bisikletini sürüyor ve kuşları besliyor."
         }
       ]
     },
@@ -1264,8 +1264,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w63-s4",
-        "speakerPromptEn": "Where is Ali going right now?",
-        "speakerPromptTr": "Ali şu an nereye gidiyor?",
+        "speakerPromptEn": "Where is Sam going right now?",
+        "speakerPromptTr": "Sam şu an nereye gidiyor?",
         "options": [
           "He is going to the kiosk to buy a newspaper.",
           "He attended a club.",
@@ -1897,8 +1897,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Sunday at the Funfair",
-      "textEn": "On Sunday, Kerem, Ada, and Efe went to the town funfair. First, they bought tokens at the ticket booth. Kerem wanted to get on the roller coaster because he loves thrilling rides. Ada said, \"I disagree with you! It is too fast and terrifying. Let’s try the bumper cars instead.\" They rode the bumper cars twice and laughed a lot. Before leaving, they got on the Ferris wheel to enjoy the sunset.",
-      "textTr": "Pazar günü Kerem, Ada ve Efe kasabadaki lunaparka gitti. Önce bilet gişesinden jeton aldılar. Kerem hız trenine binmek istedi çünkü çok heyecanlı oyuncakları seviyor. Ada \"Sana katılmıyorum! Çok hızlı ve ürkütücü. Hadi bunun yerine çarpışan arabalara binelim\" dedi. İki kez çarpışan arabalara binip çok güldüler. Ayrılmadan önce gün batımının tadını çıkarmak için dönme dolaba bindiler.",
+      "textEn": "On Sunday, Leo, Anna, and Ben went to the town funfair. First, they bought tokens at the ticket booth. Leo wanted to get on the roller coaster because he loves thrilling rides. Anna said, \"I disagree with you! It is too fast and terrifying. Let’s try the bumper cars instead.\" They rode the bumper cars twice and laughed a lot. Before leaving, they got on the Ferris wheel to enjoy the sunset.",
+      "textTr": "Pazar günü Leo, Anna ve Ben kasabadaki lunaparka gitti. Önce bilet gişesinden jeton aldılar. Leo hız trenine binmek istedi çünkü çok heyecanlı oyuncakları seviyor. Anna \"Sana katılmıyorum! Çok hızlı ve ürkütücü. Hadi bunun yerine çarpışan arabalara binelim\" dedi. İki kez çarpışan arabalara binip çok güldüler. Ayrılmadan önce gün batımının tadını çıkarmak için dönme dolaba bindiler.",
       "questions": [
         {
           "id": "w65-r1",
@@ -1908,9 +1908,9 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         },
         {
           "id": "w65-r2",
-          "statementEn": "Ada agrees that the roller coaster is fun.",
+          "statementEn": "Anna agrees that the roller coaster is fun.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Ada \"I disagree with you!\" diyerek korkutucu bulduğunu söylüyor."
+          "explanationTr": "Yanlış! Anna \"I disagree with you!\" diyerek korkutucu bulduğunu söylüyor."
         },
         {
           "id": "w65-r3",
@@ -2297,7 +2297,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w66-l4",
-        "audioText": "Mr. Kaya is a tailor. He can cut fabric and sew nice suits.",
+        "audioText": "Mr. Smith is a tailor. He can cut fabric and sew nice suits.",
         "promptTr": "Bay Kaya ne iş yapıyor?",
         "options": [
           "He is sewing suits",
@@ -2306,7 +2306,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"tailor\" terzidir ve kıyafet diker.",
-        "promptEn": "What does Mr. Kaya do?"
+        "promptEn": "What does Mr. Smith do?"
       },
       {
         "id": "w66-l5",
@@ -2472,7 +2472,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w66-g4",
-        "before": "What is Ali’s",
+        "before": "What is Sam’s",
         "after": "? — He is a mechanic.",
         "options": [
           "occupation",
@@ -2480,7 +2480,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
           "weather"
         ],
         "answer": "occupation",
-        "translationTr": "Ali’nin mesleği nedir? — O bir oto tamircisi.",
+        "translationTr": "Sam’in mesleği nedir? — O bir oto tamircisi.",
         "explanationTr": "\"occupation\" meslek anlamına gelir."
       },
       {
@@ -2649,8 +2649,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       {
         "en": "took photos",
         "tr": "fotoğraf çekti",
-        "exampleEn": "Ece took amazing photos of nature.",
-        "exampleTr": "Ece doğanın harika fotoğraflarını çekti."
+        "exampleEn": "Kate took amazing photos of nature.",
+        "exampleTr": "Kate doğanın harika fotoğraflarını çekti."
       },
       {
         "en": "studied (study)",
@@ -2706,8 +2706,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w67-l3",
-        "audioText": "In winter, Can went skiing and learned snowboarding in Uludağ.",
-        "promptTr": "Can kışın hangi sporu yaptı?",
+        "audioText": "In winter, Ben went skiing and learned snowboarding in Uludağ.",
+        "promptTr": "Ben kışın hangi sporu yaptı?",
         "options": [
           "Skiing",
           "Sailing",
@@ -2715,7 +2715,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"went skiing\" kayak yapmaya gitti demektir.",
-        "promptEn": "Which sport did Can do in winter?"
+        "promptEn": "Which sport did Ben do in winter?"
       },
       {
         "id": "w67-l4",
@@ -2746,24 +2746,24 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Two Different Holidays",
-      "textEn": "Last month, Elif and Bora had very different holidays. Elif went to the seaside in Fethiye with her parents. She swam every morning, tried sailing, and made sandcastles with her little brother. Bora visited his grandparents in a mountain village. He climbed hills, walked by the river, and picked fresh strawberries. Both of them took lots of photos and had a great time!",
-      "textTr": "Geçen ay Elif ve Bora çok farklı tatiller geçirdi. Elif anne babasıyla Fethiye’de deniz kenarına gitti. Her sabah yüzdü, yelken sporunu denedi ve küçük kardeşiyle kumdan kaleler yaptı. Bora ise dağ köyündeki büyükannesiyle büyükbabasını ziyaret etti. Tepelere tırmandı, nehir kenarında yürüdü ve taze çilek topladı. İkisi de bol bol fotoğraf çekti ve harika vakit geçirdi!",
+      "textEn": "Last month, Lucy and Jack had very different holidays. Lucy went to the seaside in Fethiye with her parents. She swam every morning, tried sailing, and made sandcastles with her little brother. Jack visited his grandparents in a mountain village. He climbed hills, walked by the river, and picked fresh strawberries. Both of them took lots of photos and had a great time!",
+      "textTr": "Geçen ay Lucy ve Jack çok farklı tatiller geçirdi. Lucy anne babasıyla Fethiye’de deniz kenarına gitti. Her sabah yüzdü, yelken sporunu denedi ve küçük kardeşiyle kumdan kaleler yaptı. Jack ise dağ köyündeki büyükannesiyle büyükbabasını ziyaret etti. Tepelere tırmandı, nehir kenarında yürüdü ve taze çilek topladı. İkisi de bol bol fotoğraf çekti ve harika vakit geçirdi!",
       "questions": [
         {
           "id": "w67-r1",
-          "statementEn": "Elif went to the seaside in Fethiye.",
+          "statementEn": "Lucy went to the seaside in Fethiye.",
           "isTrue": true,
           "explanationTr": "Doğru! Fethiye’de deniz kenarına gitti."
         },
         {
           "id": "w67-r2",
-          "statementEn": "Elif climbed mountains and picked strawberries.",
+          "statementEn": "Lucy climbed mountains and picked strawberries.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Tepelere tırmanan ve çilek toplayan Bora’dır."
+          "explanationTr": "Yanlış! Tepelere tırmanan ve çilek toplayan Jack’dır."
         },
         {
           "id": "w67-r3",
-          "statementEn": "Bora stayed in a mountain village.",
+          "statementEn": "Jack stayed in a mountain village.",
           "isTrue": true,
           "explanationTr": "Doğru! Dağ köyündeki akrabalarını ziyaret etti."
         },
@@ -2859,7 +2859,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
     "grammar": [
       {
         "id": "w67-g1",
-        "before": "Did Selin",
+        "before": "Did Lily",
         "after": "sightseeing in İzmir?",
         "options": [
           "go",
@@ -2867,7 +2867,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
           "goes"
         ],
         "answer": "go",
-        "translationTr": "Selin İzmir’de şehir turuna çıktı mı?",
+        "translationTr": "Lily İzmir’de şehir turuna çıktı mı?",
         "explanationTr": "\"Did\" yardımcı fiilinin olduğu soruda fiil 1. halde (go) kalır."
       },
       {
@@ -2985,8 +2985,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       {
         "en": "bookworm",
         "tr": "kitap kurdu",
-        "exampleEn": "Zeynep is a real bookworm; she reads every day.",
-        "exampleTr": "Zeynep tam bir kitap kurdu; her gün okur."
+        "exampleEn": "Mia is a real bookworm; she reads every day.",
+        "exampleTr": "Mia tam bir kitap kurdu; her gün okur."
       },
       {
         "en": "novel",
@@ -3172,12 +3172,12 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Lost in the Library",
-      "textEn": "Ece is a real bookworm. Yesterday afternoon, she went to the school library to do her science project. First, she borrowed an encyclopedia and found useful information about planets. When she tried to find her dictionary, it wasn’t on the table! She looked behind the computer and next to the bookshelf. Finally, she saw it under her backpack. She laughed, looked up two words, and went home happy.",
-      "textTr": "Ece tam bir kitap kurdudur. Dün öğleden sonra fen projesini yapmak için okul kütüphanesine gitti. Önce bir ansiklopedi ödünç aldı ve gezegenler hakkında faydalı bilgiler buldu. Sözlüğünü bulmaya çalıştığında masanın üzerinde değildi! Bilgisayarın arkasına ve kitaplığın yanına baktı. Sonunda onu sırt çantasının altında gördü. Güldü, iki kelimeye baktı ve mutlu bir şekilde eve döndü.",
+      "textEn": "Kate is a real bookworm. Yesterday afternoon, she went to the school library to do her science project. First, she borrowed an encyclopedia and found useful information about planets. When she tried to find her dictionary, it wasn’t on the table! She looked behind the computer and next to the bookshelf. Finally, she saw it under her backpack. She laughed, looked up two words, and went home happy.",
+      "textTr": "Kate tam bir kitap kurdudur. Dün öğleden sonra fen projesini yapmak için okul kütüphanesine gitti. Önce bir ansiklopedi ödünç aldı ve gezegenler hakkında faydalı bilgiler buldu. Sözlüğünü bulmaya çalıştığında masanın üzerinde değildi! Bilgisayarın arkasına ve kitaplığın yanına baktı. Sonunda onu sırt çantasının altında gördü. Güldü, iki kelimeye baktı ve mutlu bir şekilde eve döndü.",
       "questions": [
         {
           "id": "w68-r1",
-          "statementEn": "Ece went to the library to do a science project.",
+          "statementEn": "Kate went to the library to do a science project.",
           "isTrue": true,
           "explanationTr": "Doğru! Fen projesi için kütüphaneye gitti."
         },
@@ -3406,7 +3406,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
     "unitNumber": 9,
     "title": "Saving the Planet",
     "titleTr": "Gezegeni Korumak",
-    "grammarFocusTr": "Çevre Önerileri (Should / Shouldn’t) · Emir Kipleri · Çevre Sorunları",
+    "grammarFocusTr": "Çevre Önerileri (Should / Shouldn’t) · Tom Kipleri · Çevre Sorunları",
     "vocabulary": [
       {
         "en": "save the planet",
@@ -3641,7 +3641,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
           "the",
           "off"
         ],
-        "explanationTr": "Emir cümlesi \"Turn off...\" ile başlar.",
+        "explanationTr": "Tom cümlesi \"Turn off...\" ile başlar.",
         "promptEn": "Write a command to turn off the lights when leaving the room."
       },
       {
@@ -3877,8 +3877,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       {
         "en": "campaign",
         "tr": "seçim kampanyası",
-        "exampleEn": "Can prepared colorful posters for his campaign.",
-        "exampleTr": "Can kampanyası için renkli posterler hazırladı."
+        "exampleEn": "Ben prepared colorful posters for his campaign.",
+        "exampleTr": "Ben kampanyası için renkli posterler hazırladı."
       },
       {
         "en": "fair",
@@ -3913,8 +3913,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       {
         "en": "win / lose",
         "tr": "kazanmak / kaybetmek",
-        "exampleEn": "Elif won the election by five votes.",
-        "exampleTr": "Elif seçimi beş oyla kazandı."
+        "exampleEn": "Lucy won the election by five votes.",
+        "exampleTr": "Lucy seçimi beş oyla kazandı."
       },
       {
         "en": "support",
@@ -3995,8 +3995,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
       },
       {
         "id": "w610-l4",
-        "audioText": "When the teacher counted the votes, Selin won with eighteen votes.",
-        "promptTr": "Selin seçimi kaç oyla kazandı?",
+        "audioText": "When the teacher counted the votes, Lily won with eighteen votes.",
+        "promptTr": "Lily seçimi kaç oyla kazandı?",
         "options": [
           "16",
           "18",
@@ -4004,7 +4004,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         ],
         "correctIndex": 1,
         "explanationTr": "\"eighteen votes\" on sekiz oy demektir.",
-        "promptEn": "How many votes did Selin win the election with?"
+        "promptEn": "How many votes did Lily win the election with?"
       },
       {
         "id": "w610-l5",
@@ -4022,8 +4022,8 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Class 6A Election Day",
-      "textEn": "Last Friday was Election Day in Class 6A. There were three candidates: Bora, Defne, and Mert. During the week, they ran clean campaigns and made honest speeches. On Friday morning, our teacher brought a ballot box and envelopes. Each student went into the voting booth, chose one name, folded the paper, and put it into the box. After counting the votes, Defne won! Bora and Mert congratulated her warmly.",
-      "textTr": "Geçen cuma 6A sınıfında Seçim Günüydü. Üç aday vardı: Bora, Defne ve Mert. Hafta boyunca temiz kampanyalar yürüttüler ve dürüst konuşmalar yaptılar. Cuma sabahı öğretmenimiz bir oy sandığı ve zarflar getirdi. Her öğrenci oy kabinine girdi, bir isim seçti, kağıdı katladı ve sandığa attı. Oylar sayıldıktan sonra Defne kazandı! Bora ve Mert onu içtenlikle tebrik etti.",
+      "textEn": "Last Friday was Election Day in Class 6A. There were three candidates: Jack, Emma, and Tom. During the week, they ran clean campaigns and made honest speeches. On Friday morning, our teacher brought a ballot box and envelopes. Each student went into the voting booth, chose one name, folded the paper, and put it into the box. After counting the votes, Emma won! Jack and Tom congratulated her warmly.",
+      "textTr": "Geçen cuma 6A sınıfında Seçim Günüydü. Üç aday vardı: Jack, Emma ve Tom. Hafta boyunca temiz kampanyalar yürüttüler ve dürüst konuşmalar yaptılar. Cuma sabahı öğretmenimiz bir oy sandığı ve zarflar getirdi. Her öğrenci oy kabinine girdi, bir isim seçti, kağıdı katladı ve sandığa attı. Oylar sayıldıktan sonra Emma kazandı! Jack ve Tom onu içtenlikle tebrik etti.",
       "questions": [
         {
           "id": "w610-r1",
@@ -4039,13 +4039,13 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         },
         {
           "id": "w610-r3",
-          "statementEn": "Defne won the election.",
+          "statementEn": "Emma won the election.",
           "isTrue": true,
-          "explanationTr": "Doğru! Oylar sayıldıktan sonra Defne kazandı."
+          "explanationTr": "Doğru! Oylar sayıldıktan sonra Emma kazandı."
         },
         {
           "id": "w610-r4",
-          "statementEn": "Bora and Mert got angry at the result.",
+          "statementEn": "Jack and Tom got angry at the result.",
           "isTrue": false,
           "explanationTr": "Yanlış! Onu içtenlikle tebrik ettiler (\"congratulated her warmly\")."
         }
@@ -4064,7 +4064,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
           "vote",
           "your"
         ],
-        "explanationTr": "Emir cümlesi \"Put...\" ile başlar.",
+        "explanationTr": "Tom cümlesi \"Put...\" ile başlar.",
         "promptEn": "Write about putting your vote inside the envelope."
       },
       {
@@ -4204,7 +4204,7 @@ export const WORKSHOP_GRADE_6: WorkshopUnitContent[] = [
         "speakerPromptEn": "Who did you vote for in the election?",
         "speakerPromptTr": "Seçimde kime oy verdin?",
         "options": [
-          "I voted for Defne because she is very fair.",
+          "I voted for Emma because she is very fair.",
           "It is inside the envelope.",
           "I borrowed a dictionary."
         ],

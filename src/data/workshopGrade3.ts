@@ -12,8 +12,8 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       {
         "en": "hello",
         "tr": "merhaba",
-        "exampleEn": "Hello! I am Ada.",
-        "exampleTr": "Merhaba! Ben Ada."
+        "exampleEn": "Hello! I am Anna.",
+        "exampleTr": "Merhaba! Ben Anna."
       },
       {
         "en": "good morning",
@@ -199,12 +199,12 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Welcome Back to School!",
-      "textEn": "Good morning! My name is Defne. Today is the first day of Grade 3! Look at our classroom: there are twenty desks and nineteen chairs. We have twelve boys and eight girls—twenty students in total! Our teacher smiles and says, \"Nice to meet you all! Have a great day!\"",
-      "textTr": "Günaydın! Benim adım Defne. Bugün 3. sınıfın ilk günü! Sınıfımıza bak: yirmi sıra ve on dokuz sandalye var. On iki erkek ve sekiz kız öğrenci var, toplam yirmi öğrenci! Öğretmenimiz gülümsüyor ve \"Hepinizle tanıştığıma memnun oldum! Harika bir gün geçirin!\" diyor.",
+      "textEn": "Good morning! My name is Emma. Today is the first day of Grade 3! Look at our classroom: there are twenty desks and nineteen chairs. We have twelve boys and eight girls—twenty students in total! Our teacher smiles and says, \"Nice to meet you all! Have a great day!\"",
+      "textTr": "Günaydın! Benim adım Emma. Bugün 3. sınıfın ilk günü! Sınıfımıza bak: yirmi sıra ve on dokuz sandalye var. On iki erkek ve sekiz kız öğrenci var, toplam yirmi öğrenci! Öğretmenimiz gülümsüyor ve \"Hepinizle tanıştığıma memnun oldum! Harika bir gün geçirin!\" diyor.",
       "questions": [
         {
           "id": "w31-r1",
-          "statementEn": "Defne is in Grade 3.",
+          "statementEn": "Emma is in Grade 3.",
           "isTrue": true,
           "explanationTr": "Doğru! Metinde 3. sınıfın ilk günü olduğu yazıyor."
         },
@@ -402,7 +402,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         "speakerPromptTr": "Hoşça kal, yarın görüşürüz!",
         "options": [
           "See you! Take care!",
-          "My name is Ada.",
+          "My name is Anna.",
           "Twenty books."
         ],
         "correctIndex": 0,
@@ -463,8 +463,8 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       {
         "en": "aunt",
         "tr": "teyze / hala / yenge",
-        "exampleEn": "Aunt Leyla is a teacher.",
-        "exampleTr": "Teyzem Leyla bir öğretmen."
+        "exampleEn": "Aunt Sarah is a teacher.",
+        "exampleTr": "Teyzem Sarah bir öğretmen."
       },
       {
         "en": "uncle",
@@ -475,8 +475,8 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       {
         "en": "cousin",
         "tr": "kuzen",
-        "exampleEn": "Ali is my cousin.",
-        "exampleTr": "Ali benim kuzenim."
+        "exampleEn": "Sam is my cousin.",
+        "exampleTr": "Sam benim kuzenim."
       },
       {
         "en": "baby",
@@ -538,8 +538,8 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       },
       {
         "id": "w32-l3",
-        "audioText": "My cousin Kerem is eleven years old.",
-        "promptTr": "Kerem kimin nesidir?",
+        "audioText": "My cousin Leo is eleven years old.",
+        "promptTr": "Leo kimin nesidir?",
         "options": [
           "Brother",
           "Cousin",
@@ -547,7 +547,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         ],
         "correctIndex": 1,
         "explanationTr": "\"cousin\" kuzen demektir.",
-        "promptEn": "Who is Kerem?"
+        "promptEn": "Who is Leo?"
       },
       {
         "id": "w32-l4",
@@ -578,26 +578,26 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "My Family Album",
-      "textEn": "Hello! Look at my family photo album. This is my father, Murat, and this is my mother, Ayşe. Here is my grandfather—he is seventy years old! Next to him is my aunt, Deniz, and my cousin, Mert. We are a big and happy family!",
-      "textTr": "Merhaba! Aile fotoğraf albümüme bak. Bu babam Murat ve bu annem Ayşe. İşte dedem; yetmiş yaşında! Onun yanında teyzem Deniz ve kuzenim Mert var. Biz büyük ve mutlu bir aileyiz!",
+      "textEn": "Hello! Look at my family photo album. This is my father, Jack, and this is my mother, Emma. Here is my grandfather—he is seventy years old! Next to him is my aunt, Sam, and my cousin, Tom. We are a big and happy family!",
+      "textTr": "Merhaba! Aile fotoğraf albümüme bak. Bu babam Jack ve bu annem Emma. İşte dedem; yetmiş yaşında! Onun yanında teyzem Sam ve kuzenim Tom var. Biz büyük ve mutlu bir aileyiz!",
       "questions": [
         {
           "id": "w32-r1",
-          "statementEn": "Murat is the writer’s father.",
+          "statementEn": "Jack is the writer’s father.",
           "isTrue": true,
-          "explanationTr": "Doğru! \"This is my father, Murat\" diyor."
+          "explanationTr": "Doğru! \"This is my father, Jack\" diyor."
         },
         {
           "id": "w32-r2",
-          "statementEn": "Deniz is the writer’s grandmother.",
+          "statementEn": "Sam is the writer’s grandmother.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Deniz teyzesi/halasıdır (\"my aunt, Deniz\")."
+          "explanationTr": "Yanlış! Sam teyzesi/halasıdır (\"my aunt, Sam\")."
         },
         {
           "id": "w32-r3",
-          "statementEn": "Mert is the writer’s cousin.",
+          "statementEn": "Tom is the writer’s cousin.",
           "isTrue": true,
-          "explanationTr": "Doğru! \"my cousin, Mert\" yazıyor."
+          "explanationTr": "Doğru! \"my cousin, Tom\" yazıyor."
         },
         {
           "id": "w32-r4",
@@ -850,8 +850,8 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       {
         "en": "fast",
         "tr": "hızlı",
-        "exampleEn": "Ali can run fast.",
-        "exampleTr": "Ali hızlı koşabilir."
+        "exampleEn": "Sam can run fast.",
+        "exampleTr": "Sam hızlı koşabilir."
       },
       {
         "en": "slow",
@@ -965,20 +965,20 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "My Super Friends",
-      "textEn": "I love my friends! Look at Cem: he is tall and strong. He can play basketball and run very fast. My best friend Eda is short and slim. She can’t play basketball, but she can play the guitar and sing English songs! Everyone has a special talent!",
-      "textTr": "Arkadaşlarımı seviyorum! Cem’e bak: uzun ve güçlü. Basketbol oynayabilir ve çok hızlı koşabilir. En iyi arkadaşım Eda kısa ve zayıf. Basketbol oynayamaz ama gitar çalabilir ve İngilizce şarkılar söyleyebilir! Herkesin özel bir yeteneği vardır!",
+      "textEn": "I love my friends! Look at Ben: he is tall and strong. He can play basketball and run very fast. My best friend Eda is short and slim. She can’t play basketball, but she can play the guitar and sing English songs! Everyone has a special talent!",
+      "textTr": "Arkadaşlarımı seviyorum! Ben’e bak: uzun ve güçlü. Basketbol oynayabilir ve çok hızlı koşabilir. En iyi arkadaşım Eda kısa ve zayıf. Basketbol oynayamaz ama gitar çalabilir ve İngilizce şarkılar söyleyebilir! Herkesin özel bir yeteneği vardır!",
       "questions": [
         {
           "id": "w33-r1",
-          "statementEn": "Cem is short and weak.",
+          "statementEn": "Ben is short and weak.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Cem uzun ve güçlüdür (\"tall and strong\")."
+          "explanationTr": "Yanlış! Ben uzun ve güçlüdür (\"tall and strong\")."
         },
         {
           "id": "w33-r2",
-          "statementEn": "Cem can run very fast.",
+          "statementEn": "Ben can run very fast.",
           "isTrue": true,
-          "explanationTr": "Doğru! Cem çok hızlı koşabilir."
+          "explanationTr": "Doğru! Ben çok hızlı koşabilir."
         },
         {
           "id": "w33-r3",
@@ -1088,7 +1088,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         ],
         "answer": "can",
         "translationTr": "Annen yemek pişirebilir mi? — Evet, pişirebilir.",
-        "explanationTr": "\"Can\" ile sorulan soruya \"can\" ile kısa yanıt verilir."
+        "explanationTr": "\"Ben\" ile sorulan soruya \"can\" ile kısa yanıt verilir."
       },
       {
         "id": "w33-g3",
@@ -1522,7 +1522,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         "speakerPromptTr": "Bugün nasıl hissediyorsun?",
         "options": [
           "I feel happy and energetic!",
-          "My name is Mert.",
+          "My name is Tom.",
           "Under the table."
         ],
         "correctIndex": 0,
@@ -1739,33 +1739,33 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       }
     ],
     "reading": {
-      "title": "Kaan’s Toy Shelf",
-      "textEn": "Welcome to Kaan’s playroom! He has got a big toy shelf. Look! There are five red toy cars, one green robot, and a brown teddy bear. Kaan has also got a board game and a chess set. He hasn’t got a doll, because his sister Ela has got three dolls!",
-      "textTr": "Kaan’ın oyun odasına hoş geldin! Büyük bir oyuncak rafı var. Bak! Beş kırmızı oyuncak araba, bir yeşil robot ve kahverengi bir oyuncak ayı var. Kaan’ın ayrıca bir masa oyunu ve satranç takımı var. Oyuncak bebeği yok çünkü kız kardeşi Ela’nın üç oyuncak bebeği var!",
+      "title": "Max’s Toy Shelf",
+      "textEn": "Welcome to Max’s playroom! He has got a big toy shelf. Look! There are five red toy cars, one green robot, and a brown teddy bear. Max has also got a board game and a chess set. He hasn’t got a doll, because his sister Sarah has got three dolls!",
+      "textTr": "Max’ın oyun odasına hoş geldin! Büyük bir oyuncak rafı var. Bak! Beş kırmızı oyuncak araba, bir yeşil robot ve kahverengi bir oyuncak ayı var. Max’ın ayrıca bir masa oyunu ve satranç takımı var. Oyuncak bebeği yok çünkü kız kardeşi Sarah’nın üç oyuncak bebeği var!",
       "questions": [
         {
           "id": "w35-r1",
-          "statementEn": "Kaan has got five red toy cars.",
+          "statementEn": "Max has got five red toy cars.",
           "isTrue": true,
           "explanationTr": "Doğru! Beş kırmızı oyuncak arabası var."
         },
         {
           "id": "w35-r2",
-          "statementEn": "Kaan has got a blue robot.",
+          "statementEn": "Max has got a blue robot.",
           "isTrue": false,
           "explanationTr": "Yanlış! Robotu yeşil (\"one green robot\")."
         },
         {
           "id": "w35-r3",
-          "statementEn": "Kaan has got a chess set.",
+          "statementEn": "Max has got a chess set.",
           "isTrue": true,
           "explanationTr": "Doğru! Satranç takımı (\"a chess set\") var."
         },
         {
           "id": "w35-r4",
-          "statementEn": "Kaan has got three dolls.",
+          "statementEn": "Max has got three dolls.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Üç oyuncak bebeği olan kişi kız kardeşi Ela’dır."
+          "explanationTr": "Yanlış! Üç oyuncak bebeği olan kişi kız kardeşi Sarah’dır."
         }
       ]
     },
@@ -2339,7 +2339,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         "options": [
           "Yes, it is!",
           "Good morning!",
-          "My name is Ali."
+          "My name is Sam."
         ],
         "correctIndex": 0,
         "explanationTr": "Onaylamak için \"Yes, it is!\" uygundur."
@@ -2484,8 +2484,8 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
     "listening": [
       {
         "id": "w37-l1",
-        "audioText": "Where is Ada? She is at the library.",
-        "promptTr": "Ada nerededir?",
+        "audioText": "Where is Anna? She is at the library.",
+        "promptTr": "Anna nerededir?",
         "options": [
           "At the library",
           "At the cinema",
@@ -2493,7 +2493,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"library\" kütüphane demektir.",
-        "promptEn": "Where is Ada?"
+        "promptEn": "Where is Anna?"
       },
       {
         "id": "w37-l2",
@@ -2655,7 +2655,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
     "grammar": [
       {
         "id": "w37-g1",
-        "before": "Where is Ali? — He is",
+        "before": "Where is Sam? — He is",
         "after": "school.",
         "options": [
           "at",
@@ -2663,7 +2663,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
           "under"
         ],
         "answer": "at",
-        "translationTr": "Ali nerede? — O okulda.",
+        "translationTr": "Sam nerede? — O okulda.",
         "explanationTr": "Okul, hastane, kütüphane gibi yerlerde \"at\" edatı kullanılır."
       },
       {
@@ -3624,7 +3624,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         "en": "ladybird",
         "tr": "uğur böceği",
         "exampleEn": "The ladybird is red and black.",
-        "exampleTr": "Uğur böceği kırmızı ve siyahtır."
+        "exampleTr": "Leo böceği kırmızı ve siyahtır."
       },
       {
         "en": "frog",
@@ -3911,7 +3911,7 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
         "options": [
           "Yes, I love dolphins!",
           "It is snowy today.",
-          "My name is Can."
+          "My name is Ben."
         ],
         "correctIndex": 0,
         "explanationTr": "Hayvan sevgisini ifade etmek uygundur."
@@ -3943,14 +3943,14 @@ export const WORKSHOP_GRADE_3: WorkshopUnitContent[] = [
       {
         "id": "w310-s4",
         "speakerPromptEn": "What color is a ladybird?",
-        "speakerPromptTr": "Uğur böceği ne renktir?",
+        "speakerPromptTr": "Leo böceği ne renktir?",
         "options": [
           "It is red and black!",
           "It is in the kitchen.",
           "Thank you!"
         ],
         "correctIndex": 0,
-        "explanationTr": "Uğur böceğinin rengi kırmızı ve siyahtır."
+        "explanationTr": "Leo böceğinin rengi kırmızı ve siyahtır."
       }
     ]
   }

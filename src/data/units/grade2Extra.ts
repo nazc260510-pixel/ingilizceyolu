@@ -27,9 +27,9 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
         title: 'Sınıfta Sabah',
         lines: [
           { speaker: 'Teacher', en: 'Good morning! Sit down, please.', tr: 'Günaydın! Lütfen oturun.' },
-          { speaker: 'Ece', en: 'Teacher, close the door, please.', tr: 'Öğretmenim, kapıyı kapatın lütfen.' },
+          { speaker: 'Kate', en: 'Teacher, close the door, please.', tr: 'Öğretmenim, kapıyı kapatın lütfen.' },
           { speaker: 'Teacher', en: 'Sure! Now, open your notebooks.', tr: 'Tabii! Şimdi defterlerinizi açın.' },
-          { speaker: 'Ali', en: 'Thank you, teacher!', tr: 'Teşekkür ederim öğretmenim!' },
+          { speaker: 'Sam', en: 'Thank you, teacher!', tr: 'Teşekkür ederim öğretmenim!' },
         ],
       },
     },
@@ -87,7 +87,7 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       levelLabel: 'A1-',
       paragraphs: [
         'Today is art time! Our teacher says, "Open your bags and take your paper."',
-        'I draw a happy sun and color it yellow. My friend Mert cuts a blue star.',
+        'I draw a happy sun and color it yellow. My friend Tom cuts a blue star.',
         'At the end, we clean our desks and say, "Thank you, teacher!"',
       ],
       glossary: [
@@ -97,7 +97,7 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
         { word: 'clean', tr: 'temizlemek' },
       ],
       questions: [
-        { id: 'rq23-1', question: 'What does Mert cut?', options: ['A red apple', 'A blue star', 'A yellow sun'], correctIndex: 1, explanationTr: 'Mert mavi bir yıldız kesiyor.' },
+        { id: 'rq23-1', question: 'What does Tom cut?', options: ['A red apple', 'A blue star', 'A yellow sun'], correctIndex: 1, explanationTr: 'Tom mavi bir yıldız kesiyor.' },
         { id: 'rq23-2', question: 'What color is the sun?', options: ['Yellow', 'Blue', 'Green'], correctIndex: 0, explanationTr: 'Güneş sarıya boyanmış.' },
       ],
     },
@@ -107,7 +107,7 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
         { id: 'ws23-2', promptTr: 'Kapıyı kapat.', correctSentence: 'Close the door.', words: ['door.', 'the', 'Close'] },
       ],
       translate: [
-        { id: 'wt23-1', promptTr: 'Kitabını aç.', acceptedAnswers: ['Open your book', 'Open the book'], hintEn: 'Open your b...', explanationTr: 'Emir cümlesi doğrudan fiille başlar.' },
+        { id: 'wt23-1', promptTr: 'Kitabını aç.', acceptedAnswers: ['Open your book', 'Open the book'], hintEn: 'Open your b...', explanationTr: 'Tom cümlesi doğrudan fiille başlar.' },
         { id: 'wt23-2', promptTr: 'Lütfen otur.', acceptedAnswers: ['Sit down, please', 'Sit down please', 'Please sit down'], hintEn: 'Sit d..., please.', explanationTr: '"Sit down, please." kibar yönergedir.' },
       ],
     },
@@ -143,10 +143,10 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Kalem Kutumda',
         lines: [
-          { speaker: 'Ela', en: 'How many pencils are there?', tr: 'Kaç tane kalem var?' },
-          { speaker: 'Can', en: 'One, two, three, four, five! Five pencils.', tr: 'Bir, iki, üç, dört, beş! Beş kalem.' },
-          { speaker: 'Ela', en: 'How old are you, Can?', tr: 'Kaç yaşındasın Can?' },
-          { speaker: 'Can', en: 'I am eight years old.', tr: 'Sekiz yaşındayım.' },
+          { speaker: 'Sarah', en: 'How many pencils are there?', tr: 'Kaç tane kalem var?' },
+          { speaker: 'Ben', en: 'One, two, three, four, five! Five pencils.', tr: 'Bir, iki, üç, dört, beş! Beş kalem.' },
+          { speaker: 'Sarah', en: 'How old are you, Ben?', tr: 'Kaç yaşındasın Ben?' },
+          { speaker: 'Ben', en: 'I am eight years old.', tr: 'Sekiz yaşındayım.' },
         ],
       },
     },
@@ -260,9 +260,9 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
         title: 'Gökkuşağı Çiziyoruz',
         lines: [
           { speaker: 'Maya', en: 'What color is this balloon?', tr: 'Bu balon ne renk?' },
-          { speaker: 'Efe', en: 'It is purple!', tr: 'Mor!' },
+          { speaker: 'Ben', en: 'It is purple!', tr: 'Mor!' },
           { speaker: 'Maya', en: 'What color do you like?', tr: 'Hangi rengi seversin?' },
-          { speaker: 'Efe', en: 'I like blue and orange.', tr: 'Mavi ve turuncuyu severim.' },
+          { speaker: 'Ben', en: 'I like blue and orange.', tr: 'Mavi ve turuncuyu severim.' },
         ],
       },
     },
@@ -376,10 +376,10 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Parkta Eğlence',
         lines: [
-          { speaker: 'Arda', en: 'Let’s go to the playground!', tr: 'Hadi oyun parkına gidelim!' },
-          { speaker: 'Defne', en: 'Great! Let’s slide and swing.', tr: 'Harika! Hadi kayalım ve sallanalım.' },
-          { speaker: 'Arda', en: 'Do you run fast?', tr: 'Hızlı koşar mısın?' },
-          { speaker: 'Defne', en: 'Yes, I do! Catch me!', tr: 'Evet! Yakala beni!' },
+          { speaker: 'Leo', en: 'Let’s go to the playground!', tr: 'Hadi oyun parkına gidelim!' },
+          { speaker: 'Emma', en: 'Great! Let’s slide and swing.', tr: 'Harika! Hadi kayalım ve sallanalım.' },
+          { speaker: 'Leo', en: 'Do you run fast?', tr: 'Hızlı koşar mısın?' },
+          { speaker: 'Emma', en: 'Yes, I do! Catch me!', tr: 'Evet! Yakala beni!' },
         ],
       },
     },
@@ -436,7 +436,7 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       title: 'At the Playground',
       levelLabel: 'A1-',
       paragraphs: [
-        'On Saturday, I go to the playground with my friend Ali. I love the swings and Ali loves the slide.',
+        'On Saturday, I go to the playground with my friend Sam. I love the swings and Sam loves the slide.',
         'We run, jump, and play football with other kids. Then we sing a funny song and walk home.',
         'I am tired but very happy!',
       ],
@@ -447,7 +447,7 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
         { word: 'tired', tr: 'yorgun' },
       ],
       questions: [
-        { id: 'rq26-1', question: 'What does Ali love?', options: ['The swings', 'The slide', 'Drawing'], correctIndex: 1, explanationTr: 'Ali kaydırağı ("the slide") seviyor.' },
+        { id: 'rq26-1', question: 'What does Sam love?', options: ['The swings', 'The slide', 'Drawing'], correctIndex: 1, explanationTr: 'Sam kaydırağı ("the slide") seviyor.' },
         { id: 'rq26-2', question: 'How does the writer feel at the end?', options: ['Sad', 'Tired but happy', 'Angry'], correctIndex: 1, explanationTr: 'Yorgun ama çok mutlu.' },
       ],
     },
@@ -600,9 +600,9 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Kedimiz Nerede?',
         lines: [
-          { speaker: 'Deniz', en: 'Where is the cat, Mom?', tr: 'Anne, kedi nerede?' },
+          { speaker: 'Sam', en: 'Where is the cat, Mom?', tr: 'Anne, kedi nerede?' },
           { speaker: 'Mom', en: 'Look under the chair!', tr: 'Sandalyenin altına bak!' },
-          { speaker: 'Deniz', en: 'No, it is not there.', tr: 'Hayır, orada değil.' },
+          { speaker: 'Sam', en: 'No, it is not there.', tr: 'Hayır, orada değil.' },
           { speaker: 'Mom', en: 'Oh! It is on the sofa!', tr: 'Ah! Kanepenin üstündeymiş!' },
         ],
       },
@@ -712,10 +712,10 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Meyve Sepeti',
         lines: [
-          { speaker: 'Ece', en: 'Do you like strawberries?', tr: 'Çilek sever misin?' },
-          { speaker: 'Kaan', en: 'Yes, I do! Yummy!', tr: 'Evet, severim! Nefis!' },
-          { speaker: 'Ece', en: 'Cut the banana, please.', tr: 'Lütfen muzu kes.' },
-          { speaker: 'Kaan', en: 'Here you are!', tr: 'Buyur!' },
+          { speaker: 'Kate', en: 'Do you like strawberries?', tr: 'Çilek sever misin?' },
+          { speaker: 'Max', en: 'Yes, I do! Yummy!', tr: 'Evet, severim! Nefis!' },
+          { speaker: 'Kate', en: 'Cut the banana, please.', tr: 'Lütfen muzu kes.' },
+          { speaker: 'Max', en: 'Here you are!', tr: 'Buyur!' },
         ],
       },
     },
@@ -822,16 +822,16 @@ export const GRADE_2_EXTRA_CONTENT: Record<string, UnitContent> = {
           examples: [
             { en: 'Birds can fly.', tr: 'Kuşlar uçabilir.' },
             { en: 'Elephants can’t jump.', tr: 'Filler zıplayamaz.' },
-            { en: 'Can ducks swim? — Yes, they can!', tr: 'Ördekler yüzebilir mi? — Evet!' },
+            { en: 'Ben ducks swim? — Yes, they can!', tr: 'Ördekler yüzebilir mi? — Evet!' },
           ],
         },
       ],
       dialogue: {
         title: 'Hayvanat Bahçesi',
         lines: [
-          { speaker: 'Ali', en: 'Look at the monkey! It can climb trees.', tr: 'Maymuna bak! Ağaçlara tırmanabiliyor.' },
+          { speaker: 'Sam', en: 'Look at the monkey! It can climb trees.', tr: 'Maymuna bak! Ağaçlara tırmanabiliyor.' },
           { speaker: 'Maya', en: 'Can the elephant fly?', tr: 'Fil uçabilir mi?' },
-          { speaker: 'Ali', en: 'No, it can’t! But it can walk and run.', tr: 'Hayır, uçamaz! Ama yürüyüp koşabilir.' },
+          { speaker: 'Sam', en: 'No, it can’t! But it can walk and run.', tr: 'Hayır, uçamaz! Ama yürüyüp koşabilir.' },
         ],
       },
     },

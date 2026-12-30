@@ -102,7 +102,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         id: 'g2-s1-q3',
         question: 'Who sits at the yellow desk and talks to Leo?',
-        options: ['Tom', 'Maya', 'Ali', 'Sara'],
+        options: ['Tom', 'Maya', 'Sam', 'Sara'],
         correctIndex: 1,
         explanationTr: '2. sayfada Maya’nın sarı sırada oturup Leo’ya adını sorduğu belirtiliyor.',
       },
@@ -130,10 +130,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'It is Saturday! Ela goes to the park.',
+          'It is Saturday! Sarah goes to the park.',
           'She sees a tall yellow slide in the playground.',
-          'She meets her friend Can near the swing.',
-          '"Let’s play on the slide!" shouts Ela.',
+          'She meets her friend Ben near the swing.',
+          '"Let’s play on the slide!" shouts Sarah.',
         ],
         scene: {
           backdrop: 'playground',
@@ -147,7 +147,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'Look up at the blue sky! What is that?',
           'There are ten colorful balloons floating near a tree.',
-          '"Let’s count them!" says Can.',
+          '"Let’s count them!" says Ben.',
           '"One, two, three, four, five, six, seven, eight, nine, ten!"',
         ],
         scene: {
@@ -160,9 +160,9 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'Ela points to the bright colors.',
+          'Sarah points to the bright colors.',
           '"I like the red balloon and the pink balloon!" she says.',
-          '"I like the green and orange balloons!" says Can.',
+          '"I like the green and orange balloons!" says Ben.',
           'A little blue bird flies beside the yellow balloon.',
         ],
         scene: {
@@ -175,8 +175,8 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'Ela catches the string carefully.',
-          'She gives five balloons to Can and keeps five balloons.',
+          'Sarah catches the string carefully.',
+          'She gives five balloons to Ben and keeps five balloons.',
           'They dance and jump happily on the green grass.',
           'Counting colors in the park is so much fun!',
         ],
@@ -184,7 +184,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
           backdrop: 'playground',
           timeOfDay: 'sunset',
           props: ['friends', 'balloons', 'slide'],
-          captionEn: 'Page 4 · Five for Can, five for Ela!',
+          captionEn: 'Page 4 · Five for Ben, five for Sarah!',
         },
       },
     ],
@@ -199,10 +199,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g2-s2-q1',
-        question: 'Where do Ela and Can go on Saturday?',
+        question: 'Where do Sarah and Ben go on Saturday?',
         options: ['To the school', 'To the playground', 'To the kitchen', 'To the hospital'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Ela ve Can’ın oyun parkında ("playground") buluştuğu anlatılıyor.',
+        explanationTr: '1. sayfada Sarah ve Ben’in oyun parkında ("playground") buluştuğu anlatılıyor.',
       },
       {
         id: 'g2-s2-q2',
@@ -213,17 +213,17 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       },
       {
         id: 'g2-s2-q3',
-        question: 'Which colors does Can like?',
+        question: 'Which colors does Ben like?',
         options: ['Green and orange', 'Black and white', 'Purple and gray', 'Brown and pink'],
         correctIndex: 0,
-        explanationTr: '3. sayfada Can yeşil ve turuncu ("green and orange") balonları sevdiğini söylüyor.',
+        explanationTr: '3. sayfada Ben yeşil ve turuncu ("green and orange") balonları sevdiğini söylüyor.',
       },
       {
         id: 'g2-s2-q4',
-        question: 'How many balloons does Ela give to Can?',
+        question: 'How many balloons does Sarah give to Ben?',
         options: ['Two', 'Three', 'Five', 'Ten'],
         correctIndex: 2,
-        explanationTr: '4. sayfada Ela’nın Can’a beş ("five") balon verdiği ve beşini kendine aldığı yazıyor.',
+        explanationTr: '4. sayfada Sarah’nın Ben’e beş ("five") balon verdiği ve beşini kendine aldığı yazıyor.',
       },
     ],
   },
@@ -242,16 +242,16 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Welcome to Mert’s warm house!',
-          'Mert has three lovely pets in his garden.',
+          'Welcome to Tom’s warm house!',
+          'Tom has three lovely pets in his garden.',
           'He has an orange cat, a brown dog, and a white rabbit.',
-          'All the pets love playing with Mert.',
+          'All the pets love playing with Tom.',
         ],
         scene: {
           backdrop: 'home',
           timeOfDay: 'morning',
           props: ['boy', 'cat', 'dog'],
-          captionEn: 'Page 1 · Mert and his friendly pets',
+          captionEn: 'Page 1 · Tom and his friendly pets',
         },
       },
       {
@@ -273,7 +273,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         pageNumber: 3,
         sentences: [
           'Now it is snack time!',
-          'Mert brings red apples, yellow bananas, and sweet melons.',
+          'Tom brings red apples, yellow bananas, and sweet melons.',
           'The little bird eats small pieces of apple.',
           'The rabbit loves eating crunchy carrots and melon.',
         ],
@@ -289,7 +289,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'At night, the pets are sleepy.',
           'The cat curls up on a soft blue cushion.',
-          'Mert waves his hand and whispers, "Good night, pets!"',
+          'Tom waves his hand and whispers, "Good night, pets!"',
           'Everyone sleeps peacefully under the stars.',
         ],
         scene: {
@@ -311,10 +311,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g2-s3-q1',
-        question: 'How many pets does Mert have?',
+        question: 'How many pets does Tom have?',
         options: ['One', 'Two', 'Three', 'Four'],
         correctIndex: 2,
-        explanationTr: '1. sayfada Mert’in bahçesinde üç ("three") sevimli evcil hayvanı olduğu yazıyor.',
+        explanationTr: '1. sayfada Tom’un bahçesinde üç ("three") sevimli evcil hayvanı olduğu yazıyor.',
       },
       {
         id: 'g2-s3-q2',
@@ -357,7 +357,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Hello! I am Ada, and this is my family.',
+          'Hello! I am Anna, and this is my family.',
           'Today we are going on a picnic together.',
           'My mother and father pack a big basket of food.',
           'I feel very happy and excited!',
@@ -426,17 +426,17 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g3-s1-q1',
-        question: 'How does Ada feel at the start of the story?',
+        question: 'How does Anna feel at the start of the story?',
         options: ['Angry and bored', 'Happy and excited', 'Sleepy and cold', 'Sad and thirsty'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Ada pikniğe gidecekleri için çok mutlu ve heyecanlı ("happy and excited") hissettiğini söylüyor.',
+        explanationTr: '1. sayfada Anna pikniğe gidecekleri için çok mutlu ve heyecanlı ("happy and excited") hissettiğini söylüyor.',
       },
       {
         id: 'g3-s1-q2',
-        question: 'What can Ada’s sister do?',
+        question: 'What can Anna’s sister do?',
         options: ['Drive a bus', 'Play the guitar', 'Fly a kite', 'Cook soup'],
         correctIndex: 1,
-        explanationTr: '2. sayfada Ada’nın kız kardeşinin güzel gitar çalabildiği ("play the guitar") yazıyor.',
+        explanationTr: '2. sayfada Anna’nın kız kardeşinin güzel gitar çalabildiği ("play the guitar") yazıyor.',
       },
       {
         id: 'g3-s1-q3',
@@ -448,7 +448,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         id: 'g3-s1-q4',
         question: 'Who tells funny jokes at the picnic?',
-        options: ['Ada’s grandpa', 'Ada’s little brother', 'Ada’s cousin', 'Ada’s uncle'],
+        options: ['Anna’s grandpa', 'Anna’s little brother', 'Anna’s cousin', 'Anna’s uncle'],
         correctIndex: 0,
         explanationTr: '2. sayfada dedenin ("grandpa") komik şakalar anlattığı geçiyor.',
       },
@@ -469,22 +469,22 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Kaan has a big toy box in his bedroom.',
+          'Max has a big toy box in his bedroom.',
           'He has ten colorful blocks, a blue train, and a teddy bear.',
-          '"Oh no! Where is my red kite?" asks Kaan.',
+          '"Oh no! Where is my red kite?" asks Max.',
           'He decides to look in every room of the house.',
         ],
         scene: {
           backdrop: 'home',
           timeOfDay: 'morning',
           props: ['boy', 'toys', 'books'],
-          captionEn: 'Page 1 · Kaan checks his bedroom toy box',
+          captionEn: 'Page 1 · Max checks his bedroom toy box',
         },
       },
       {
         pageNumber: 2,
         sentences: [
-          'First, Kaan walks into the living room.',
+          'First, Max walks into the living room.',
           'His toy robot is on the sofa, and his ball is under the table.',
           'There is a small brown chess set next to the armchair.',
           'Is the red kite here? No, it is not in the living room!',
@@ -499,7 +499,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'Next, Kaan checks the kitchen and the bathroom.',
+          'Next, Max checks the kitchen and the bathroom.',
           'In the kitchen, his sister has a purple doll near the fridge.',
           'In the bathroom, a yellow toy duck sits beside the mirror.',
           'Still no red kite! Where can it be?',
@@ -514,9 +514,9 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'Finally, Kaan opens the door to the sunny garden.',
+          'Finally, Max opens the door to the sunny garden.',
           'Look! His red kite is hanging on a green tree branch!',
-          '"Hurray! I found my kite!" shouts Kaan joyfully.',
+          '"Hurray! I found my kite!" shouts Max joyfully.',
           'He plays with his toys in the garden all afternoon.',
         ],
         scene: {
@@ -538,14 +538,14 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g3-s2-q1',
-        question: 'Which toy is Kaan looking for?',
+        question: 'Which toy is Max looking for?',
         options: ['His blue train', 'His red kite', 'His yellow duck', 'His teddy bear'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Kaan’ın "Where is my red kite?" diyerek kırmızı uçurtmasını aradığı görülüyor.',
+        explanationTr: '1. sayfada Max’ın "Where is my red kite?" diyerek kırmızı uçurtmasını aradığı görülüyor.',
       },
       {
         id: 'g3-s2-q2',
-        question: 'Where is Kaan’s ball in the living room?',
+        question: 'Where is Max’s ball in the living room?',
         options: ['On the sofa', 'Behind the door', 'Under the table', 'In the fridge'],
         correctIndex: 2,
         explanationTr: '2. sayfada topun masanın altında ("under the table") olduğu belirtiliyor.',
@@ -559,10 +559,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       },
       {
         id: 'g3-s2-q4',
-        question: 'Where does Kaan finally find his red kite?',
+        question: 'Where does Max finally find his red kite?',
         options: ['In the kitchen', 'On the sofa', 'In his toy box', 'In the garden'],
         correctIndex: 3,
-        explanationTr: '4. sayfada Kaan’ın kırmızı uçurtmasını güneşli bahçede ("garden") bir ağaç dalında bulduğu söyleniyor.',
+        explanationTr: '4. sayfada Max’ın kırmızı uçurtmasını güneşli bahçede ("garden") bir ağaç dalında bulduğu söyleniyor.',
       },
     ],
   },
@@ -582,7 +582,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         pageNumber: 1,
         sentences: [
           'It is a bright and sunny morning in the city.',
-          'Selin rides her blue bike to the city museum.',
+          'Lily rides her blue bike to the city museum.',
           'She passes the hospital, the school, and the green park.',
           'The weather is warm and breezy.',
         ],
@@ -598,7 +598,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'At noon, the weather changes quickly.',
           'It becomes cloudy and rainy.',
-          'Selin gets on the big yellow city bus.',
+          'Lily gets on the big yellow city bus.',
           'From the window, she watches colorful umbrellas on the street.',
         ],
         scene: {
@@ -612,9 +612,9 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         pageNumber: 3,
         sentences: [
           'The bus stops at the central train station.',
-          'Selin meets her uncle and takes a fast train to the forest.',
+          'Lily meets her uncle and takes a fast train to the forest.',
           'They see tall green mountains, a river, and lovely flowers.',
-          '"I love nature!" says Selin with a big smile.',
+          '"I love nature!" says Lily with a big smile.',
         ],
         scene: {
           backdrop: 'nature',
@@ -628,7 +628,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'By evening, the rain stops completely.',
           'The golden sun shines brightly above the green mountains.',
-          'Selin sees a frog near the lake and a bird on a branch.',
+          'Lily sees a frog near the lake and a bird on a branch.',
           'What an amazing trip from the city to nature!',
         ],
         scene: {
@@ -650,10 +650,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g3-s3-q1',
-        question: 'How does Selin go to the museum in the morning?',
+        question: 'How does Lily go to the museum in the morning?',
         options: ['By plane', 'By bike', 'By boat', 'By helicopter'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Selin’in müzeye mavi bisikletiyle ("blue bike") gittiği anlatılıyor.',
+        explanationTr: '1. sayfada Lily’nin müzeye mavi bisikletiyle ("blue bike") gittiği anlatılıyor.',
       },
       {
         id: 'g3-s3-q2',
@@ -664,7 +664,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       },
       {
         id: 'g3-s3-q3',
-        question: 'Which vehicle takes Selin to the forest?',
+        question: 'Which vehicle takes Lily to the forest?',
         options: ['A fast train', 'A yellow bus', 'A motorcycle', 'A red car'],
         correctIndex: 0,
         explanationTr: '3. sayfada ormana gitmek için hızlı trene ("fast train") bindiği yazıyor.',
@@ -698,8 +698,8 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'Today is Science Day at Sunrise Primary School!',
           'Three friends work together in the science lab.',
-          'Emre is from Turkey, Yuki is from Japan, and Oliver is from Britain.',
-          '"Please follow the rules: keep the desk clean and wear goggles!" says Emre.',
+          'Max is from Turkey, Yuki is from Japan, and Oliver is from Britain.',
+          '"Please follow the rules: keep the desk clean and wear goggles!" says Max.',
         ],
         scene: {
           backdrop: 'science',
@@ -726,7 +726,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'Next, it is Emre’s turn for the water experiment.',
+          'Next, it is Max’s turn for the water experiment.',
           'He drops a small plastic toy into the bowl—it floats!',
           'Then he drops a heavy metal spoon—it sinks to the bottom.',
           '"May I try the paper boat, please?" asks Yuki politely.',
@@ -743,7 +743,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'The science teacher checks their table and smiles brightly.',
           '"You followed every rule and shared politely. You win first prize!"',
-          'Emre, Yuki, and Oliver cheer and hold up their golden trophy.',
+          'Max, Yuki, and Oliver cheer and hold up their golden trophy.',
           'Science with friends from around the world is wonderful!',
         ],
         scene: {
@@ -808,7 +808,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Deniz wakes up at seven o’clock on Friday morning.',
+          'Sam wakes up at seven o’clock on Friday morning.',
           'He washes his face, has breakfast, and gets ready for school.',
           'Today is "Meet Our Helpers Day" at his school!',
           'Students will visit different workers in their neighborhood.',
@@ -823,10 +823,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'At nine o’clock, Deniz’s class visits a veterinary clinic.',
-          'Dr. Leyla is a vet. She helps sick cats and cute puppies.',
-          '"I love taking care of animals!" says Dr. Leyla.',
-          'Deniz gently pets a small puppy in the clinic.',
+          'At nine o’clock, Sam’s class visits a veterinary clinic.',
+          'Dr. Sarah is a vet. She helps sick cats and cute puppies.',
+          '"I love taking care of animals!" says Dr. Sarah.',
+          'Sam gently pets a small puppy in the clinic.',
         ],
         scene: {
           backdrop: 'shelter',
@@ -839,7 +839,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         pageNumber: 3,
         sentences: [
           'At twelve o’clock, they walk past a hospital and a bakery.',
-          'Inside the bakery, Mr. Kaya is a baker making fresh bread.',
+          'Inside the bakery, Mr. Smith is a baker making fresh bread.',
           'Across the street, a friendly police officer helps children cross safely.',
           'Every person has an important job in the city!',
         ],
@@ -853,7 +853,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'In the afternoon, Deniz has free time at four o’clock.',
+          'In the afternoon, Sam has free time at four o’clock.',
           'He loves playing chess and reading comic books at home.',
           'Before sleeping at nine thirty, he writes in his diary:',
           '"One day, I want to be a pilot or a teacher!"',
@@ -877,31 +877,31 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g4-s2-q1',
-        question: 'What time does Deniz wake up on Friday?',
+        question: 'What time does Sam wake up on Friday?',
         options: ['At six o’clock', 'At seven o’clock', 'At eight o’clock', 'At nine o’clock'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Deniz’in saat yedide ("at seven o’clock") uyandığı belirtiliyor.',
+        explanationTr: '1. sayfada Sam’in saat yedide ("at seven o’clock") uyandığı belirtiliyor.',
       },
       {
         id: 'g4-s2-q2',
-        question: 'What is Dr. Leyla’s job?',
+        question: 'What is Dr. Sarah’s job?',
         options: ['She is a baker', 'She is a pilot', 'She is a vet', 'She is a singer'],
         correctIndex: 2,
-        explanationTr: '2. sayfada Dr. Leyla’nın hasta kedilere ve yavru köpeklere yardım eden bir veteriner ("vet") olduğu yazıyor.',
+        explanationTr: '2. sayfada Dr. Sarah’nın hasta kedilere ve yavru köpeklere yardım eden bir veteriner ("vet") olduğu yazıyor.',
       },
       {
         id: 'g4-s2-q3',
-        question: 'What does Mr. Kaya make in the bakery?',
+        question: 'What does Mr. Smith make in the bakery?',
         options: ['Fresh bread', 'Wooden toys', 'Warm coats', 'Fruit juice'],
         correctIndex: 0,
         explanationTr: '3. sayfada fırıncı Bay Kaya’nın taze ekmek ("fresh bread") yaptığı söyleniyor.',
       },
       {
         id: 'g4-s2-q4',
-        question: 'What does Deniz love doing in his free time?',
+        question: 'What does Sam love doing in his free time?',
         options: ['Swimming and skating', 'Playing chess and reading comics', 'Cooking pasta', 'Painting buses'],
         correctIndex: 1,
-        explanationTr: '4. sayfada Deniz’in boş zamanlarında satranç oynamayı ve çizgi roman okumayı sevdiği geçiyor.',
+        explanationTr: '4. sayfada Sam’in boş zamanlarında satranç oynamayı ve çizgi roman okumayı sevdiği geçiyor.',
       },
     ],
   },
@@ -921,9 +921,9 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         pageNumber: 1,
         sentences: [
           'Summer is here, and the weather is hot and sunny!',
-          'Defne puts on her yellow T-shirt, blue shorts, and sunglasses.',
+          'Emma puts on her yellow T-shirt, blue shorts, and sunglasses.',
           '"Don’t forget your sun hat!" says her mother.',
-          'She takes her beach bag and meets her best friend Ece.',
+          'She takes her beach bag and meets her best friend Kate.',
         ],
         scene: {
           backdrop: 'beach',
@@ -935,16 +935,16 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'What does Ece look like?',
-          'Ece is tall and has curly brown hair and hazel eyes.',
+          'What does Kate look like?',
+          'Kate is tall and has curly brown hair and hazel eyes.',
           'She is wearing a light pink dress and white sandals.',
-          'Their friend Kerem arrives with straight black hair and a red cap.',
+          'Their friend Leo arrives with straight black hair and a red cap.',
         ],
         scene: {
           backdrop: 'beach',
           timeOfDay: 'sunny',
           props: ['friends', 'boy', 'bird'],
-          captionEn: 'Page 2 · Meeting Ece and Kerem by the sea',
+          captionEn: 'Page 2 · Meeting Kate and Leo by the sea',
         },
       },
       {
@@ -952,8 +952,8 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'After playing in the sea, everyone feels hungry and thirsty.',
           'They open the picnic basket on a colorful blanket.',
-          'Defne eats a cheese sandwich and fresh strawberries.',
-          '"Would you like some cold lemonade?" asks Kerem.',
+          'Emma eats a cheese sandwich and fresh strawberries.',
+          '"Would you like some cold lemonade?" asks Leo.',
         ],
         scene: {
           backdrop: 'beach',
@@ -965,7 +965,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          '"Yes, please! Lemonade is yummy," says Ece.',
+          '"Yes, please! Lemonade is yummy," says Kate.',
           'Later, the wind gets cool, so they put on thin jackets.',
           'They watch the golden sun go down over the blue sea.',
           'Good friends, good food, and warm memories!',
@@ -989,24 +989,24 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g4-s3-q1',
-        question: 'What does Defne wear for the sunny weather?',
+        question: 'What does Emma wear for the sunny weather?',
         options: ['A winter coat and boots', 'A yellow T-shirt, shorts, and sunglasses', 'A raincoat and gloves', 'A scarf and sweater'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Defne’nin sarı tişört, mavi şort ve güneş gözlüğü ("yellow T-shirt, blue shorts, and sunglasses") giydiği anlatılıyor.',
+        explanationTr: '1. sayfada Emma’nın sarı tişört, mavi şort ve güneş gözlüğü ("yellow T-shirt, blue shorts, and sunglasses") giydiği anlatılıyor.',
       },
       {
         id: 'g4-s3-q2',
-        question: 'What does Ece look like?',
+        question: 'What does Kate look like?',
         options: ['She has curly brown hair', 'She has short blonde hair', 'She wears a red cap', 'She has blue glasses'],
         correctIndex: 0,
-        explanationTr: '2. sayfada Ece’nin uzun boylu, kıvırcık kahverengi saçlı ("curly brown hair") olduğu yazıyor.',
+        explanationTr: '2. sayfada Kate’in uzun boylu, kıvırcık kahverengi saçlı ("curly brown hair") olduğu yazıyor.',
       },
       {
         id: 'g4-s3-q3',
-        question: 'What does Kerem offer his friends to drink?',
+        question: 'What does Leo offer his friends to drink?',
         options: ['Hot chocolate', 'Milk', 'Cold lemonade', 'Orange tea'],
         correctIndex: 2,
-        explanationTr: '3. sayfada Kerem’in arkadaşlarına soğuk limonata ("cold lemonade") ikram ettiği görülüyor.',
+        explanationTr: '3. sayfada Leo’nun arkadaşlarına soğuk limonata ("cold lemonade") ikram ettiği görülüyor.',
       },
       {
         id: 'g4-s3-q4',
@@ -1035,7 +1035,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Hi! I’m Arda, a fifth-grade student from Izmir.',
+          'Hi! I’m Leo, a fifth-grade student from Izmir.',
           'I speak Turkish and English, and my favorite school subject is Science.',
           'On Saturday morning, I want to find the new Youth Hobby Club.',
           'I check my town map and ask a friendly shopkeeper for directions.',
@@ -1044,7 +1044,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
           backdrop: 'city',
           timeOfDay: 'morning',
           props: ['boy', 'globe', 'books'],
-          captionEn: 'Page 1 · Arda checks the map in town',
+          captionEn: 'Page 1 · Leo checks the map in town',
         },
       },
       {
@@ -1053,7 +1053,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
           '"Go straight ahead along Park Street," says the shopkeeper.',
           '"Turn left at the bakery, and walk past the post office."',
           '"The Hobby Club is opposite the library and next to the bookshop."',
-          'Arda thanks the shopkeeper and walks happily down the street.',
+          'Leo thanks the shopkeeper and walks happily down the street.',
         ],
         scene: {
           backdrop: 'city',
@@ -1067,8 +1067,8 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'Inside the club, students enjoy many different hobbies.',
           'Two girls are playing table tennis, and a boy is doing origami.',
-          'Arda joins the chess corner because he loves playing chess.',
-          'He plays two exciting games with a girl named Melis.',
+          'Leo joins the chess corner because he loves playing chess.',
+          'He plays two exciting games with a girl named Lucy.',
         ],
         scene: {
           backdrop: 'classroom',
@@ -1080,8 +1080,8 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          '"You are very good at chess!" says Melis with a smile.',
-          '"Thanks! Do you also like riding a bike or hiking?" asks Arda.',
+          '"You are very good at chess!" says Lucy with a smile.',
+          '"Thanks! Do you also like riding a bike or hiking?" asks Leo.',
           '"Yes, I love cycling in the park!" she replies.',
           'They agree to meet at the hobby club next Saturday.',
         ],
@@ -1104,10 +1104,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g5-s1-q1',
-        question: 'What is Arda’s favorite school subject?',
+        question: 'What is Leo’s favorite school subject?',
         options: ['Maths', 'Science', 'History', 'Art'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Arda’nın en sevdiği dersin Fen Bilimleri ("Science") olduğu yazıyor.',
+        explanationTr: '1. sayfada Leo’nun en sevdiği dersin Fen Bilimleri ("Science") olduğu yazıyor.',
       },
       {
         id: 'g5-s1-q2',
@@ -1118,17 +1118,17 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       },
       {
         id: 'g5-s1-q3',
-        question: 'Which hobby does Arda choose at the club?',
+        question: 'Which hobby does Leo choose at the club?',
         options: ['Playing chess', 'Doing origami', 'Painting', 'Playing basketball'],
         correctIndex: 0,
-        explanationTr: '3. sayfada Arda’nın satranç oynamayı sevdiği için satranç köşesine ("chess corner") katıldığı anlatılıyor.',
+        explanationTr: '3. sayfada Leo’nun satranç oynamayı sevdiği için satranç köşesine ("chess corner") katıldığı anlatılıyor.',
       },
       {
         id: 'g5-s1-q4',
-        question: 'What outdoor hobby does Melis love?',
+        question: 'What outdoor hobby does Lucy love?',
         options: ['Fishing', 'Camping', 'Cycling in the park', 'Swimming'],
         correctIndex: 2,
-        explanationTr: '4. sayfada Melis’in parkta bisiklete binmeyi ("cycling in the park") çok sevdiği geçiyor.',
+        explanationTr: '4. sayfada Lucy’nin parkta bisiklete binmeyi ("cycling in the park") çok sevdiği geçiyor.',
       },
     ],
   },
@@ -1147,7 +1147,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Every weekday, Bora gets up at quarter past seven.',
+          'Every weekday, Jack gets up at quarter past seven.',
           'He brushes his teeth, eats eggs and fruit, and walks to school.',
           'After school, he always drinks water and goes jogging for fitness.',
           '"Doing exercise every day keeps my body strong!" he says.',
@@ -1162,25 +1162,25 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'On Thursday, his cousin Tarik stays home to rest with a mild cough.',
+          'On Thursday, his cousin Sam stays home to rest with a mild cough.',
           'He also has a slight fever and a sore throat.',
-          'Bora calls Tarik to check on him and cheer him up.',
-          '"You should rest in bed, drink warm mint tea, and visit the doctor!" advises Bora.',
+          'Jack calls Sam to check on him and cheer him up.',
+          '"You should rest in bed, drink warm mint tea, and visit the doctor!" advises Jack.',
         ],
         scene: {
           backdrop: 'home',
           timeOfDay: 'sunny',
           props: ['boy', 'doctor', 'phone'],
-          captionEn: 'Page 2 · Giving healthy advice to Tarik',
+          captionEn: 'Page 2 · Giving healthy advice to Sam',
         },
       },
       {
         pageNumber: 3,
         sentences: [
-          'By Sunday afternoon, Tarik feels completely healthy again!',
+          'By Sunday afternoon, Sam feels completely healthy again!',
           'The two cousins decide to celebrate with a cozy home movie night.',
-          '"What kind of movies do you like?" asks Bora.',
-          '"I love funny animations and exciting space adventures!" says Tarik.',
+          '"What kind of movies do you like?" asks Jack.',
+          '"I love funny animations and exciting space adventures!" says Sam.',
         ],
         scene: {
           backdrop: 'home',
@@ -1216,24 +1216,24 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g5-s2-q1',
-        question: 'What time does Bora get up on weekdays?',
+        question: 'What time does Jack get up on weekdays?',
         options: ['At 7:00', 'At 7:15', 'At 7:30', 'At 8:15'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Bora’nın yedi çeyrek geçe ("quarter past seven" = 07:15) kalktığı belirtiliyor.',
+        explanationTr: '1. sayfada Jack’in yedi çeyrek geçe ("quarter past seven" = 07:15) kalktığı belirtiliyor.',
       },
       {
         id: 'g5-s2-q2',
-        question: 'What is the matter with Tarik on Thursday?',
+        question: 'What is the matter with Sam on Thursday?',
         options: ['He has a toothache', 'He has a broken leg', 'He has a cough, fever, and sore throat', 'He has an earache'],
         correctIndex: 2,
-        explanationTr: '2. sayfada Tarık’ın öksürük, ateş ve boğaz ağrısı ("cough, fever, and sore throat") olduğu yazıyor.',
+        explanationTr: '2. sayfada Sam’in öksürük, ateş ve boğaz ağrısı ("cough, fever, and sore throat") olduğu yazıyor.',
       },
       {
         id: 'g5-s2-q3',
-        question: 'What kind of movies does Tarik love?',
+        question: 'What kind of movies does Sam love?',
         options: ['Horror films', 'Documentaries', 'Animations and space adventures', 'Drama films'],
         correctIndex: 2,
-        explanationTr: '3. sayfada Tarık’ın komik animasyonları ve uzay maceralarını ("animations and space adventures") sevdiği söyleniyor.',
+        explanationTr: '3. sayfada Sam’in komik animasyonları ve uzay maceralarını ("animations and space adventures") sevdiği söyleniyor.',
       },
       {
         id: 'g5-s2-q4',
@@ -1262,7 +1262,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
           'It is April 23rd, Children’s Day Festival in Turkey!',
           'Students in Class 5-B want to do something special.',
           'They visit the neighborhood animal shelter with food and blankets.',
-          '"Look! The puppies are wagging their tails!" says Zeynep.',
+          '"Look! The puppies are wagging their tails!" says Mia.',
         ],
         scene: {
           backdrop: 'shelter',
@@ -1275,9 +1275,9 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         pageNumber: 2,
         sentences: [
           'Right now, the shelter keeper is examining a small kitten.',
-          'Zeynep is feeding the birds with fresh seeds.',
-          'Her classmate Alp is cleaning the dog cages carefully.',
-          '"Can I adopt this gentle brown puppy?" asks Zeynep’s little sister.',
+          'Mia is feeding the birds with fresh seeds.',
+          'Her classmate Max is cleaning the dog cages carefully.',
+          '"Can I adopt this gentle brown puppy?" asks Mia’s little sister.',
         ],
         scene: {
           backdrop: 'shelter',
@@ -1306,7 +1306,7 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
         sentences: [
           'Three families adopt happy puppies and kittens that afternoon!',
           'The shelter director thanks the children for their kindness.',
-          'Zeynep takes a photo with her new puppy, Pamuk.',
+          'Mia takes a photo with her new puppy, Pamuk.',
           'Helping animals was the best festival gift ever!',
         ],
         scene: {
@@ -1335,10 +1335,10 @@ export const ELEMENTARY_AND_GRADE5_STORIES: Storybook[] = [
       },
       {
         id: 'g5-s3-q2',
-        question: 'What is Zeynep doing at the animal shelter?',
+        question: 'What is Mia doing at the animal shelter?',
         options: ['Examining a cat', 'Cleaning the garden', 'Feeding the birds with seeds', 'Baking a cake'],
         correctIndex: 2,
-        explanationTr: '2. sayfada Zeynep’in kuşları taze yemlerle beslediği ("feeding the birds") yazıyor.',
+        explanationTr: '2. sayfada Mia’nın kuşları taze yemlerle beslediği ("feeding the birds") yazıyor.',
       },
       {
         id: 'g5-s3-q3',

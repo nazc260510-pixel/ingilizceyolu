@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle,
   ArrowLeft,
   BookOpen,
   CheckCircle2,
@@ -64,13 +63,13 @@ export function StorybookReader({
   const flipTimerRef = useRef<number | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  // Shared Gemini TTS playback state
+  // Exact same Gemini TTS player state machine as 5. Dinleme (ListeningModule)
   const [playbackRate, setPlaybackRate] = useState<0.75 | 1.0>(LISTENING_NORMAL_RATE);
+  const [activeSource, setActiveSource] = useState<'page' | 'sentence' | 'word' | null>(null);
   const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [activeSentenceIdx, setActiveSentenceIdx] = useState<number | null>(null);
   const [playingWordKey, setPlayingWordKey] = useState<string | null>(null);
-  const [audioError, setAudioError] = useState<string | null>(null);
 
   // Comprehension quiz state
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
@@ -96,6 +95,7 @@ export function StorybookReader({
   const resetAudioUi = useCallback(() => {
     setIsLoadingAudio(false);
     setIsPlayingAudio(false);
+    setActiveSource(null);
     setActiveSentenceIdx(null);
     setPlayingWordKey(null);
   }, []);
@@ -115,7 +115,6 @@ export function StorybookReader({
       if (targetIdx < 0 || targetIdx >= totalSpreads || targetIdx === spreadIndex) return;
       stopSpeaking();
       resetAudioUi();
-      setAudioError(null);
       setShowTranslation(false);
 
       const dir = targetIdx > spreadIndex ? 'next' : 'prev';
@@ -173,24 +172,32 @@ export function StorybookReader({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [goToSpread, onBackToShelf, spreadIndex]);
 
-  const handleRateChange = (rate: 0.75 | 1.0) => {
+  const handleSpeedSelect = (rate: 0.75 | 1.0) => {
     setPlaybackRate(rate);
     setActivePlaybackRate(rate);
   };
 
-  const handlePlayPage = () => {
-    if (!currentStoryPage) return;
-    setAudioError(null);
-    setPlayingWordKey(null);
-    const fullText = currentStoryPage.sentences.join(' ');
-
+  const handlePlay = (
+    rate: 0.75 | 1.0,
+    text: string,
+    source: 'page' | 'sentence' | 'word',
+    sentenceIdx: number | null = null,
+    wordKey: string | null = null
+  ) => {
+    setPlaybackRate(rate);
+    setActiveSource(source);
+    setPlayingWordKey(wordKey);
     speakEnglish(
-      fullText,
-      playbackRate,
+      text,
+      rate,
       () => {
         setIsLoadingAudio(false);
         setIsPlayingAudio(true);
-        setActiveSentenceIdx(0);
+        if (source === 'page') {
+          setActiveSentenceIdx(0);
+        } else if (source === 'sentence') {
+          setActiveSentenceIdx(sentenceIdx);
+        }
       },
       () => {
         resetAudioUi();
@@ -201,71 +208,33 @@ export function StorybookReader({
           setIsLoadingAudio(loading);
           if (loading) {
             setIsPlayingAudio(false);
-            setActiveSentenceIdx(null);
+            setActiveSentenceIdx(source === 'sentence' ? sentenceIdx : null);
           }
         },
-        onTimeUpdate: (currentTime, duration) => {
-          if (!duration || sentenceThresholds.length === 0) return;
-          const ratio = Math.min(0.999, Math.max(0, currentTime / duration));
-          const foundIdx = sentenceThresholds.findIndex((t) => ratio <= t);
-          setActiveSentenceIdx(foundIdx === -1 ? sentenceThresholds.length - 1 : foundIdx);
-        },
-        onError: (msg) => {
-          setAudioError(msg);
-          resetAudioUi();
-        },
+        onTimeUpdate:
+          source === 'page'
+            ? (currentTime, duration) => {
+                if (!duration || sentenceThresholds.length === 0) return;
+                const ratio = Math.min(0.999, Math.max(0, currentTime / duration));
+                const foundIdx = sentenceThresholds.findIndex((t) => ratio <= t);
+                setActiveSentenceIdx(foundIdx === -1 ? sentenceThresholds.length - 1 : foundIdx);
+              }
+            : undefined,
       }
     );
+  };
+
+  const handlePlayPage = () => {
+    if (!currentStoryPage) return;
+    handlePlay(playbackRate, currentStoryPage.sentences.join(' '), 'page');
   };
 
   const handlePlaySingleSentence = (sentence: string, idx: number) => {
-    setAudioError(null);
-    setPlayingWordKey(null);
-    speakEnglish(
-      sentence,
-      playbackRate,
-      () => {
-        setIsLoadingAudio(false);
-        setIsPlayingAudio(true);
-        setActiveSentenceIdx(idx);
-      },
-      () => {
-        resetAudioUi();
-      },
-      {
-        grade: book.grade,
-        onLoadingChange: (loading) => {
-          setIsLoadingAudio(loading);
-          if (loading) setActiveSentenceIdx(idx);
-        },
-        onError: (msg) => {
-          setAudioError(msg);
-          resetAudioUi();
-        },
-      }
-    );
+    handlePlay(playbackRate, sentence, 'sentence', idx);
   };
 
   const handlePlayWord = (word: string) => {
-    setAudioError(null);
-    setPlayingWordKey(word);
-    speakEnglish(
-      word,
-      playbackRate,
-      () => {
-        setIsLoadingAudio(false);
-      },
-      () => {
-        setPlayingWordKey(null);
-      },
-      {
-        grade: book.grade,
-        onError: (msg) => {
-          setAudioError(msg);
-          setPlayingWordKey(null);
-        },
-      }
-    );
+    handlePlay(playbackRate, word, 'word', null, word);
   };
 
   const handleStopAudio = () => {
@@ -462,11 +431,11 @@ export function StorybookReader({
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
-                          disabled={isLoadingAudio}
+                          disabled={isLoadingAudio && activeSource === 'page'}
                           onClick={handlePlayPage}
                           className="btn-tactile inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 disabled:opacity-75 whitespace-nowrap cursor-pointer sm:text-sm"
                         >
-                          {isLoadingAudio ? (
+                          {isLoadingAudio && activeSource === 'page' ? (
                             <>
                               <Loader2 className="h-4 w-4 animate-spin" />
                               Ses hazırlanıyor...
@@ -474,7 +443,9 @@ export function StorybookReader({
                           ) : (
                             <>
                               <Volume2 className="h-4 w-4" />
-                              {isPlayingAudio ? 'Sayfayı Tekrar Oku' : 'Sayfayı Dinle'}
+                              {isPlayingAudio && activeSource === 'page'
+                                ? 'Sayfayı Tekrar Oku'
+                                : 'Sayfayı Dinle'}
                             </>
                           )}
                         </button>
@@ -486,7 +457,7 @@ export function StorybookReader({
                         >
                           <button
                             type="button"
-                            onClick={() => handleRateChange(LISTENING_SLOW_RATE)}
+                            onClick={() => handleSpeedSelect(LISTENING_SLOW_RATE)}
                             className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                               playbackRate === LISTENING_SLOW_RATE
                                 ? 'bg-white text-emerald-700 shadow-2xs'
@@ -499,7 +470,7 @@ export function StorybookReader({
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleRateChange(LISTENING_NORMAL_RATE)}
+                            onClick={() => handleSpeedSelect(LISTENING_NORMAL_RATE)}
                             className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                               playbackRate === LISTENING_NORMAL_RATE
                                 ? 'bg-white text-emerald-700 shadow-2xs'
@@ -523,13 +494,6 @@ export function StorybookReader({
                         )}
                       </div>
                     </div>
-
-                    {audioError && (
-                      <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-                        <AlertCircle className="h-4 w-4 shrink-0" />
-                        <span>{audioError}</span>
-                      </div>
-                    )}
 
                     {/* Story Paragraphs with Smooth Active Sentence Highlight */}
                     <div className="mt-5 space-y-3">
@@ -691,13 +655,6 @@ export function StorybookReader({
                       })}
                     </div>
                   </div>
-
-                  {audioError && (
-                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-                      <AlertCircle className="h-4 w-4 shrink-0" />
-                      <span>{audioError}</span>
-                    </div>
-                  )}
                 </div>
 
                 <div className="animate-page-reveal book-spine-right flex flex-col justify-between bg-[#FFFDF7] p-5 sm:p-7 lg:min-h-[460px]">

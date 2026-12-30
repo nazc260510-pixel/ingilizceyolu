@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  AlertCircle,
   CheckCircle2,
   Keyboard,
   Loader2,
@@ -45,7 +44,6 @@ export function SpeakingModule({ grade, items, completed, onComplete }: Speaking
   const [isAudioLoading, setIsAudioLoading] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeAudioRate, setActiveAudioRate] = useState<number | null>(null);
-  const [audioError, setAudioError] = useState<string | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
 
   const current = items[step];
@@ -58,7 +56,6 @@ export function SpeakingModule({ grade, items, completed, onComplete }: Speaking
   }, []);
 
   const handlePlaySentence = (rate: typeof LISTENING_NORMAL_RATE | typeof LISTENING_SLOW_RATE) => {
-    setAudioError(null);
     setActiveAudioRate(rate);
     speakEnglish(
       current.sentence,
@@ -77,12 +74,6 @@ export function SpeakingModule({ grade, items, completed, onComplete }: Speaking
         onLoadingChange: (loading) => {
           setIsAudioLoading(loading);
           if (loading) setIsAudioPlaying(false);
-        },
-        onError: (msg) => {
-          setAudioError(msg);
-          setIsAudioLoading(false);
-          setIsAudioPlaying(false);
-          setActiveAudioRate(null);
         },
       }
     );
@@ -152,7 +143,6 @@ export function SpeakingModule({ grade, items, completed, onComplete }: Speaking
   const handleSelectStep = (idx: number) => {
     stopRef.current?.();
     handleStopAudio();
-    setAudioError(null);
     setIsRecording(false);
     setStep(idx);
     setTranscript('');
@@ -270,13 +260,6 @@ export function SpeakingModule({ grade, items, completed, onComplete }: Speaking
             </button>
           )}
         </div>
-
-        {audioError && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{audioError}</span>
-          </div>
-        )}
 
         {errorMsg && (
           <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900">

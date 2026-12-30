@@ -72,7 +72,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       badge: 'Dialogue · Grade 2',
       dialogueLines: [
         { speaker: 'Teacher', text: 'Look! It is a big yellow vehicle. It takes students to school.' },
-        { speaker: 'Ece', text: 'I know! It is a ________.' },
+        { speaker: 'Kate', text: 'I know! It is a ________.' },
       ],
       question: 'Which word completes the dialogue?',
       options: ['bus', 'lemon', 'balloon', 'train'],
@@ -87,7 +87,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       badge: 'Dialogue · Grade 2',
       dialogueLines: [
         { speaker: 'Mom', text: 'We are at the cafe. Do you want a cold, sweet dessert?' },
-        { speaker: 'Can', text: 'Yes, please! ________, please.' },
+        { speaker: 'Ben', text: 'Yes, please! ________, please.' },
       ],
       question: 'Choose the best option to complete the conversation.',
       options: ['A taxi', 'An ice cream', 'A television', 'A hospital'],
@@ -101,8 +101,8 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 2',
       dialogueLines: [
-        { speaker: 'Ali', text: 'My uncle works with doctors. He helps sick people.' },
-        { speaker: 'Mina', text: 'So, he works at a ________.' },
+        { speaker: 'Sam', text: 'My uncle works with doctors. He helps sick people.' },
+        { speaker: 'Mia', text: 'So, he works at a ________.' },
       ],
       question: 'Complete the dialogue with the correct word.',
       options: ['park', 'restaurant', 'hospital', 'radio'],
@@ -116,10 +116,10 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 2',
       dialogueLines: [
-        { speaker: 'Elif', text: 'Look up! It has two wings and it is flying in the sky.' },
-        { speaker: 'Kerem', text: 'Oh, it is a ________!' },
+        { speaker: 'Lucy', text: 'Look up! It has two wings and it is flying in the sky.' },
+        { speaker: 'Leo', text: 'Oh, it is a ________!' },
       ],
-      question: 'What does Kerem say?',
+      question: 'What does Leo say?',
       options: ['telephone', 'biscuit', 'cake', 'plane'],
       correctIndex: 3,
       explanationTr:
@@ -131,8 +131,8 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 2',
       dialogueLines: [
-        { speaker: 'Deniz', text: 'Let’s buy milk, bread, and eggs for breakfast. Is there a ________ near here?' },
-        { speaker: 'Yusuf', text: 'Yes! It is right next to the park.' },
+        { speaker: 'Sam', text: 'Let’s buy milk, bread, and eggs for breakfast. Is there a ________ near here?' },
+        { speaker: 'Mia', text: 'Yes! It is right next to the park.' },
       ],
       question: 'Which of the following fills in the blank?',
       options: ['supermarket', 'guitar', 'zebra', 'ambulance'],
@@ -154,8 +154,8 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 3',
       dialogueLines: [
-        { speaker: 'Selin', text: 'Hello! It is 8:00 a.m. in the morning. ________, Miss Kaya!' },
-        { speaker: 'Miss Kaya', text: 'Good morning, Selin! How are you today?' },
+        { speaker: 'Lily', text: 'Hello! It is 8:00 a.m. in the morning. ________, Miss Smith!' },
+        { speaker: 'Miss Smith', text: 'Good morning, Lily! How are you today?' },
       ],
       question: 'Which of the following completes the dialogue?',
       options: ['Good night', 'Good morning', 'Goodbye', 'Good evening'],
@@ -169,14 +169,14 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 3',
       dialogueLines: [
-        { speaker: 'Mert', text: 'Hi! My name is Mert. ________?' },
-        { speaker: 'Zeynep', text: 'My name is Zeynep. Nice to meet you!' },
+        { speaker: 'Tom', text: 'Hi! My name is Tom. ________?' },
+        { speaker: 'Mia', text: 'My name is Mia. Nice to meet you!' },
       ],
-      question: 'Which question does Mert ask?',
+      question: 'Which question does Tom ask?',
       options: ['How old are you', 'How are you', 'What is your name', 'Spell your name'],
       correctIndex: 2,
       explanationTr:
-        'Kilit ipucu: Zeynep "My name is Zeynep." (Benim adım Zeynep.) diye yanıt verdiği için Mert isim sormuştur: "What is your name?". Yanlış şıklar: A) "How old are you" yaş sorar. B) "How are you" hal hatır sorar. D) "Spell your name" adın harflerini tek tek söylemeyi ister.',
+        'Kilit ipucu: Mia "My name is Mia." (Benim adım Mia.) diye yanıt verdiği için Tom isim sormuştur: "What is your name?". Yanlış şıklar: A) "How old are you" yaş sorar. B) "How are you" hal hatır sorar. D) "Spell your name" adın harflerini tek tek söylemeyi ister.',
     },
     {
       id: 'g3-u1-q3',
@@ -184,10 +184,10 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 3',
       dialogueLines: [
-        { speaker: 'Ege', text: 'Happy birthday, Aras! Are you nine years old now?' },
-        { speaker: 'Aras', text: 'No, I am ________. (7 + 5 = ?)' },
+        { speaker: 'Max', text: 'Happy birthday, Leo! Are you nine years old now?' },
+        { speaker: 'Leo', text: 'No, I am ________. (7 + 5 = ?)' },
       ],
-      question: 'According to the dialogue, how old is Aras?',
+      question: 'According to the dialogue, how old is Leo?',
       options: ['eleven', 'thirteen', 'fourteen', 'twelve'],
       correctIndex: 3,
       explanationTr:
@@ -199,7 +199,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 3',
       dialogueLines: [
-        { speaker: 'Ceren', text: 'It is 10:30 p.m. and I am going to bed now. ________, Dad.' },
+        { speaker: 'Mia', text: 'It is 10:30 p.m. and I am going to bed now. ________, Dad.' },
         { speaker: 'Dad', text: 'Sweet dreams, honey!' },
       ],
       question: 'Choose the correct expression to complete the dialogue.',
@@ -214,16 +214,16 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 3',
       dialogueLines: [
-        { speaker: 'Lina', text: 'How do you spell your name?' },
+        { speaker: 'Lily', text: 'How do you spell your name?' },
         { speaker: 'Tom', text: 'T - O - M.' },
-        { speaker: 'Lina', text: 'Great! ________?' },
+        { speaker: 'Lily', text: 'Great! ________?' },
         { speaker: 'Tom', text: 'I am ten years old.' },
       ],
       question: 'Which question completes the end of the dialogue?',
       options: ['What is that', 'How old are you', 'Who is she', 'Good evening'],
       correctIndex: 1,
       explanationTr:
-        'Kilit ipucu: Tom "I am ten years old." (On yaşındayım.) diye cevap verdiğine göre Lina yaş sormuştur: "How old are you?". Yanlış şıklar: A) "What is that" nesne sorar. C) "Who is she" bir kızın kim olduğunu sorar. D) "Good evening" soru değildir.',
+        'Kilit ipucu: Tom "I am ten years old." (On yaşındayım.) diye cevap verdiğine göre Lily yaş sormuştur: "How old are you?". Yanlış şıklar: A) "What is that" nesne sorar. C) "Who is she" bir kızın kim olduğunu sorar. D) "Good evening" soru değildir.',
     },
     ],
   },
@@ -239,10 +239,10 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 4',
       dialogueLines: [
-        { speaker: 'Defne', text: 'Excuse me, teacher. It is very hot in the classroom. ________?' },
+        { speaker: 'Emma', text: 'Excuse me, teacher. It is very hot in the classroom. ________?' },
         { speaker: 'Teacher', text: 'Of course, you may. Go ahead.' },
       ],
-      question: 'Which of the following completes Defne’s request?',
+      question: 'Which of the following completes Emma’s request?',
       options: [
         'May I open the window',
         'May I close the window',
@@ -259,10 +259,10 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 4',
       dialogueLines: [
-        { speaker: 'Emir', text: 'Can I borrow your eraser, please?' },
-        { speaker: 'Ada', text: '________. I need it right now.' },
+        { speaker: 'Tom', text: 'Can I borrow your eraser, please?' },
+        { speaker: 'Anna', text: '________. I need it right now.' },
       ],
-      question: 'What does Ada say to refuse politely?',
+      question: 'What does Anna say to refuse politely?',
       options: ['Here you are', 'Sure, of course', 'Sorry, not right now', 'You are welcome'],
       correctIndex: 2,
       explanationTr:
@@ -275,13 +275,13 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       badge: 'Dialogue · Grade 4',
       dialogueLines: [
         { speaker: 'Teacher', text: 'I cannot hear you well! ________, please.' },
-        { speaker: 'Ozan', text: 'OK, teacher. Page twenty-five!' },
+        { speaker: 'Leo', text: 'OK, teacher. Page twenty-five!' },
       ],
       question: 'Complete the teacher’s sentence.',
       options: ['Sit down', 'Be quiet', 'Say that again', 'Turn on the lights'],
       correctIndex: 2,
       explanationTr:
-        'Kilit ipucu: "I cannot hear you!" (Seni duyamıyorum!) ve Ozan’ın sayfa numarasını tekrar söylemesi "Say that again, please." (Tekrar söyler misin lütfen.) ifadesini gerektirir. Yanlış şıklar: A) "Sit down" (Otur), B) "Be quiet" (Sessiz ol) ve D) "Turn on the lights" (Işıkları aç) duymamakla ilgili değildir.',
+        'Kilit ipucu: "I cannot hear you!" (Seni duyamıyorum!) ve Leo’nun sayfa numarasını tekrar söylemesi "Say that again, please." (Tekrar söyler misin lütfen.) ifadesini gerektirir. Yanlış şıklar: A) "Sit down" (Otur), B) "Be quiet" (Sessiz ol) ve D) "Turn on the lights" (Işıkları aç) duymamakla ilgili değildir.',
     },
     {
       id: 'g4-u1-q4',
@@ -290,9 +290,9 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       badge: 'Dialogue · Grade 4',
       dialogueLines: [
         { speaker: 'Teacher', text: 'There are thirty pencils on the green desk and fifteen on the blue desk.' },
-        { speaker: 'Sude', text: 'In total, there are ________ pencils!' },
+        { speaker: 'Emma', text: 'In total, there are ________ pencils!' },
       ],
-      question: 'Which number completes Sude’s answer?',
+      question: 'Which number completes Emma’s answer?',
       options: ['thirty-five', 'forty-five', 'fifty', 'forty'],
       correctIndex: 1,
       explanationTr:
@@ -304,15 +304,15 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 4',
       dialogueLines: [
-        { speaker: 'Pelin', text: 'Give me the scissors, please.' },
-        { speaker: 'Bora', text: '________.' },
-        { speaker: 'Pelin', text: 'Thank you very much!' },
+        { speaker: 'Kate', text: 'Give me the scissors, please.' },
+        { speaker: 'Jack', text: '________.' },
+        { speaker: 'Kate', text: 'Thank you very much!' },
       ],
       question: 'Which of the following fits the blank?',
       options: ['No, sorry', 'Stay quiet', 'Go to the board', 'Here you are'],
       correctIndex: 3,
       explanationTr:
-        'Kilit ipucu: Pelin hemen ardından "Thank you very much!" (Çok teşekkür ederim!) dediği için Bora makası uzatmış olmalıdır: "Here you are." (Buyurun.). Yanlış şıklar: A) "No, sorry" reddetmedir. B) "Stay quiet" ve C) "Go to the board" eşya verirken kullanılmaz.',
+        'Kilit ipucu: Kate hemen ardından "Thank you very much!" (Çok teşekkür ederim!) dediği için Jack makası uzatmış olmalıdır: "Here you are." (Buyurun.). Yanlış şıklar: A) "No, sorry" reddetmedir. B) "Stay quiet" ve C) "Go to the board" eşya verirken kullanılmaz.',
     },
     ],
   },
@@ -346,12 +346,12 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 5',
       dialogueLines: [
-        { speaker: 'Arda', text: '________?' },
+        { speaker: 'Leo', text: '________?' },
         { speaker: 'Kenji', text: 'I am from Japan. I am Japanese.' },
-        { speaker: 'Arda', text: 'Cool! How many languages do you speak?' },
+        { speaker: 'Leo', text: 'Cool! How many languages do you speak?' },
         { speaker: 'Kenji', text: 'Two. Japanese and English.' },
       ],
-      question: 'Which question does Arda ask first?',
+      question: 'Which question does Leo ask first?',
       options: [
         'What is your favorite class',
         'Where are you from',
@@ -360,7 +360,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       ],
       correctIndex: 1,
       explanationTr:
-        'Kilit ipucu: Kenji "I am from Japan. I am Japanese." (Japonya’danım, Japonum.) diye cevap verdiği için Arda ülkesini/nereli olduğunu sormuştur: "Where are you from?". Yanlış şıklar: A) favori dersi, C) yaşı, D) beden eğitimi dersinin zamanını sorar.',
+        'Kilit ipucu: Kenji "I am from Japan. I am Japanese." (Japonya’danım, Japonum.) diye cevap verdiği için Leo ülkesini/nereli olduğunu sormuştur: "Where are you from?". Yanlış şıklar: A) favori dersi, C) yaşı, D) beden eğitimi dersinin zamanını sorar.',
     },
     {
       id: 'g5-u1-q3',
@@ -368,8 +368,8 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 5',
       dialogueLines: [
-        { speaker: 'Eylül', text: 'I love solving problems and working with numbers.' },
-        { speaker: 'Berat', text: 'Oh, really? So your favorite lesson must be ________!' },
+        { speaker: 'Kate', text: 'I love solving problems and working with numbers.' },
+        { speaker: 'Ben', text: 'Oh, really? So your favorite lesson must be ________!' },
       ],
       question: 'Complete the dialogue with the correct school subject.',
       options: ['Maths', 'Art', 'Music', 'Geography'],
@@ -401,7 +401,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 5',
       dialogueLines: [
-        { speaker: 'Nisa', text: 'Hi, Mark! This is my friend, Tom.' },
+        { speaker: 'Kate', text: 'Hi, Mark! This is my friend, Tom.' },
         { speaker: 'Mark', text: '________, Tom!' },
         { speaker: 'Tom', text: 'Glad to meet you too, Mark!' },
       ],
@@ -430,7 +430,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'reading',
       badge: 'Reading · Grade 6',
       passage:
-        'On weekdays, Berk wakes up at quarter past seven. He has a healthy breakfast with his family at half past seven and catches the school bus at eight o’clock. His classes finish at three o’clock. After school, he attends a guitar course on Tuesdays and Fridays, and he rests at home on other days.',
+        'On weekdays, Max wakes up at quarter past seven. He has a healthy breakfast with his family at half past seven and catches the school bus at eight o’clock. His classes finish at three o’clock. After school, he attends a guitar course on Tuesdays and Fridays, and he rests at home on other days.',
       question: 'Which of the following is TRUE according to the text?',
       options: [
         'He wakes up at 7:30 on weekdays.',
@@ -448,11 +448,11 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 6',
       dialogueLines: [
-        { speaker: 'Sena', text: '________?' },
-        { speaker: 'Mert', text: 'It is the twenty-third of April.' },
-        { speaker: 'Sena', text: 'Oh, it is Children’s Day in Türkiye!' },
+        { speaker: 'Anna', text: '________?' },
+        { speaker: 'Tom', text: 'It is the twenty-third of April.' },
+        { speaker: 'Anna', text: 'Oh, it is Children’s Day in Türkiye!' },
       ],
-      question: 'Which question does Sena ask Mert?',
+      question: 'Which question does Anna ask Tom?',
       options: [
         'What time is it',
         'Where do you study',
@@ -470,7 +470,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       badge: 'Dialogue · Grade 6',
       dialogueLines: [
         { speaker: 'Teacher', text: 'The science exam starts at 10:45.' },
-        { speaker: 'Efe', text: 'Oh, let’s hurry! It starts at ________!' },
+        { speaker: 'Ben', text: 'Oh, let’s hurry! It starts at ________!' },
       ],
       question: 'Choose the correct way to say "10:45".',
       options: [
@@ -507,8 +507,8 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 6',
       dialogueLines: [
-        { speaker: 'Kaan', text: 'I help my mom in the kitchen, ________ the dog, and take a nap after school.' },
-        { speaker: 'Deniz', text: 'You have a very busy afternoon!' },
+        { speaker: 'Max', text: 'I help my mom in the kitchen, ________ the dog, and take a nap after school.' },
+        { speaker: 'Sam', text: 'You have a very busy afternoon!' },
       ],
       question: 'Which verb correctly completes the sentence?',
       options: ['walk', 'listen', 'read', 'attend'],
@@ -530,7 +530,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'reading',
       badge: 'Reading · Grade 7',
       passage:
-        'Melis is my best friend. She never tells lies, so everyone trusts her completely. When I have a problem, she always listens and shares her things with me. However, she never changes her mind once she makes a decision!',
+        'Lucy is my best friend. She never tells lies, so everyone trusts her completely. When I have a problem, she always listens and shares her things with me. However, she never changes her mind once she makes a decision!',
       question: 'Which personality trait is NOT mentioned in the text?',
       options: ['honest', 'generous', 'punctual', 'stubborn'],
       correctIndex: 2,
@@ -543,8 +543,8 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 7',
       dialogueLines: [
-        { speaker: 'Tuna', text: 'Who is the new student in your class? ________?' },
-        { speaker: 'İrem', text: 'She is tall and slim with long curly brown hair and green eyes.' },
+        { speaker: 'Jack', text: 'Who is the new student in your class? ________?' },
+        { speaker: 'Sarah', text: 'She is tall and slim with long curly brown hair and green eyes.' },
       ],
       question: 'Which question completes the dialogue?',
       options: [
@@ -555,7 +555,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       ],
       correctIndex: 1,
       explanationTr:
-        'Kilit ipucu: İrem fiziksel görünüşü (uzun, ince, kıvırcık kahverengi saç, yeşil göz) anlattığı için dış görünüş sorusu "What does she look like?" kullanılmalıdır. Yanlış şıklar: A) kişilik sorar. C) hobilerini sorar. D) yaşadığı yeri sorar.',
+        'Kilit ipucu: Sarah fiziksel görünüşü (uzun, ince, kıvırcık kahverengi saç, yeşil göz) anlattığı için dış görünüş sorusu "What does she look like?" kullanılmalıdır. Yanlış şıklar: A) kişilik sorar. C) hobilerini sorar. D) yaşadığı yeri sorar.',
     },
     {
       id: 'g7-u1-q3',
@@ -563,17 +563,17 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'reading',
       badge: 'Reading · Grade 7',
       passage:
-        'Ali and his brother Emre are very different. Ali loves meeting new people and goes to school clubs every day, so he has lots of friends. Emre prefers staying at home and feels nervous when he speaks in front of the class. Also, Ali is 175 cm tall, while Emre is 162 cm tall.',
+        'Sam and his brother Max are very different. Sam loves meeting new people and goes to school clubs every day, so he has lots of friends. Max prefers staying at home and feels nervous when he speaks in front of the class. Also, Sam is 175 cm tall, while Max is 162 cm tall.',
       question: 'Which comparison is CORRECT according to the text?',
       options: [
-        'Emre is more outgoing than Ali.',
-        'Ali is shorter than Emre.',
-        'Emre is shyer than Ali.',
+        'Max is more outgoing than Sam.',
+        'Sam is shorter than Max.',
+        'Max is shyer than Sam.',
         'Both brothers hate meeting new people.',
       ],
       correctIndex: 2,
       explanationTr:
-        'Kilit ipucu: Emre sınıfta konuşurken gerginleşiyor ve evde kalmayı tercih ediyor ("feels nervous", "prefers staying at home"); yani Ali’den daha utangaçtır ("shyer than Ali"). Yanlış şıklar: A) Daha dışa dönük olan Ali’dir. B) Ali (175 cm) Emre’den (162 cm) daha uzundur. D) Sadece Emre çekingen; Ali yeni insanlarla tanışmayı sever.',
+        'Kilit ipucu: Max sınıfta konuşurken gerginleşiyor ve evde kalmayı tercih ediyor ("feels nervous", "prefers staying at home"); yani Sam’den daha utangaçtır ("shyer than Sam"). Yanlış şıklar: A) Daha dışa dönük olan Sam’dir. B) Sam (175 cm) Max’tan (162 cm) daha uzundur. D) Sadece Max çekingen; Sam yeni insanlarla tanışmayı sever.',
     },
     {
       id: 'g7-u1-q4',
@@ -581,10 +581,10 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 7',
       dialogueLines: [
-        { speaker: 'Dad', text: 'Your cousin Burak always breaks things at home. Why?' },
-        { speaker: 'Sinem', text: 'Oh Dad, he is just a bit ________! He doesn’t do it on purpose.' },
+        { speaker: 'Dad', text: 'Your cousin Ben always breaks things at home. Why?' },
+        { speaker: 'Lily', text: 'Oh Dad, he is just a bit ________! He doesn’t do it on purpose.' },
       ],
-      question: 'Which word best completes Sinem’s sentence?',
+      question: 'Which word best completes Lily’s sentence?',
       options: ['clumsy', 'selfish', 'easygoing', 'thoughtful'],
       correctIndex: 0,
       explanationTr:
@@ -596,10 +596,10 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'dialogue',
       badge: 'Dialogue · Grade 7',
       dialogueLines: [
-        { speaker: 'Selma', text: 'My uncle arrives at every meeting five minutes early.' },
-        { speaker: 'Kerem', text: 'Wow, he is really ________! I am usually late.' },
+        { speaker: 'Emma', text: 'My uncle arrives at every meeting five minutes early.' },
+        { speaker: 'Leo', text: 'Wow, he is really ________! I am usually late.' },
       ],
-      question: 'Choose the correct adjective to describe Selma’s uncle.',
+      question: 'Choose the correct adjective to describe Emma’s uncle.',
       options: ['forgetful', 'stingy', 'mean', 'punctual'],
       correctIndex: 3,
       explanationTr:
@@ -625,14 +625,14 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
         time: '12:30 p.m. – 17:00 p.m.',
         place: 'Pine Forest Picnic Area',
         fee: '150 TL per person (drinks included)',
-        rsvp: 'Please text Efe before May 15.',
+        rsvp: 'Please text Ben before May 15.',
       },
       question: 'Which question does NOT have an answer on the invitation card?',
       options: [
         'Where is the event going to take place?',
         'How much do students need to pay?',
         'Who is going to prepare the food?',
-        'When is the deadline to inform Efe?',
+        'When is the deadline to inform Ben?',
       ],
       correctIndex: 2,
       explanationTr:
@@ -644,17 +644,17 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'chat',
       badge: 'LGS Style · Group Chat',
       chatMessages: [
-        { sender: 'Kaan', text: 'Hey guys! Shall we watch a sci-fi movie at my place tonight?', time: '14:10', isMe: true },
-        { sender: 'Mina', text: 'Awesome! I’ll bring popcorn and juice. Count me in!', time: '14:12' },
-        { sender: 'Arda', text: 'I’d love to, but my grandparents are visiting us tonight.', time: '14:15' },
-        { sender: 'Selin', text: 'Sci-fi isn’t really my thing. Can we watch a comedy instead?', time: '14:17' },
-        { sender: 'Tuna', text: 'Sounds great! What time does it start?', time: '14:19' },
+        { sender: 'Max', text: 'Hey guys! Shall we watch a sci-fi movie at my place tonight?', time: '14:10', isMe: true },
+        { sender: 'Mia', text: 'Awesome! I’ll bring popcorn and juice. Count me in!', time: '14:12' },
+        { sender: 'Leo', text: 'I’d love to, but my grandparents are visiting us tonight.', time: '14:15' },
+        { sender: 'Lily', text: 'Sci-fi isn’t really my thing. Can we watch a comedy instead?', time: '14:17' },
+        { sender: 'Jack', text: 'Sounds great! What time does it start?', time: '14:19' },
       ],
       question: 'Who refuses the invitation by giving an excuse?',
-      options: ['Mina', 'Arda', 'Selin', 'Tuna'],
+      options: ['Mia', 'Leo', 'Lily', 'Jack'],
       correctIndex: 1,
       explanationTr:
-        'Kilit ipucu: Arda "I’d love to, but my grandparents are visiting us tonight." (Çok isterdim ama bu akşam büyükanne ve büyükbabam bizi ziyaret ediyor.) diyerek mazeret bildirip reddetmiştir. Yanlış şıklar: A) Mina "Count me in!" diyerek kabul ediyor. C) Selin mazeret vermiyor; sadece film türünü değiştirmeyi öneriyor. D) Tuna "Sounds great!" diyerek kabul edip saati soruyor.',
+        'Kilit ipucu: Leo "I’d love to, but my grandparents are visiting us tonight." (Çok isterdim ama bu akşam büyükanne ve büyükbabam bizi ziyaret ediyor.) diyerek mazeret bildirip reddetmiştir. Yanlış şıklar: A) Mia "Count me in!" diyerek kabul ediyor. C) Lily mazeret vermiyor; sadece film türünü değiştirmeyi öneriyor. D) Jack "Sounds great!" diyerek kabul edip saati soruyor.',
     },
     {
       id: 'g8-u1-q3',
@@ -665,17 +665,17 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
         caption: 'Weekend plans and preferences of four friends',
         headers: ['Student', 'Saturday at 3 p.m.', 'Likes', 'Dislikes'],
         rows: [
-          ['Zeynep', 'Cinema club', 'Sci-fi movies', 'Concerts'],
-          ['Emir', 'Free (Available)', 'Live rock music', 'Book fairs'],
-          ['Defne', 'Family dinner', 'Bowling', 'Horror movies'],
-          ['Ozan', 'Free (Available)', 'Author talks', 'Rock concerts'],
+          ['Mia', 'Cinema club', 'Sci-fi movies', 'Concerts'],
+          ['Tom', 'Free (Available)', 'Live rock music', 'Book fairs'],
+          ['Emma', 'Family dinner', 'Bowling', 'Horror movies'],
+          ['Leo', 'Free (Available)', 'Author talks', 'Rock concerts'],
         ],
       },
       question: 'According to the table, who is the BEST person to invite to a rock concert on Saturday at 3 p.m.?',
-      options: ['Zeynep', 'Emir', 'Defne', 'Ozan'],
+      options: ['Mia', 'Tom', 'Emma', 'Leo'],
       correctIndex: 1,
       explanationTr:
-        'Kilit ipucu: İki koşul birlikte sağlanmalı: (1) Cumartesi 15:00’te müsait olmak ("Free") ve (2) rock müziği sevmek ("Live rock music"). Sadece Emir her iki koşulu da sağlar. Yanlış şıklar: A) Zeynep hem meşgul hem de konser sevmiyor. C) Defne’nin aile yemeği var. D) Ozan müsait ama rock konserlerini sevmiyor.',
+        'Kilit ipucu: İki koşul birlikte sağlanmalı: (1) Cumartesi 15:00’te müsait olmak ("Free") ve (2) rock müziği sevmek ("Live rock music"). Sadece Tom her iki koşulu da sağlar. Yanlış şıklar: A) Mia hem meşgul hem de konser sevmiyor. C) Emma’nın aile yemeği var. D) Leo müsait ama rock konserlerini sevmiyor.',
     },
     {
       id: 'g8-u1-q4',
@@ -683,12 +683,12 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       format: 'chat',
       badge: 'LGS Style · Chat',
       chatMessages: [
-        { sender: 'Nehir', text: 'Are you doing anything on Sunday afternoon?', time: '10:05' },
-        { sender: 'Can', text: 'No, not at all. Why do you ask?', time: '10:07', isMe: true },
-        { sender: 'Nehir', text: 'Would you like to join our cycling tour by the lake?', time: '10:08' },
-        { sender: 'Can', text: '________ I never miss outdoor activities!', time: '10:09', isMe: true },
+        { sender: 'Emma', text: 'Are you doing anything on Sunday afternoon?', time: '10:05' },
+        { sender: 'Ben', text: 'No, not at all. Why do you ask?', time: '10:07', isMe: true },
+        { sender: 'Emma', text: 'Would you like to join our cycling tour by the lake?', time: '10:08' },
+        { sender: 'Ben', text: '________ I never miss outdoor activities!', time: '10:09', isMe: true },
       ],
-      question: 'Which of the following completes Can’s message?',
+      question: 'Which of the following completes Ben’s message?',
       options: [
         'I’m sorry, I have to study for Maths.',
         'I definitely can’t stand cycling.',
@@ -697,7 +697,7 @@ export const quizData: Record<number, Record<number, UnitQuizQuestion[]>> = {
       ],
       correctIndex: 3,
       explanationTr:
-        'Kilit ipucu: Can boşluktan hemen sonra "I never miss outdoor activities!" (Açık hava etkinliklerini asla kaçırmam!) dediğine göre daveti istekle kabul etmiştir: "Why not? That sounds terrific!". Yanlış şıklar: A) mazeretli red. B) olumsuz tutum ("can’t stand"). C) kibarca erteleme/reddir.',
+        'Kilit ipucu: Ben boşluktan hemen sonra "I never miss outdoor activities!" (Açık hava etkinliklerini asla kaçırmam!) dediğine göre daveti istekle kabul etmiştir: "Why not? That sounds terrific!". Yanlış şıklar: A) mazeretli red. B) olumsuz tutum ("can’t stand"). C) kibarca erteleme/reddir.',
     },
     {
       id: 'g8-u1-q5',

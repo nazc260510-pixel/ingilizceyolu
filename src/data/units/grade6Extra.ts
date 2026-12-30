@@ -25,9 +25,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Şehir mi Köy mü?',
         lines: [
-          { speaker: 'Kaan', en: 'Which one is better: downtown or the countryside?', tr: 'Hangisi daha iyi: şehir merkezi mi kırsal mı?' },
-          { speaker: 'Selin', en: 'I prefer the countryside because it is greener and quieter.', tr: 'Kırsalı tercih ederim çünkü daha yeşil ve sakin.' },
-          { speaker: 'Kaan', en: 'True, but skyscrapers and kiosks make downtown more exciting!', tr: 'Doğru ama gökdelenler ve büfeler şehir merkezini daha heyecanlı yapıyor!' },
+          { speaker: 'Max', en: 'Which one is better: downtown or the countryside?', tr: 'Hangisi daha iyi: şehir merkezi mi kırsal mı?' },
+          { speaker: 'Lily', en: 'I prefer the countryside because it is greener and quieter.', tr: 'Kırsalı tercih ederim çünkü daha yeşil ve sakin.' },
+          { speaker: 'Max', en: 'True, but skyscrapers and kiosks make downtown more exciting!', tr: 'Doğru ama gökdelenler ve büfeler şehir merkezini daha heyecanlı yapıyor!' },
         ],
       },
     },
@@ -135,9 +135,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Hava Nasıl Etkiliyor?',
         lines: [
-          { speaker: 'Deniz', en: 'Look! It is hailing outside. How do you feel?', tr: 'Bak! Dışarıda dolu yağıyor. Nasıl hissediyorsun?' },
-          { speaker: 'Ege', en: 'I feel anxious and scared during storms.', tr: 'Fırtınalarda endişeli ve korkmuş hissederim.' },
-          { speaker: 'Deniz', en: 'I prefer sunny days! They make me energetic.', tr: 'Ben güneşli günleri tercih ederim! Beni enerjik yapıyor.' },
+          { speaker: 'Sam', en: 'Look! It is hailing outside. How do you feel?', tr: 'Bak! Dışarıda dolu yağıyor. Nasıl hissediyorsun?' },
+          { speaker: 'Max', en: 'I feel anxious and scared during storms.', tr: 'Fırtınalarda endişeli ve korkmuş hissederim.' },
+          { speaker: 'Sam', en: 'I prefer sunny days! They make me energetic.', tr: 'Ben güneşli günleri tercih ederim! Beni enerjik yapıyor.' },
         ],
       },
     },
@@ -147,7 +147,7 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'v64-3', en: 'hailing', tr: 'dolu yağışlı', pronunciation: 'hey-ling', category: 'Hava', exampleEn: 'It is hailing outside!', exampleTr: 'Dışarıda dolu yağıyor!' },
       { id: 'v64-4', en: 'lightning', tr: 'şimşek / yıldırım', pronunciation: 'layt-ning', category: 'Hava', exampleEn: 'Thunder and lightning.', exampleTr: 'Gök gürültüsü ve şimşek.' },
       { id: 'v64-5', en: 'anxious', tr: 'endişeli / kaygılı', pronunciation: 'enk-şıs', category: 'Duygu', exampleEn: 'I feel anxious in storms.', exampleTr: 'Fırtınada endişeli hissederim.' },
-      { id: 'v64-6', en: 'moody', tr: 'karamsar / huysuz', pronunciation: 'muu-di', category: 'Duygu', exampleEn: 'Rain makes him moody.', exampleTr: 'Yağmur onu karamsar yapar.' },
+      { id: 'v64-6', en: 'moody', tr: 'karamsar / huysuz', pronunciation: 'muu-di', category: 'Duygu', exampleEn: 'Rain makes him moody.', exampleTr: 'Sarah onu karamsar yapar.' },
       { id: 'v64-7', en: 'scared', tr: 'korkmuş', pronunciation: 'skerd', category: 'Duygu', exampleEn: 'She feels scared of thunder.', exampleTr: 'Gök gürültüsünden korkar.' },
       { id: 'v64-8', en: 'sleepy', tr: 'uykulu', pronunciation: 'slii-pi', category: 'Duygu', exampleEn: 'Cloudy days make me sleepy.', exampleTr: 'Bulutlu günler beni uykulu yapar.' },
       { id: 'v64-9', en: 'degrees Celsius', tr: 'santigrat derece', pronunciation: 'di-griiz sel-si-ıs', category: 'Sıcaklık', exampleEn: 'It is 18 degrees Celsius.', exampleTr: 'Hava 18 derece.' },
@@ -245,9 +245,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Lunaparkta Heyecan',
         lines: [
-          { speaker: 'Ece', en: 'Let’s get on the Ferris wheel!', tr: 'Hadi dönme dolaba binelim!' },
-          { speaker: 'Bora', en: 'No, I think it is boring. What about bumper cars?', tr: 'Hayır, bence sıkıcı. Çarpışan arabalara ne dersin?' },
-          { speaker: 'Ece', en: 'I disagree, the view is amazing—but bumper cars sound fun too!', tr: 'Katılmıyorum, manzara harika—ama çarpışan arabalar da eğlenceli!' },
+          { speaker: 'Kate', en: 'Let’s get on the Ferris wheel!', tr: 'Hadi dönme dolaba binelim!' },
+          { speaker: 'Jack', en: 'No, I think it is boring. What about bumper cars?', tr: 'Hayır, bence sıkıcı. Çarpışan arabalara ne dersin?' },
+          { speaker: 'Kate', en: 'I disagree, the view is amazing—but bumper cars sound fun too!', tr: 'Katılmıyorum, manzara harika—ama çarpışan arabalar da eğlenceli!' },
         ],
       },
     },
@@ -356,10 +356,10 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Meslekler ve Geçmiş',
         lines: [
-          { speaker: 'Mert', en: 'What is your uncle’s occupation?', tr: 'Amcanın mesleği ne?' },
-          { speaker: 'Ela', en: 'He is an architect. He designs modern bridges and houses.', tr: 'O bir mimar. Modern köprüler ve evler tasarlar.' },
-          { speaker: 'Mert', en: 'Was he always an architect?', tr: 'Her zaman mimar mıydı?' },
-          { speaker: 'Ela', en: 'No, he was a student in İzmir in 2012!', tr: 'Hayır, 2012’de İzmir’de öğrenciydi!' },
+          { speaker: 'Tom', en: 'What is your uncle’s occupation?', tr: 'Amcanın mesleği ne?' },
+          { speaker: 'Sarah', en: 'He is an architect. He designs modern bridges and houses.', tr: 'O bir mimar. Modern köprüler ve evler tasarlar.' },
+          { speaker: 'Tom', en: 'Was he always an architect?', tr: 'Her zaman mimar mıydı?' },
+          { speaker: 'Sarah', en: 'No, he was a student in İzmir in 2012!', tr: 'Hayır, 2012’de İzmir’de öğrenciydi!' },
         ],
       },
     },
@@ -468,10 +468,10 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Yaz Tatili Anıları',
         lines: [
-          { speaker: 'Ada', en: 'Where did you go on holiday?', tr: 'Tatilde nereye gittin?' },
-          { speaker: 'Tuna', en: 'I went to Fethiye! I learned diving and swam every day.', tr: 'Fethiye’ye gittim! Dalış öğrendim ve her gün yüzdüm.' },
-          { speaker: 'Ada', en: 'Did you try paragliding?', tr: 'Yamaç paraşütü denedin mi?' },
-          { speaker: 'Tuna', en: 'No, I didn’t, but I walked in the forest!', tr: 'Hayır denemedim ama ormanda yürüdüm!' },
+          { speaker: 'Anna', en: 'Where did you go on holiday?', tr: 'Tatilde nereye gittin?' },
+          { speaker: 'Jack', en: 'I went to Fethiye! I learned diving and swam every day.', tr: 'Fethiye’ye gittim! Dalış öğrendim ve her gün yüzdüm.' },
+          { speaker: 'Anna', en: 'Did you try paragliding?', tr: 'Yamaç paraşütü denedin mi?' },
+          { speaker: 'Jack', en: 'No, I didn’t, but I walked in the forest!', tr: 'Hayır denemedim ama ormanda yürüdüm!' },
         ],
       },
     },
@@ -502,7 +502,7 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'fb67-4', before: 'She didn’t', after: 'skiing because it was warm.', answer: 'try', options: ['try', 'tried', 'trying'], translationTr: 'Hava ılık olduğu için kayağı denemedi.', explanationTr: '"didn’t" sonrası fiil yalın haldedir.' },
     ],
     listening: {
-      title: 'Karadeniz ve Ege Tatilim',
+      title: 'Karadeniz ve Max Tatilim',
       contextTr: 'Geçen yaz yapılan etkinlikleri dinle.',
       script: 'Last August, I spent a week in Kapadokya and a week by the seaside! In Kapadokya, we went sightseeing and saw colorful hot air balloons. By the seaside, I learned swimming and built sandcastles!',
       scriptTr: 'Geçen ağustosta bir hafta Kapadokya’da ve bir hafta deniz kenarında geçirdim! Kapadokya’da şehir turu yaptık ve renkli sıcak hava balonlarını gördük. Deniz kenarında yüzmeyi öğrendim ve kumdan kaleler yaptım!',
@@ -528,9 +528,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       title: 'A Postcard from Marmaris',
       levelLabel: 'A1+',
       paragraphs: [
-        'Dear Ece, I arrived in Marmaris on Monday! Yesterday, we sailed on a boat and swam in turquoise water.',
+        'Dear Kate, I arrived in Marmaris on Monday! Yesterday, we sailed on a boat and swam in turquoise water.',
         'In the afternoon, we went sightseeing in the old town and picked fresh oranges from my uncle’s garden.',
-        'Wish you were here! Love, Zeynep.',
+        'Wish you were here! Love, Mia.',
       ],
       glossary: [
         { word: 'postcard', tr: 'kartpostal' },
@@ -539,7 +539,7 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
         { word: 'old town', tr: 'eski şehir' },
       ],
       questions: [
-        { id: 'rq67-1', question: 'Where did Zeynep go?', options: ['Marmaris', 'Uludağ', 'Kars'], correctIndex: 0, explanationTr: 'Marmaris’e gitti.' },
+        { id: 'rq67-1', question: 'Where did Mia go?', options: ['Marmaris', 'Uludağ', 'Kars'], correctIndex: 0, explanationTr: 'Marmaris’e gitti.' },
         { id: 'rq67-2', question: 'What fruit did she pick?', options: ['Apples', 'Fresh oranges', 'Grapes'], correctIndex: 1, explanationTr: 'Amcasının bahçesinden taze portakal topladı.' },
       ],
     },
@@ -579,9 +579,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Kütüphanede',
         lines: [
-          { speaker: 'Beren', en: 'Excuse me, where is the poetry section?', tr: 'Affedersiniz, şiir bölümü nerede?' },
+          { speaker: 'Mia', en: 'Excuse me, where is the poetry section?', tr: 'Affedersiniz, şiir bölümü nerede?' },
           { speaker: 'Librarian', en: 'It is behind the magazines and next to the dictionaries.', tr: 'Dergilerin arkasında ve sözlüklerin bitişiğinde.' },
-          { speaker: 'Beren', en: 'Thank you! I want to borrow a poetry book.', tr: 'Teşekkürler! Bir şiir kitabı ödünç almak istiyorum.' },
+          { speaker: 'Mia', en: 'Thank you! I want to borrow a poetry book.', tr: 'Teşekkürler! Bir şiir kitabı ödünç almak istiyorum.' },
         ],
       },
     },
@@ -688,9 +688,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Yeşil Okul Projesi',
         lines: [
-          { speaker: 'Efe', en: 'How can we save energy at home?', tr: 'Evde nasıl enerji tasarrufu yapabiliriz?' },
+          { speaker: 'Ben', en: 'How can we save energy at home?', tr: 'Evde nasıl enerji tasarrufu yapabiliriz?' },
           { speaker: 'Maya', en: 'We should unplug devices and turn off the lights!', tr: 'Cihazların fişini çekmeli ve ışıkları kapatmalıyız!' },
-          { speaker: 'Efe', en: 'And we shouldn’t waste water while brushing our teeth.', tr: 'Ve dişlerimizi fırçalarken suyu israf etmemeliyiz.' },
+          { speaker: 'Ben', en: 'And we shouldn’t waste water while brushing our teeth.', tr: 'Ve dişlerimizi fırçalarken suyu israf etmemeliyiz.' },
         ],
       },
     },
@@ -797,9 +797,9 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sınıf Başkanlığı Seçimi',
         lines: [
-          { speaker: 'Arda', en: 'Who did you vote for in the election?', tr: 'Seçimde kime oy verdin?' },
-          { speaker: 'Selin', en: 'It is a secret! Everyone should respect the result.', tr: 'Bu bir sır! Herkes sonuca saygı duymalı.' },
-          { speaker: 'Arda', en: 'I agree! A good president should be honest and fair.', tr: 'Katılıyorum! İyi bir başkan dürüst ve adil olmalı.' },
+          { speaker: 'Leo', en: 'Who did you vote for in the election?', tr: 'Seçimde kime oy verdin?' },
+          { speaker: 'Lily', en: 'It is a secret! Everyone should respect the result.', tr: 'Bu bir sır! Herkes sonuca saygı duymalı.' },
+          { speaker: 'Leo', en: 'I agree! A good president should be honest and fair.', tr: 'Katılıyorum! İyi bir başkan dürüst ve adil olmalı.' },
         ],
       },
     },
@@ -832,11 +832,11 @@ export const GRADE_6_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: '6-A Sınıfı Seçimi',
       contextTr: 'Seçim gününün adımlarını ve kazananı dinle.',
-      script: 'Yesterday was election day in class 6-A! Three candidates gave honest speeches about their plans. Then we wrote our choice secretly, put the paper into an envelope, and dropped it into the ballot box. After counting, Deniz won—and everyone congratulated her!',
-      scriptTr: 'Dün 6-A sınıfında seçim günüydü! Üç aday planları hakkında dürüst konuşmalar yaptı. Sonra seçimimizi gizlice yazdık, kağıdı zarfa koyduk ve oy sandığına attık. Sayımdan sonra Deniz kazandı ve herkes onu tebrik etti!',
+      script: 'Yesterday was election day in class 6-A! Three candidates gave honest speeches about their plans. Then we wrote our choice secretly, put the paper into an envelope, and dropped it into the ballot box. After counting, Sam won—and everyone congratulated her!',
+      scriptTr: 'Dün 6-A sınıfında seçim günüydü! Üç aday planları hakkında dürüst konuşmalar yaptı. Sonra seçimimizi gizlice yazdık, kağıdı zarfa koyduk ve oy sandığına attık. Sayımdan sonra Sam kazandı ve herkes onu tebrik etti!',
       questions: [
         { id: 'lq610-1', question: 'How many candidates were there?', options: ['Two', 'Three', 'Five'], correctIndex: 1, explanationTr: 'Üç aday ("three candidates") vardı.' },
-        { id: 'lq610-2', question: 'Who won the election?', options: ['Deniz', 'Mert', 'Kaan'], correctIndex: 0, explanationTr: 'Deniz kazandı.' },
+        { id: 'lq610-2', question: 'Who won the election?', options: ['Sam', 'Tom', 'Max'], correctIndex: 0, explanationTr: 'Sam kazandı.' },
       ],
       orderTask: {
         id: 'lo610-1',

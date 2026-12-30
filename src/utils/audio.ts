@@ -173,6 +173,24 @@ export interface SpeakOptions {
   onTimeUpdate?: (currentTime: number, duration: number) => void;
 }
 
+function dispatchTtsError(errorCode: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.dispatchEvent(new CustomEvent<string>('ia-tts-error', { detail: errorCode }));
+  } catch {
+    // Ignore if CustomEvent unavailable
+  }
+}
+
+function dispatchTtsClear(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.dispatchEvent(new CustomEvent('ia-tts-clear'));
+  } catch {
+    // Ignore
+  }
+}
+
 const ttsBlobUrlCache = new Map<string, string>();
 const inFlightTtsRequests = new Map<string, Promise<string>>();
 
@@ -189,8 +207,9 @@ export function setActiveSpeechGrade(grade: 2 | 3 | 4 | 5 | 6 | 7 | 8): void {
 }
 
 /**
- * Converts base64-encoded TTS audio (either a complete RIFF/WAVE file from Gemini 3.8 TTS
- * or headerless 24kHz 16-bit mono L16 PCM from Gemini 2.5 TTS) into a playable audio/wav Object URL.
+ * Converts base64-encoded TTS audio (either headerless 24kHz 16-bit mono L16 PCM from
+ * gemini-2.5-flash-preview-tts or a complete RIFF/WAVE file from Gemini 3.8 fallback)
+ * into a playable audio/wav Object URL.
  */
 export function pcmBase64ToWavBlobUrl(
   base64Audio: string,
@@ -233,26 +252,19 @@ export function pcmBase64ToWavBlobUrl(
     }
   };
 
-  // RIFF chunk descriptor
   writeAscii(0, 'RIFF');
   view.setUint32(4, 36 + byteLength, true);
   writeAscii(8, 'WAVE');
-
-  // fmt sub-chunk
   writeAscii(12, 'fmt ');
-  view.setUint32(16, 16, true); // PCM chunk size
-  view.setUint16(20, 1, true); // AudioFormat = PCM (1)
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
   view.setUint16(22, numChannels, true);
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, byteRate, true);
   view.setUint16(32, blockAlign, true);
   view.setUint16(34, bitsPerSample, true);
-
-  // data sub-chunk
   writeAscii(36, 'data');
   view.setUint32(40, byteLength, true);
-
-  // Copy raw PCM samples right after the 44-byte header
   new Uint8Array(wavBuffer, 44).set(audioBytes);
 
   const blob = new Blob([wavBuffer], { type: 'audio/wav' });
@@ -306,60 +318,6 @@ export function stopSpeaking(): void {
   }
 }
 
-const TURKISH_NAME_PHONETIC_MAP: Record<string, string> = {
-  Mert: 'Mért',
-  Kerem: 'Kérém',
-  Emre: 'Emré',
-  Ece: 'Écé',
-  Ayşe: 'Ayshé',
-  Ömer: 'Ömér',
-  Ahmet: 'Ahmét',
-  Mehmet: 'Méhmét',
-  Berke: 'Bérké',
-  Berk: 'Bérk',
-  Beren: 'Bérén',
-  Cemre: 'Jémré',
-  Ceren: 'Jérén',
-  Cem: 'Jém',
-  Defne: 'Défné',
-  Deniz: 'Déniz',
-  Efe: 'Éfé',
-  Ege: 'Égé',
-  Elif: 'Élif',
-  Emir: 'Émir',
-  Eren: 'Érén',
-  Erdem: 'Érdém',
-  Eylül: 'Éylül',
-  Güneş: 'Günesh',
-  Kemal: 'Kémal',
-  Melis: 'Mélis',
-  Merve: 'Mérvé',
-  Nehir: 'Néhir',
-  Özge: 'Özgé',
-  Pelin: 'Pélin',
-  Selin: 'Sélin',
-  Selma: 'Sélma',
-  Sena: 'Séna',
-  Zeynep: 'Zéynép',
-  İpek: 'İpék',
-  Barış: 'Barısh',
-  Yağmur: 'Yagmur',
-  Yiğit: 'Yigit',
-};
-
-const TURKISH_NAME_REGEX = new RegExp(
-  `(^|[^A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü])(${Object.keys(TURKISH_NAME_PHONETIC_MAP)
-    .sort((a, b) => b.length - a.length)
-    .join('|')})(?=$|[^A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü])`,
-  'g'
-);
-
-export function normalizeTurkishNamesForTts(text: string): string {
-  return text.replace(TURKISH_NAME_REGEX, (_full, prefix: string, name: string) => {
-    return `${prefix}${TURKISH_NAME_PHONETIC_MAP[name] ?? name}`;
-  });
-}
-
 async function fetchGeminiTtsBlobUrl(
   text: string,
   grade: 2 | 3 | 4 | 5 | 6 | 7 | 8
@@ -376,11 +334,10 @@ async function fetchGeminiTtsBlobUrl(
   let promise = inFlightTtsRequests.get(key);
   if (!promise) {
     promise = (async () => {
-      const ttsText = normalizeTurkishNamesForTts(text);
       const response = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: ttsText, grade }),
+        body: JSON.stringify({ text, grade }),
       });
 
       const payload = (await response.json().catch(() => ({}))) as {
@@ -393,9 +350,7 @@ async function fetchGeminiTtsBlobUrl(
       };
 
       if (!response.ok || !payload.audioData) {
-        throw new Error(
-          payload.error || 'Ses oluşturulurken bir sorun oluştu. Lütfen tekrar deneyin.'
-        );
+        throw new Error(payload.error || `HTTP ${response.status}`);
       }
 
       const wavUrl = pcmBase64ToWavBlobUrl(
@@ -430,6 +385,7 @@ export function speakEnglish(
     return false;
   }
 
+  dispatchTtsClear();
   stopSpeaking();
 
   const token = activePlaybackToken;
@@ -500,20 +456,23 @@ export function speakEnglish(
           activeTimeTimer = null;
         }
         activeAudio = null;
-        options?.onError?.('Ses oynatılamadı. Lütfen tekrar deneyin.');
+        dispatchTtsError('audio-decode-error');
+        options?.onError?.('audio-decode-error');
         const cb = activeEndCallback;
         activeEndCallback = null;
         cb?.();
       };
 
-      audio.play().catch(() => {
+      audio.play().catch((err: unknown) => {
         if (token !== activePlaybackToken) return;
         if (activeTimeTimer !== null) {
           window.clearInterval(activeTimeTimer);
           activeTimeTimer = null;
         }
         activeAudio = null;
-        options?.onError?.('Tarayıcı ses oynatmayı engelledi. Lütfen tekrar tıklayın.');
+        const code = err instanceof Error ? err.name || err.message : 'autoplay-blocked';
+        dispatchTtsError(code);
+        options?.onError?.(code);
         const cb = activeEndCallback;
         activeEndCallback = null;
         cb?.();
@@ -525,10 +484,8 @@ export function speakEnglish(
         activeLoadingCallback(false);
         activeLoadingCallback = null;
       }
-      const message =
-        err instanceof Error
-          ? err.message
-          : 'Ses oluşturulurken bir bağlantı hatası oluştu.';
+      const message = err instanceof Error ? err.message : 'network-error';
+      dispatchTtsError(message);
       options?.onError?.(message);
       const cb = activeEndCallback;
       activeEndCallback = null;

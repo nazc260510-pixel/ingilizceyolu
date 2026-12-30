@@ -42,8 +42,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "laid-back",
         "tr": "rahat / umursamaz",
-        "exampleEn": "Can is so laid-back; he never stresses out.",
-        "exampleTr": "Can çok rahattır; asla strese girmez."
+        "exampleEn": "Ben is so laid-back; he never stresses out.",
+        "exampleTr": "Ben çok rahattır; asla strese girmez."
       },
       {
         "en": "sneaky",
@@ -72,8 +72,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "loyal / honest / caring",
         "tr": "sadık / dürüst / şefkatli",
-        "exampleEn": "Ece is honest, loyal, and very caring.",
-        "exampleTr": "Ece dürüst, sadık ve çok şefkatlidir."
+        "exampleEn": "Kate is honest, loyal, and very caring.",
+        "exampleTr": "Kate dürüst, sadık ve çok şefkatlidir."
       },
       {
         "en": "mean / stingy",
@@ -126,8 +126,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "have a lot in common",
         "tr": "çok ortak noktası olmak",
-        "exampleEn": "Ada and I have a lot in common.",
-        "exampleTr": "Ada ve benim çok ortak noktamız var."
+        "exampleEn": "Anna and I have a lot in common.",
+        "exampleTr": "Anna ve benim çok ortak noktamız var."
       },
       {
         "en": "argue / apologize",
@@ -145,8 +145,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
     "listening": [
       {
         "id": "w81-l1",
-        "audioText": "I always count on Zeynep because she backs me up and keeps all my secrets.",
-        "promptTr": "Konuşmacı Zeynep’e neden güveniyor?",
+        "audioText": "I always count on Mia because she backs me up and keeps all my secrets.",
+        "promptTr": "Konuşmacı Mia’ya neden güveniyor?",
         "options": [
           "Because she is supportive and keeps secrets",
           "Because she spends a lot of money",
@@ -154,7 +154,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"backs me up and keeps all my secrets\" destekler ve sırlarımı tutar demektir.",
-        "promptEn": "Why does the speaker count on Zeynep?"
+        "promptEn": "Why does the speaker count on Mia?"
       },
       {
         "id": "w81-l2",
@@ -197,8 +197,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w81-l5",
-        "audioText": "Bora and I get on well with each other because we have a lot in common.",
-        "promptTr": "Bora ile iyi anlaşmalarının sebebi nedir?",
+        "audioText": "Jack and I get on well with each other because we have a lot in common.",
+        "promptTr": "Jack ile iyi anlaşmalarının sebebi nedir?",
         "options": [
           "Having a lot in common",
           "Living on the same street",
@@ -206,13 +206,13 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"have a lot in common\" çok ortak noktaya sahip olmaktır.",
-        "promptEn": "What is the reason why Bora and the speaker get on well?"
+        "promptEn": "What is the reason why Jack and the speaker get on well?"
       }
     ],
     "reading": {
       "title": "What Makes a True Buddy?",
-      "textEn": "Being a true friend is not about hanging out every single day; it is about trust and loyalty. A genuine buddy always backs you up in hard times and keeps your secrets safe. You don’t need to agree on everything, yet sharing common interests helps you get on well. On the other hand, sneaky, arrogant, or self-centered people rarely build lasting friendships. Next Saturday, I’m organizing a picnic to celebrate my buddy Can’s birthday, and everyone says, \"Count me in!\"",
-      "textTr": "Gerçek bir arkadaş olmak her gün dışarıda takılmak değildir; güven ve sadakatle ilgilidir. Hakiki bir dost zor zamanlarda her zaman arkanı kollar ve sırlarını güvende tutar. Her konuda anlaşmanız gerekmez, ancak ortak ilgi alanlarını paylaşmak iyi anlaşmanıza yardımcı olur. Öte yandan sinsi, kibirli veya benmerkezci insanlar nadiren kalıcı dostluklar kurar. Önümüzdeki cumartesi dostum Can’ın doğum gününü kutlamak için piknik düzenliyorum ve herkes \"Beni de yaz!\" diyor.",
+      "textEn": "Being a true friend is not about hanging out every single day; it is about trust and loyalty. A genuine buddy always backs you up in hard times and keeps your secrets safe. You don’t need to agree on everything, yet sharing common interests helps you get on well. On the other hand, sneaky, arrogant, or self-centered people rarely build lasting friendships. Next Saturday, I’m organizing a picnic to celebrate my buddy Ben’s birthday, and everyone says, \"Count me in!\"",
+      "textTr": "Gerçek bir arkadaş olmak her gün dışarıda takılmak değildir; güven ve sadakatle ilgilidir. Hakiki bir dost zor zamanlarda her zaman arkanı kollar ve sırlarını güvende tutar. Her konuda anlaşmanız gerekmez, ancak ortak ilgi alanlarını paylaşmak iyi anlaşmanıza yardımcı olur. Öte yandan sinsi, kibirli veya benmerkezci insanlar nadiren kalıcı dostluklar kurar. Önümüzdeki cumartesi dostum Ben’in doğum gününü kutlamak için piknik düzenliyorum ve herkes \"Beni de yaz!\" diyor.",
       "questions": [
         {
           "id": "w81-r1",
@@ -234,7 +234,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         },
         {
           "id": "w81-r4",
-          "statementEn": "Everyone accepted the invitation to Can’s birthday picnic.",
+          "statementEn": "Everyone accepted the invitation to Ben’s birthday picnic.",
           "isTrue": true,
           "explanationTr": "Doğru! Herkes \"Count me in!\" diyerek katılacağını söylüyor."
         }
@@ -342,7 +342,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w81-g2",
-        "before": "Selin never tells our secrets to anyone; we can",
+        "before": "Lily never tells our secrets to anyone; we can",
         "after": "her.",
         "options": [
           "count on",
@@ -350,7 +350,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
           "ignore"
         ],
         "answer": "count on",
-        "translationTr": "Selin sırlarımızı asla kimseye söylemez; ona güvenebiliriz.",
+        "translationTr": "Lily sırlarımızı asla kimseye söylemez; ona güvenebiliriz.",
         "explanationTr": "Güvenmek anlamındaki phrasal verb \"count on\"dır."
       },
       {
@@ -368,7 +368,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w81-g4",
-        "before": "Kaan only thinks about himself and never shares; he is so",
+        "before": "Max only thinks about himself and never shares; he is so",
         "after": ".",
         "options": [
           "self-centered",
@@ -376,7 +376,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
           "tactful"
         ],
         "answer": "self-centered",
-        "translationTr": "Kaan yalnızca kendini düşünür ve hiç paylaşmaz; çok benmerkezci.",
+        "translationTr": "Max yalnızca kendini düşünür ve hiç paylaşmaz; çok benmerkezci.",
         "explanationTr": "Bencillik \"self-centered\" sıfatıyla anlatılır."
       },
       {
@@ -432,8 +432,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w81-s4",
-        "speakerPromptEn": "Would you like another slice of pizza, Mert?",
-        "speakerPromptTr": "Bir dilim pizza daha ister misin, Mert?",
+        "speakerPromptEn": "Would you like another slice of pizza, Tom?",
+        "speakerPromptTr": "Bir dilim pizza daha ister misin, Tom?",
         "options": [
           "No, thanks! I am stuffed.",
           "Yes, I’ll bring my tent.",
@@ -602,8 +602,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w82-l3",
-        "audioText": "Elif is crazy about detective novels, while her brother prefers biographical books.",
-        "promptTr": "Elif’in en çok sevdiği kitap türü nedir?",
+        "audioText": "Lucy is crazy about detective novels, while her brother prefers biographical books.",
+        "promptTr": "Lucy’nin en çok sevdiği kitap türü nedir?",
         "options": [
           "Detective novels",
           "Biographical books",
@@ -611,7 +611,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"crazy about detective novels\" dedektif romanlarına bayılıyor demektir.",
-        "promptEn": "What is Elif's favorite book genre?"
+        "promptEn": "What is Lucy's favorite book genre?"
       },
       {
         "id": "w82-l4",
@@ -795,7 +795,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w82-g4",
-        "before": "How often does Mert",
+        "before": "How often does Tom",
         "after": "the Net? — Twice a week.",
         "options": [
           "surf",
@@ -803,7 +803,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
           "roast"
         ],
         "answer": "surf",
-        "translationTr": "Mert ne sıklıkla internette gezinir? — Haftada iki kez.",
+        "translationTr": "Tom ne sıklıkla internette gezinir? — Haftada iki kez.",
         "explanationTr": "İnternette gezinmek \"surf the Net\"tir."
       },
       {
@@ -1306,7 +1306,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "put through",
         "tr": "telefonu bağlamak (aktarmak)",
-        "exampleEn": "Hold on, please. I’ll put you through to Mr. Kaya.",
+        "exampleEn": "Hold on, please. I’ll put you through to Mr. Smith.",
         "exampleTr": "Lütfen bekleyin. Sizi Bay Kaya’ya bağlayacağım."
       },
       {
@@ -1330,7 +1330,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "available",
         "tr": "müsait / ulaşılabilir",
-        "exampleEn": "Ms. Demir isn’t available right now; she is in a meeting.",
+        "exampleEn": "Ms. Brown isn’t available right now; she is in a meeting.",
         "exampleTr": "Bayan Demir şu an müsait değil; toplantıda."
       },
       {
@@ -1354,8 +1354,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "call back",
         "tr": "geri aramak",
-        "exampleEn": "Please ask Can to call me back this evening.",
-        "exampleTr": "Lütfen Can’dan beni bu akşam geri aramasını iste."
+        "exampleEn": "Please ask Ben to call me back this evening.",
+        "exampleTr": "Lütfen Ben’den beni bu akşam geri aramasını iste."
       },
       {
         "en": "bad line / break up",
@@ -1427,10 +1427,10 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
     "listening": [
       {
         "id": "w84-l1",
-        "audioText": "Hello, may I speak to Mr. Arslan? — Hold on a moment, I’ll put you through.",
+        "audioText": "Hello, may I speak to Mr. Clark? — Hold on a moment, I’ll put you through.",
         "promptTr": "Sekreter telefondaki kişiye ne yapacak?",
         "options": [
-          "Put him through to Mr. Arslan",
+          "Put him through to Mr. Clark",
           "Hang up on him",
           "Pay a bill"
         ],
@@ -1440,7 +1440,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w84-l2",
-        "audioText": "I’m afraid Mrs. Kaya is not available at the moment. Would you like to leave a message?",
+        "audioText": "I’m afraid Mrs. Smith is not available at the moment. Would you like to leave a message?",
         "promptTr": "Bayan Kaya neden telefona bakamıyor?",
         "options": [
           "Because she is not available right now",
@@ -1449,7 +1449,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"not available\" şu an müsait değil demektir.",
-        "promptEn": "Why is Mrs. Kaya not available on the phone?"
+        "promptEn": "Why is Mrs. Smith not available on the phone?"
       },
       {
         "id": "w84-l3",
@@ -1479,8 +1479,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w84-l5",
-        "audioText": "Please tell Bora to call me back as soon as he gets home.",
-        "promptTr": "Bora’ya iletilen mesaj nedir?",
+        "audioText": "Please tell Jack to call me back as soon as he gets home.",
+        "promptTr": "Jack’e iletilen mesaj nedir?",
         "options": [
           "To call back as soon as he gets home",
           "To cook dinner",
@@ -1488,17 +1488,17 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"call me back\" beni geri arasın demektir.",
-        "promptEn": "What is the message given to Bora?"
+        "promptEn": "What is the message given to Jack?"
       }
     ],
     "reading": {
       "title": "A Call to Customer Service",
-      "textEn": "Yesterday afternoon, Ece ordered a wireless keyboard online, but the package arrived broken. She decided to call customer service right away. First, the line was engaged for five minutes. On her second try, an operator picked up and said, \"Good afternoon, TechWorld. How may I help you?\" Ece explained her complaint calmly. The operator apologized, promised to send a new keyboard, and said a team member would get back to her before noon tomorrow.",
-      "textTr": "Dün öğleden sonra Ece internetten kablosuz bir klavye sipariş etti ancak paket kırık geldi. Hemen müşteri hizmetlerini aramaya karar verdi. İlk başta hat beş dakika boyunca meşguldü. İkinci denemesinde bir operatör telefonu açtı ve \"İyi öğlenler, TechWorld. Size nasıl yardımcı olabilirim?\" dedi. Ece şikayetini sakince anlattı. Operatör özür diledi, yeni bir klavye göndermeye söz verdi ve bir ekip üyesinin yarın öğleden önce kendisine geri dönüş yapacağını söyledi.",
+      "textEn": "Yesterday afternoon, Kate ordered a wireless keyboard online, but the package arrived broken. She decided to call customer service right away. First, the line was engaged for five minutes. On her second try, an operator picked up and said, \"Good afternoon, TechWorld. How may I help you?\" Kate explained her complaint calmly. The operator apologized, promised to send a new keyboard, and said a team member would get back to her before noon tomorrow.",
+      "textTr": "Dün öğleden sonra Kate internetten kablosuz bir klavye sipariş etti ancak paket kırık geldi. Hemen müşteri hizmetlerini aramaya karar verdi. İlk başta hat beş dakika boyunca meşguldü. İkinci denemesinde bir operatör telefonu açtı ve \"İyi öğlenler, TechWorld. Size nasıl yardımcı olabilirim?\" dedi. Kate şikayetini sakince anlattı. Operatör özür diledi, yeni bir klavye göndermeye söz verdi ve bir ekip üyesinin yarın öğleden önce kendisine geri dönüş yapacağını söyledi.",
       "questions": [
         {
           "id": "w84-r1",
-          "statementEn": "Ece called customer service to book a flight ticket.",
+          "statementEn": "Kate called customer service to book a flight ticket.",
           "isTrue": false,
           "explanationTr": "Yanlış! Kırık gelen klavye şikayeti (\"complaint\") için aradı."
         },
@@ -1510,13 +1510,13 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         },
         {
           "id": "w84-r3",
-          "statementEn": "The operator refused to help Ece.",
+          "statementEn": "The operator refused to help Kate.",
           "isTrue": false,
           "explanationTr": "Yanlış! Operatör özür dileyip yeni klavye göndereceklerini söyledi."
         },
         {
           "id": "w84-r4",
-          "statementEn": "Someone will get back to Ece before noon tomorrow.",
+          "statementEn": "Someone will get back to Kate before noon tomorrow.",
           "isTrue": true,
           "explanationTr": "Doğru! Yarın öğleden önce geri dönüş yapılacağı belirtildi."
         }
@@ -1540,7 +1540,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "id": "w84-w2",
         "promptTr": "Sizi Bay Demir’e bağlayacağım.",
-        "answerEn": "I’ll put you through to Mr. Demir.",
+        "answerEn": "I’ll put you through to Mr. Brown.",
         "words": [
           "through",
           "you",
@@ -1551,7 +1551,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
           "put"
         ],
         "explanationTr": "\"put someone through to...\" birine bağlamaktır.",
-        "promptEn": "Write about putting someone through to Mr. Demir."
+        "promptEn": "Write about putting someone through to Mr. Brown."
       },
       {
         "id": "w84-w3",
@@ -1675,7 +1675,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         "speakerPromptEn": "Hello, this is Atlas Office. How may I help you?",
         "speakerPromptTr": "Merhaba, burası Atlas Ofisi. Size nasıl yardımcı olabilirim?",
         "options": [
-          "Hi, may I speak to Ms. Yılmaz, please?",
+          "Hi, may I speak to Ms. Green, please?",
           "Yes, please peel and dice them.",
           "I am keen on pop music."
         ],
@@ -1684,10 +1684,10 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w84-s2",
-        "speakerPromptEn": "I’m afraid Mr. Kaya is in a meeting. Would you like to leave a message?",
+        "speakerPromptEn": "I’m afraid Mr. Smith is in a meeting. Would you like to leave a message?",
         "speakerPromptTr": "Korkarım Bay Kaya toplantıda. Mesaj bırakmak ister misiniz?",
         "options": [
-          "Yes, please tell him Ali called and to call me back.",
+          "Yes, please tell him Sam called and to call me back.",
           "No, I am completely stuffed.",
           "It is a documentary."
         ],
@@ -2294,7 +2294,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "id": "w86-l2",
         "audioText": "You must always wear a life jacket and a helmet before going river rafting.",
-        "promptTr": "Nehir raftingi öncesi hangi güvenlik ekipmanları giyilmelidir?",
+        "promptTr": "Emma raftingi öncesi hangi güvenlik ekipmanları giyilmelidir?",
         "options": [
           "Life jacket and helmet",
           "Goggles and pocket knife",
@@ -2319,8 +2319,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w86-l4",
-        "audioText": "Can is a real adrenaline seeker; he always wants to test his limits with extreme sports.",
-        "promptTr": "Can’ın ekstrem spor yapma amacı nedir?",
+        "audioText": "Ben is a real adrenaline seeker; he always wants to test his limits with extreme sports.",
+        "promptTr": "Ben’in ekstrem spor yapma amacı nedir?",
         "options": [
           "To test his limits",
           "To stay at home",
@@ -2328,7 +2328,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"test his limits\" sınırlarını zorlamak demektir.",
-        "promptEn": "What is Can's purpose in doing extreme sports?"
+        "promptEn": "What is Ben's purpose in doing extreme sports?"
       },
       {
         "id": "w86-l5",
@@ -2523,8 +2523,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
     "speaking": [
       {
         "id": "w86-s1",
-        "speakerPromptEn": "Would you rather go rafting or skydiving, Deniz?",
-        "speakerPromptTr": "Raftinge gitmeyi mi yoksa gökyüzü dalışını mı tercih edersin, Deniz?",
+        "speakerPromptEn": "Would you rather go rafting or skydiving, Sam?",
+        "speakerPromptTr": "Raftinge gitmeyi mi yoksa gökyüzü dalışını mı tercih edersin, Sam?",
         "options": [
           "I’d rather go rafting because skydiving is too risky for me.",
           "I prefer peel to dice.",
@@ -2654,8 +2654,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       {
         "en": "architecture / structure",
         "tr": "mimari / yapı",
-        "exampleEn": "Mimar Sinan created magnificent architecture.",
-        "exampleTr": "Mimar Sinan muhteşem mimari eserler yarattı."
+        "exampleEn": "Mimar Leo created magnificent architecture.",
+        "exampleTr": "Mimar Leo muhteşem mimari eserler yarattı."
       },
       {
         "en": "fascinating / incredible",
@@ -2895,7 +2895,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w87-g2",
-        "before": "Selin has",
+        "before": "Lily has",
         "after": "to Rome three times.",
         "options": [
           "go",
@@ -2903,7 +2903,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
           "been"
         ],
         "answer": "been",
-        "translationTr": "Selin Roma’ya üç kez gitti (bulundu).",
+        "translationTr": "Lily Roma’ya üç kez gitti (bulundu).",
         "explanationTr": "Gidip dönmüş deneyimlerde \"have/has been to\" kullanılır."
       },
       {
@@ -3168,8 +3168,8 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
       },
       {
         "id": "w88-l4",
-        "audioText": "Selin doesn’t like ironing the clothes, so she prefers vacuuming the carpets instead.",
-        "promptTr": "Selin hangi işi yapmayı tercih ediyor?",
+        "audioText": "Lily doesn’t like ironing the clothes, so she prefers vacuuming the carpets instead.",
+        "promptTr": "Lily hangi işi yapmayı tercih ediyor?",
         "options": [
           "Vacuuming the carpets",
           "Ironing the clothes",
@@ -3177,7 +3177,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"prefers vacuuming the carpets\" halıları süpürmeyi tercih ediyor demektir.",
-        "promptEn": "Which chore does Selin prefer to do?"
+        "promptEn": "Which chore does Lily prefer to do?"
       },
       {
         "id": "w88-l5",
@@ -3195,32 +3195,32 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Teamwork Makes Home Peaceful",
-      "textEn": "Living together means sharing responsibilities fairly. In the Kaya family, everyone has clear household duties. Mr. Kaya is in charge of mowing the lawn and ironing his shirts. Mrs. Kaya does the laundry and cooks healthy meals. Their son Mert is responsible for setting the table, feeding their dog, and taking out the garbage. Their daughter Ada dusts the furniture and empties the dishwasher. Because nobody leaves all the work to one person, they finish quickly and spend their evenings together.",
-      "textTr": "Birlikte yaşamak sorumlulukları adilce paylaşmak demektir. Kaya ailesinde herkesin net ev görevleri vardır. Bay Kaya çimleri biçmekten ve gömleklerini ütülemekten sorumludur. Bayan Kaya çamaşırları yıkar ve sağlıklı yemekler pişirir. Oğulları Mert masayı kurmaktan, köpeklerini beslemekten ve çöpü çıkarmaktan sorumludur. Kızları Ada mobilyaların tozunu alır ve bulaşık makinesini boşaltır. Kimse tüm işi tek bir kişiye bırakmadığı için işleri çabuk bitirir ve akşamları birlikte vakit geçirirler.",
+      "textEn": "Living together means sharing responsibilities fairly. In the Smith family, everyone has clear household duties. Mr. Smith is in charge of mowing the lawn and ironing his shirts. Mrs. Smith does the laundry and cooks healthy meals. Their son Tom is responsible for setting the table, feeding their dog, and taking out the garbage. Their daughter Anna dusts the furniture and empties the dishwasher. Because nobody leaves all the work to one person, they finish quickly and spend their evenings together.",
+      "textTr": "Birlikte yaşamak sorumlulukları adilce paylaşmak demektir. Kaya ailesinde herkesin net ev görevleri vardır. Bay Kaya çimleri biçmekten ve gömleklerini ütülemekten sorumludur. Bayan Kaya çamaşırları yıkar ve sağlıklı yemekler pişirir. Oğulları Tom masayı kurmaktan, köpeklerini beslemekten ve çöpü çıkarmaktan sorumludur. Kızları Anna mobilyaların tozunu alır ve bulaşık makinesini boşaltır. Kimse tüm işi tek bir kişiye bırakmadığı için işleri çabuk bitirir ve akşamları birlikte vakit geçirirler.",
       "questions": [
         {
           "id": "w88-r1",
-          "statementEn": "Only Mrs. Kaya does all the chores in the house.",
+          "statementEn": "Only Mrs. Smith does all the chores in the house.",
           "isTrue": false,
           "explanationTr": "Yanlış! Ailedeki herkes sorumlulukları adilce paylaşıyor."
         },
         {
           "id": "w88-r2",
-          "statementEn": "Mr. Kaya is in charge of mowing the lawn.",
+          "statementEn": "Mr. Smith is in charge of mowing the lawn.",
           "isTrue": true,
           "explanationTr": "Doğru! Bay Kaya’nın çimleri biçmekten sorumlu olduğu yazıyor."
         },
         {
           "id": "w88-r3",
-          "statementEn": "Mert is responsible for taking out the garbage.",
+          "statementEn": "Tom is responsible for taking out the garbage.",
           "isTrue": true,
-          "explanationTr": "Doğru! Mert masayı kuruyor, köpeği besliyor ve çöpü çıkarıyor."
+          "explanationTr": "Doğru! Tom masayı kuruyor, köpeği besliyor ve çöpü çıkarıyor."
         },
         {
           "id": "w88-r4",
-          "statementEn": "Ada does the laundry and cooks dinner.",
+          "statementEn": "Anna does the laundry and cooks dinner.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Çamaşır ve yemek Bayan Kaya’ya ait; Ada toz alıp bulaşık makinesini boşaltıyor."
+          "explanationTr": "Yanlış! Çamaşır ve yemek Bayan Kaya’ya ait; Anna toz alıp bulaşık makinesini boşaltıyor."
         }
       ]
     },
@@ -3901,7 +3901,7 @@ export const WORKSHOP_GRADE_8: WorkshopUnitContent[] = [
         "en": "tsunami",
         "tr": "dev okyanus dalgası (tsunami)",
         "exampleEn": "Undersea earthquakes sometimes trigger a tsunami.",
-        "exampleTr": "Deniz altı depremleri bazen tsunamiyi tetikler."
+        "exampleTr": "Sam altı depremleri bazen tsunamiyi tetikler."
       },
       {
         "en": "volcanic eruption",

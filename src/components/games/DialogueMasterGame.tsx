@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle,
   ArrowRight,
   CheckCircle2,
   Loader2,
@@ -92,7 +91,6 @@ export function DialogueMasterGame({
 
   const [isAudioLoading, setIsAudioLoading] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
-  const [audioError, setAudioError] = useState<string | null>(null);
 
   const awardedRef = useRef(false);
   const current = questions[idx];
@@ -109,7 +107,6 @@ export function DialogueMasterGame({
     stopSpeaking();
     setIsAudioLoading(false);
     setIsAudioPlaying(false);
-    setAudioError(null);
   };
 
   const handleSelect = (optIdx: number) => {
@@ -159,7 +156,6 @@ export function DialogueMasterGame({
       resetAudioState();
       return;
     }
-    setAudioError(null);
     const text = current.dialogueLines
       .map((line) => `${line.speaker}: ${line.text.replace(/_+/g, 'blank')}`)
       .join('\n');
@@ -179,11 +175,6 @@ export function DialogueMasterGame({
         onLoadingChange: (loading) => {
           setIsAudioLoading(loading);
           if (loading) setIsAudioPlaying(false);
-        },
-        onError: (msg) => {
-          setAudioError(msg);
-          setIsAudioLoading(false);
-          setIsAudioPlaying(false);
         },
       }
     );
@@ -290,13 +281,6 @@ export function DialogueMasterGame({
             </button>
           )}
         </div>
-
-        {audioError && (
-          <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{audioError}</span>
-          </div>
-        )}
 
         {/* Chat bubble style dialogue */}
         {current.dialogueLines ? (

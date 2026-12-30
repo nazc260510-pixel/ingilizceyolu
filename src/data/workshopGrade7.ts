@@ -54,8 +54,8 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       {
         "en": "wavy hair",
         "tr": "dalgalı saç",
-        "exampleEn": "Selin has long wavy brown hair.",
-        "exampleTr": "Selin’in uzun dalgalı kahverengi saçları var."
+        "exampleEn": "Lily has long wavy brown hair.",
+        "exampleTr": "Lily’nin uzun dalgalı kahverengi saçları var."
       },
       {
         "en": "hazel eyes",
@@ -72,8 +72,8 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       {
         "en": "easygoing",
         "tr": "uyumlu / geçimi kolay",
-        "exampleEn": "Everyone likes Arda because he is easygoing.",
-        "exampleTr": "Uyumlu olduğu için herkes Arda’yı sever."
+        "exampleEn": "Everyone likes Leo because he is easygoing.",
+        "exampleTr": "Uyumlu olduğu için herkes Leo’yı sever."
       },
       {
         "en": "selfish",
@@ -133,8 +133,8 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
     "listening": [
       {
         "id": "w71-l1",
-        "audioText": "Deniz is taller than her teammates and has long straight dark hair.",
-        "promptTr": "Deniz’in dış görünüşü nasıldır?",
+        "audioText": "Sam is taller than her teammates and has long straight dark hair.",
+        "promptTr": "Sam’in dış görünüşü nasıldır?",
         "options": [
           "Tall and with straight dark hair",
           "Short and with curly blond hair",
@@ -142,12 +142,12 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"taller\" daha uzun, \"long straight dark hair\" uzun düz koyu saç demektir.",
-        "promptEn": "What does Deniz look like?"
+        "promptEn": "What does Sam look like?"
       },
       {
         "id": "w71-l2",
-        "audioText": "Arda never arrives late for school; he is very punctual.",
-        "promptTr": "Arda’nın en belirgin kişilik özelliği nedir?",
+        "audioText": "Leo never arrives late for school; he is very punctual.",
+        "promptTr": "Leo’nun en belirgin kişilik özelliği nedir?",
         "options": [
           "Being punctual",
           "Being clumsy",
@@ -155,7 +155,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"never arrives late\" hiç geç kalmamak → \"punctual\" (dakik) demektir.",
-        "promptEn": "What is Arda's most prominent personality trait?"
+        "promptEn": "What is Leo's most prominent personality trait?"
       },
       {
         "id": "w71-l3",
@@ -185,8 +185,8 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       },
       {
         "id": "w71-l5",
-        "audioText": "Ece is more outgoing than her twin sister Ela.",
-        "promptTr": "Ece’nin ikiz kardeşi Ela’dan farkı nedir?",
+        "audioText": "Kate is more outgoing than her twin sister Sarah.",
+        "promptTr": "Kate’in ikiz kardeşi Sarah’dan farkı nedir?",
         "options": [
           "Being more outgoing",
           "Being taller",
@@ -194,31 +194,31 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"more outgoing\" daha sosyal / dışa dönük demektir.",
-        "promptEn": "What is the difference between Ece and her twin sister Ela?"
+        "promptEn": "What is the difference between Kate and her twin sister Sarah?"
       }
     ],
     "reading": {
       "title": "Two Sisters, Different Personalities",
-      "textEn": "Sisters Ela and Ece look very similar because they both have wavy brown hair, hazel eyes, and freckles. However, their personalities are quite different. Ela is outgoing, cheerful, and generous. She loves meeting new classmates and always arrives on time because she is punctual. Ece is a bit shyer and sometimes clumsy, yet she is very thoughtful and hardworking. Everyone trusts both sisters because they are completely honest and never tell lies.",
-      "textTr": "Kız kardeşler Ela ve Ece görünüş olarak çok benzerler çünkü ikisinin de dalgalı kahverengi saçları, ela gözleri ve çilleri vardır. Ancak kişilikleri oldukça farklıdır. Ela dışa dönük, neşeli ve cömerttir. Yeni sınıf arkadaşlarıyla tanışmayı sever ve dakik olduğu için her zaman zamanında gelir. Ece biraz daha utangaç ve bazen sakardır ama çok düşünceli ve çalışkandır. İkisi de tamamen dürüst olduğu ve asla yalan söylemediği için herkes iki kardeşe de güvenir.",
+      "textEn": "Sisters Sarah and Kate look very similar because they both have wavy brown hair, hazel eyes, and freckles. However, their personalities are quite different. Sarah is outgoing, cheerful, and generous. She loves meeting new classmates and always arrives on time because she is punctual. Kate is a bit shyer and sometimes clumsy, yet she is very thoughtful and hardworking. Everyone trusts both sisters because they are completely honest and never tell lies.",
+      "textTr": "Kız kardeşler Sarah ve Kate görünüş olarak çok benzerler çünkü ikisinin de dalgalı kahverengi saçları, ela gözleri ve çilleri vardır. Ancak kişilikleri oldukça farklıdır. Sarah dışa dönük, neşeli ve cömerttir. Yeni sınıf arkadaşlarıyla tanışmayı sever ve dakik olduğu için her zaman zamanında gelir. Kate biraz daha utangaç ve bazen sakardır ama çok düşünceli ve çalışkandır. İkisi de tamamen dürüst olduğu ve asla yalan söylemediği için herkes iki kardeşe de güvenir.",
       "questions": [
         {
           "id": "w71-r1",
-          "statementEn": "Ela and Ece have the same hair and eye color.",
+          "statementEn": "Sarah and Kate have the same hair and eye color.",
           "isTrue": true,
           "explanationTr": "Doğru! İkisi de dalgalı kahverengi saçlı ve ela gözlüdür."
         },
         {
           "id": "w71-r2",
-          "statementEn": "Ela is always late for her classes.",
+          "statementEn": "Sarah is always late for her classes.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Ela dakik (\"punctual\") olduğu için her zaman zamanında gelir."
+          "explanationTr": "Yanlış! Sarah dakik (\"punctual\") olduğu için her zaman zamanında gelir."
         },
         {
           "id": "w71-r3",
-          "statementEn": "Ece is more outgoing than Ela.",
+          "statementEn": "Kate is more outgoing than Sarah.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Ela dışa dönük, Ece ise biraz daha utangaçtır."
+          "explanationTr": "Yanlış! Sarah dışa dönük, Kate ise biraz daha utangaçtır."
         },
         {
           "id": "w71-r4",
@@ -261,16 +261,16 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       },
       {
         "id": "w71-w3",
-        "promptTr": "Mert, Efe’den daha uzun ve daha incedir.",
-        "answerEn": "Mert is taller and slimmer than Efe.",
+        "promptTr": "Tom, Ben’den daha uzun ve daha incedir.",
+        "answerEn": "Tom is taller and slimmer than Ben.",
         "words": [
-          "Efe.",
+          "Ben.",
           "than",
           "slimmer",
           "and",
           "taller",
           "is",
-          "Mert"
+          "Tom"
         ],
         "explanationTr": "Kısa sıfatlar karşılaştırmada \"-er\" eki alır.",
         "promptEn": "Compare two friends' height and weight."
@@ -322,7 +322,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       },
       {
         "id": "w71-g2",
-        "before": "Selin is",
+        "before": "Lily is",
         "after": "than Maya.",
         "options": [
           "tall",
@@ -330,12 +330,12 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "more tall"
         ],
         "answer": "taller",
-        "translationTr": "Selin, Maya’dan daha uzundur.",
+        "translationTr": "Lily, Maya’dan daha uzundur.",
         "explanationTr": "Tek heceli sıfat olan \"tall\" karşılaştırmada \"taller\" olur."
       },
       {
         "id": "w71-g3",
-        "before": "Cem is",
+        "before": "Ben is",
         "after": "outgoing than his cousin.",
         "options": [
           "more",
@@ -343,7 +343,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "very"
         ],
         "answer": "more",
-        "translationTr": "Cem, kuzeninden daha dışa dönüktür.",
+        "translationTr": "Ben, kuzeninden daha dışa dönüktür.",
         "explanationTr": "Uzun sıfatların önüne karşılaştırmada \"more\" gelir."
       },
       {
@@ -361,7 +361,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       },
       {
         "id": "w71-g5",
-        "before": "Arda always arrives on time; he is very",
+        "before": "Leo always arrives on time; he is very",
         "after": ".",
         "options": [
           "punctual",
@@ -369,7 +369,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "stubborn"
         ],
         "answer": "punctual",
-        "translationTr": "Arda hep zamanında gelir; çok dakiktir.",
+        "translationTr": "Leo hep zamanında gelir; çok dakiktir.",
         "explanationTr": "Zamanında gelmek \"punctual\" (dakik) özelliğidir."
       }
     ],
@@ -400,8 +400,8 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       },
       {
         "id": "w71-s3",
-        "speakerPromptEn": "Why do you get on well with Defne?",
-        "speakerPromptTr": "Defne ile neden iyi anlaşıyorsun?",
+        "speakerPromptEn": "Why do you get on well with Emma?",
+        "speakerPromptTr": "Emma ile neden iyi anlaşıyorsun?",
         "options": [
           "Because she is thoughtful and never tells lies.",
           "Because she has a big red bag.",
@@ -415,7 +415,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         "speakerPromptEn": "Who is more hardworking in your class?",
         "speakerPromptTr": "Sınıfınızda kim daha çalışkandır?",
         "options": [
-          "Ece is more hardworking than everyone else.",
+          "Kate is more hardworking than everyone else.",
           "She wears a green jacket.",
           "Yes, I am outgoing."
         ],
@@ -557,7 +557,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       {
         "id": "w72-l1",
         "audioText": "I swim six times a week and do stretching exercises every evening.",
-        "promptTr": "Emre haftada kaç kez yüzüyor?",
+        "promptTr": "Max haftada kaç kez yüzüyor?",
         "options": [
           "Six times a week",
           "Twice a week",
@@ -565,7 +565,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"six times a week\" haftada altı kez demektir.",
-        "promptEn": "How often does Emre swim?"
+        "promptEn": "How often does Max swim?"
       },
       {
         "id": "w72-l2",
@@ -622,8 +622,8 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Why Sports Matter for Teens",
-      "textEn": "Sports keep our bodies fit and our minds sharp. Some athletes prefer individual sports like archery, swimming, or gymnastics, where success depends on personal discipline. Others enjoy team sports such as basketball and volleyball because they teach cooperation and respect. My friend Emre trains four times a week for the national swimming championship. He always warms up properly to avoid injuries, eats nutritious meals, and never misses morning practice.",
-      "textTr": "Spor bedenimizi formda ve zihnimizi dinç tutar. Bazı sporcular başarının kişisel disipline bağlı olduğu okçuluk, yüzme veya jimnastik gibi bireysel sporları tercih eder. Diğerleri ise iş birliği ve saygıyı öğrettiği için basketbol ve voleybol gibi takım sporlarından keyif alır. Arkadaşım Emre ulusal yüzme şampiyonası için haftada dört kez antrenman yapar. Sakatlıklardan kaçınmak için her zaman düzgünce ısınır, besleyici yemekler yer ve sabah antrenmanını hiç kaçırmaz.",
+      "textEn": "Sports keep our bodies fit and our minds sharp. Some athletes prefer individual sports like archery, swimming, or gymnastics, where success depends on personal discipline. Others enjoy team sports such as basketball and volleyball because they teach cooperation and respect. My friend Max trains four times a week for the national swimming championship. He always warms up properly to avoid injuries, eats nutritious meals, and never misses morning practice.",
+      "textTr": "Spor bedenimizi formda ve zihnimizi dinç tutar. Bazı sporcular başarının kişisel disipline bağlı olduğu okçuluk, yüzme veya jimnastik gibi bireysel sporları tercih eder. Diğerleri ise iş birliği ve saygıyı öğrettiği için basketbol ve voleybol gibi takım sporlarından keyif alır. Arkadaşım Max ulusal yüzme şampiyonası için haftada dört kez antrenman yapar. Sakatlıklardan kaçınmak için her zaman düzgünce ısınır, besleyici yemekler yer ve sabah antrenmanını hiç kaçırmaz.",
       "questions": [
         {
           "id": "w72-r1",
@@ -639,7 +639,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         },
         {
           "id": "w72-r3",
-          "statementEn": "Emre trains only once a month for his swimming race.",
+          "statementEn": "Max trains only once a month for his swimming race.",
           "isTrue": false,
           "explanationTr": "Yanlış! Haftada dört kez (\"four times a week\") antrenman yapıyor."
         },
@@ -679,7 +679,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "a",
           "Wear"
         ],
-        "explanationTr": "Emir cümlesi yalın fiil \"Wear\" ile başlar.",
+        "explanationTr": "Tom cümlesi yalın fiil \"Wear\" ile başlar.",
         "promptEn": "Give advice about wearing a helmet to prevent injury."
       },
       {
@@ -1404,7 +1404,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "In the deep oceans"
         ],
         "correctIndex": 0,
-        "explanationTr": "\"cold mountains of Asia\" Asya’nın soğuk dağları demektir.",
+        "explanationTr": "\"cold mountains of Asia\" Mia’nın soğuk dağları demektir.",
         "promptEn": "Where do snow leopards live?"
       },
       {
@@ -2003,7 +2003,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       },
       {
         "id": "w75-g2",
-        "before": "Elif prefers",
+        "before": "Lucy prefers",
         "after": "comedy films to horror films.",
         "options": [
           "watch",
@@ -2011,7 +2011,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "watched"
         ],
         "answer": "watching",
-        "translationTr": "Elif komedi filmi izlemeyi korku filmi izlemeye tercih eder.",
+        "translationTr": "Lucy komedi filmi izlemeyi korku filmi izlemeye tercih eder.",
         "explanationTr": "\"prefer\" sonrasında fiil \"-ing\" eki alır."
       },
       {
@@ -2238,7 +2238,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
       {
         "id": "w76-l1",
         "audioText": "I am throwing a fancy dress party this Saturday and sent fifteen invitation cards.",
-        "promptTr": "Berk nasıl bir parti düzenliyor?",
+        "promptTr": "Max nasıl bir parti düzenliyor?",
         "options": [
           "Fancy dress party",
           "Graduation ceremony",
@@ -2246,7 +2246,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"fancy dress party\" kostüm partisi demektir.",
-        "promptEn": "What kind of party is Berk throwing?"
+        "promptEn": "What kind of party is Max throwing?"
       },
       {
         "id": "w76-l2",
@@ -3250,7 +3250,7 @@ export const WORKSHOP_GRADE_7: WorkshopUnitContent[] = [
           "to",
           "Go"
         ],
-        "explanationTr": "Emir cümlesi yalın \"Go\" ile başlar.",
+        "explanationTr": "Tom cümlesi yalın \"Go\" ile başlar.",
         "promptEn": "Tell someone to go to the bakery to buy fresh bread."
       },
       {

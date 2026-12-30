@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
@@ -300,7 +299,6 @@ export function CityExplorerGame({
   const [done, setDone] = useState(false);
   const [earnedXp, setEarnedXp] = useState(0);
   const [isAudioLoading, setIsAudioLoading] = useState(false);
-  const [audioError, setAudioError] = useState<string | null>(null);
   const awardedRef = useRef(false);
 
   const mission = missions[missionIndex];
@@ -314,7 +312,6 @@ export function CityExplorerGame({
 
   const playInstructionAudio = useCallback(
     (instruction: string) => {
-      setAudioError(null);
       speakEnglish(
         instruction,
         LISTENING_NORMAL_RATE,
@@ -323,10 +320,6 @@ export function CityExplorerGame({
         {
           grade: unit.grade,
           onLoadingChange: setIsAudioLoading,
-          onError: (msg) => {
-            setIsAudioLoading(false);
-            setAudioError(msg);
-          },
         }
       );
     },
@@ -340,7 +333,6 @@ export function CityExplorerGame({
       setWrongBuilding(null);
       setShowHint(false);
       setHadWrongThisRound(false);
-      setAudioError(null);
       speakEnglish(
         mission.instructionEn,
         LISTENING_NORMAL_RATE,
@@ -431,7 +423,6 @@ export function CityExplorerGame({
 
   const handleRestart = () => {
     stopSpeaking();
-    setAudioError(null);
     awardedRef.current = false;
     setSeed((s) => s + 1);
     setMissionIndex(0);
@@ -527,12 +518,6 @@ export function CityExplorerGame({
               </button>
             </div>
           </div>
-          {audioError && (
-            <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{audioError}</span>
-            </div>
-          )}
         </div>
       )}
 

@@ -25,10 +25,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Hobi Kulübünde',
         lines: [
-          { speaker: 'Beren', en: 'What are your favorite hobbies, Efe?', tr: 'En sevdiğin hobilerin neler Efe?' },
-          { speaker: 'Efe', en: 'I love camping, fishing, and playing tic-tac-toe!', tr: 'Kamp yapmayı, balık tutmayı ve X-O-X oynamayı çok severim!' },
-          { speaker: 'Beren', en: 'Can you do origami?', tr: 'Origami yapabilir misin?' },
-          { speaker: 'Efe', en: 'Yes, I can make paper birds and boats!', tr: 'Evet, kağıttan kuş ve tekne yapabilirim!' },
+          { speaker: 'Mia', en: 'What are your favorite hobbies, Ben?', tr: 'En sevdiğin hobilerin neler Ben?' },
+          { speaker: 'Ben', en: 'I love camping, fishing, and playing tic-tac-toe!', tr: 'Kamp yapmayı, balık tutmayı ve X-O-X oynamayı çok severim!' },
+          { speaker: 'Mia', en: 'Can you do origami?', tr: 'Origami yapabilir misin?' },
+          { speaker: 'Ben', en: 'Yes, I can make paper birds and boats!', tr: 'Evet, kağıttan kuş ve tekne yapabilirim!' },
         ],
       },
     },
@@ -61,8 +61,8 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Geleneksel ve Modern Oyunlar',
       contextTr: 'Arkadaşların en sevdiği oyunları dinle.',
-      script: 'Hi! I am Zeynep. After school, my friends and I play traditional games outdoors. We love playing dodgeball, hopscotch, and blind man’s buff. On rainy days, we stay indoors and do origami or play checkers!',
-      scriptTr: 'Selam! Ben Zeynep. Okuldan sonra arkadaşlarımla dışarıda geleneksel oyunlar oynarız. Yakan top, seksek ve körebe oynamayı çok severiz. Yağmurlu günlerde içeride kalıp origami yapar veya dama oynarız!',
+      script: 'Hi! I am Mia. After school, my friends and I play traditional games outdoors. We love playing dodgeball, hopscotch, and blind man’s buff. On rainy days, we stay indoors and do origami or play checkers!',
+      scriptTr: 'Selam! Ben Mia. Okuldan sonra arkadaşlarımla dışarıda geleneksel oyunlar oynarız. Yakan top, seksek ve körebe oynamayı çok severiz. Yağmurlu günlerde içeride kalıp origami yapar veya dama oynarız!',
       questions: [
         { id: 'lq53-1', question: 'What do they do on rainy days?', options: ['Play dodgeball', 'Do origami or play checkers', 'Go fishing'], correctIndex: 1, explanationTr: 'Yağmurlu günlerde içeride origami yapıp dama oynuyorlar.' },
         { id: 'lq53-2', question: 'Which is an outdoor game they love?', options: ['Hopscotch', 'Chess', 'Sculpting'], correctIndex: 0, explanationTr: 'Dışarıda oynadıkları oyunlar arasında seksek var.' },
@@ -113,7 +113,7 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
     quiz: [
       { id: 'q53-1', question: 'You need a paper sheet to do _____.', options: ['dodgeball', 'origami', 'fishing', 'hopscotch'], correctIndex: 1, explanationTr: 'Origami kağıt katlama sanatıdır.' },
       { id: 'q53-2', question: 'My sister enjoys _____ camping in nature.', options: ['go', 'going', 'goes', 'to going'], correctIndex: 1, explanationTr: '"enjoy" fiilinden sonra "-ing" gelir.' },
-      { id: 'q53-3', question: 'Can Arda _____ checkers?', options: ['play', 'playing', 'do', 'doing'], correctIndex: 0, explanationTr: '"Can" sonrasında fiil yalın haldedir ("play").' },
+      { id: 'q53-3', question: 'Can Leo _____ checkers?', options: ['play', 'playing', 'do', 'doing'], correctIndex: 0, explanationTr: '"Can" sonrasında fiil yalın haldedir ("play").' },
       { id: 'q53-4', question: 'Which game is played indoors?', options: ['blind man’s buff', 'hopscotch', 'tic-tac-toe', 'dodgeball'], correctIndex: 2, explanationTr: 'X-O-X ("tic-tac-toe") masa başında/içeride oynanır.' },
     ],
   },
@@ -137,10 +137,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Okula Gidiş',
         lines: [
-          { speaker: 'Cem', en: 'What time do you get up on weekdays?', tr: 'Hafta içi saat kaçta kalkarsın?' },
-          { speaker: 'Asya', en: 'I get up at quarter past seven.', tr: 'Yediyi çeyrek geçe kalkarım.' },
-          { speaker: 'Cem', en: 'How do you go to school?', tr: 'Okula nasıl gidersin?' },
-          { speaker: 'Asya', en: 'I get on the bus at half past seven.', tr: 'Yedi buçukta otobüse binerim.' },
+          { speaker: 'Ben', en: 'What time do you get up on weekdays?', tr: 'Hafta içi saat kaçta kalkarsın?' },
+          { speaker: 'Mia', en: 'I get up at quarter past seven.', tr: 'Yediyi çeyrek geçe kalkarım.' },
+          { speaker: 'Ben', en: 'How do you go to school?', tr: 'Okula nasıl gidersin?' },
+          { speaker: 'Mia', en: 'I get on the bus at half past seven.', tr: 'Yedi buçukta otobüse binerim.' },
         ],
       },
     },
@@ -171,12 +171,12 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'fb54-4', before: 'I get', after: 'the school bus at 7:30.', answer: 'on', options: ['on', 'in', 'under'], translationTr: '7:30’da okul servisine binerim.', explanationTr: 'Otobüse binmek "get on the bus"tır.' },
     ],
     listening: {
-      title: 'Kaan’ın Tipik Günü',
-      contextTr: 'Kaan’ın gün içindeki saatlerini dinle.',
-      script: 'Hello! I am Kaan. Every weekday, I get up at 7:00, comb my hair, and have breakfast. I get on the bus at quarter to eight. My school finishes at half past three. After dinner, I read thirty pages of my book and sleep at 9:45!',
-      scriptTr: 'Merhaba! Ben Kaan. Hafta içi her gün 7’de kalkar, saçımı tarar ve kahvaltı yaparım. Sekize çeyrek kala otobüse binerim. Okulum üç buçukta biter. Akşam yemeğinden sonra kitabımdan otuz sayfa okur ve 9:45’te uyurum!',
+      title: 'Max’ın Tipik Günü',
+      contextTr: 'Max’ın gün içindeki saatlerini dinle.',
+      script: 'Hello! I am Max. Every weekday, I get up at 7:00, comb my hair, and have breakfast. I get on the bus at quarter to eight. My school finishes at half past three. After dinner, I read thirty pages of my book and sleep at 9:45!',
+      scriptTr: 'Merhaba! Ben Max. Hafta içi her gün 7’de kalkar, saçımı tarar ve kahvaltı yaparım. Sekize çeyrek kala otobüse binerim. Okulum üç buçukta biter. Akşam yemeğinden sonra kitabımdan otuz sayfa okur ve 9:45’te uyurum!',
       questions: [
-        { id: 'lq54-1', question: 'What time does Kaan get on the bus?', options: ['07:15', '07:45', '08:15'], correctIndex: 1, explanationTr: '"quarter to eight" = 07:45.' },
+        { id: 'lq54-1', question: 'What time does Max get on the bus?', options: ['07:15', '07:45', '08:15'], correctIndex: 1, explanationTr: '"quarter to eight" = 07:45.' },
         { id: 'lq54-2', question: 'How many pages does he read?', options: ['Thirty', 'Sixty', 'A hundred'], correctIndex: 0, explanationTr: 'Otuz sayfa ("thirty pages") okuyor.' },
       ],
       orderTask: {
@@ -194,10 +194,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'sp54-5', sentence: 'We have dinner with my family at seven.', translationTr: 'Ailemle saat yedide akşam yemeği yeriz.', phoneticTip: '"dinner" → Dİ-nır.', focusWord: 'dinner' },
     ],
     reading: {
-      title: 'A Day in the Life of Ela',
+      title: 'A Day in the Life of Sarah',
       levelLabel: 'A1',
       paragraphs: [
-        'Ela is a fifth-grade student in Bursa. Her day starts early at seven o’clock. After getting dressed, she drinks milk and eats toast.',
+        'Sarah is a fifth-grade student in Bursa. Her day starts early at seven o’clock. After getting dressed, she drinks milk and eats toast.',
         'Between 8:30 and 3:00, she has lessons at school. Her favorite break is lunchtime at quarter past twelve.',
         'In the evening, she helps set the table, has dinner with her family at 7:00, and studies until 8:30.',
       ],
@@ -209,7 +209,7 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       ],
       questions: [
         { id: 'rq54-1', question: 'What time is lunchtime?', options: ['12:15', '12:30', '11:45'], correctIndex: 0, explanationTr: '"quarter past twelve" = 12:15.' },
-        { id: 'rq54-2', question: 'When does Ela have dinner?', options: ['6:00', '7:00', '8:30'], correctIndex: 1, explanationTr: 'Akşam yemeğini 7:00’de yiyor.' },
+        { id: 'rq54-2', question: 'When does Sarah have dinner?', options: ['6:00', '7:00', '8:30'], correctIndex: 1, explanationTr: 'Akşam yemeğini 7:00’de yiyor.' },
       ],
     },
     writing: {
@@ -253,10 +253,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Geçmiş Olsun!',
         lines: [
-          { speaker: 'Mom', en: 'What is the matter with you, Mert?', tr: 'Neyin var Mert?' },
-          { speaker: 'Mert', en: 'I have a bad stomachache and I feel cold.', tr: 'Karnım çok ağrıyor ve üşüyorum.' },
+          { speaker: 'Mom', en: 'What is the matter with you, Tom?', tr: 'Neyin var Tom?' },
+          { speaker: 'Tom', en: 'I have a bad stomachache and I feel cold.', tr: 'Karnım çok ağrıyor ve üşüyorum.' },
           { speaker: 'Mom', en: 'You shouldn’t eat junk food. You should have mint and lemon tea.', tr: 'Abur cubur yememelisin. Nane limon çayı içmelisin.' },
-          { speaker: 'Mert', en: 'Okay, Mom. Thanks!', tr: 'Tamam anne. Teşekkürler!' },
+          { speaker: 'Tom', en: 'Okay, Mom. Thanks!', tr: 'Tamam anne. Teşekkürler!' },
         ],
       },
     },
@@ -340,7 +340,7 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
     },
     quiz: [
       { id: 'q55-1', question: 'A: I have a terrible backache.\nB: You _____ carry heavy things.', options: ['should', "shouldn't", 'can', 'like'], correctIndex: 1, explanationTr: 'Sırtı ağrıyan biri ağır kaldırmamalıdır ("shouldn’t").' },
-      { id: 'q55-2', question: 'Ali has a runny nose. He needs some _____.', options: ['tissues', 'plasters', 'candies', 'books'], correctIndex: 0, explanationTr: 'Burun akıntısında mendil ("tissues") gerekir.' },
+      { id: 'q55-2', question: 'Sam has a runny nose. He needs some _____.', options: ['tissues', 'plasters', 'candies', 'books'], correctIndex: 0, explanationTr: 'Burun akıntısında mendil ("tissues") gerekir.' },
       { id: 'q55-3', question: 'A: I have the flu.\nB: Oh, I’m sorry! _____.', options: ['Get well soon!', 'Happy birthday!', 'See you in class.', 'Yummy!'], correctIndex: 0, explanationTr: 'Hasta birine "Get well soon!" denir.' },
       { id: 'q55-4', question: 'You should brush your teeth to avoid a _____.', options: ['fever', 'toothache', 'cough', 'cut'], correctIndex: 1, explanationTr: 'Diş ağrısını ("toothache") önlemek için dişler fırçalanır.' },
     ],
@@ -364,10 +364,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sinema Planı',
         lines: [
-          { speaker: 'Elif', en: 'What is on at the cinema tonight?', tr: 'Bu gece sinemada ne var?' },
-          { speaker: 'Bora', en: 'A new sci-fi movie! Let’s watch it.', tr: 'Yeni bir bilim kurgu filmi! Hadi izleyelim.' },
-          { speaker: 'Elif', en: 'What is it about?', tr: 'Konusu ne?' },
-          { speaker: 'Bora', en: 'It is about brave astronauts saving Earth. It sounds exciting!', tr: 'Dünyayı kurtaran cesur astronotlar hakkında. Heyecanlı görünüyor!' },
+          { speaker: 'Lucy', en: 'What is on at the cinema tonight?', tr: 'Bu gece sinemada ne var?' },
+          { speaker: 'Jack', en: 'A new sci-fi movie! Let’s watch it.', tr: 'Yeni bir bilim kurgu filmi! Hadi izleyelim.' },
+          { speaker: 'Lucy', en: 'What is it about?', tr: 'Konusu ne?' },
+          { speaker: 'Jack', en: 'It is about brave astronauts saving Earth. It sounds exciting!', tr: 'Dünyayı kurtaran cesur astronotlar hakkında. Heyecanlı görünüyor!' },
         ],
       },
     },
@@ -475,9 +475,9 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Doğum Günü Hazırlığı',
         lines: [
-          { speaker: 'Deniz', en: 'Mom, can I throw a birthday party on Saturday?', tr: 'Anne cumartesi doğum günü partisi verebilir miyim?' },
+          { speaker: 'Sam', en: 'Mom, can I throw a birthday party on Saturday?', tr: 'Anne cumartesi doğum günü partisi verebilir miyim?' },
           { speaker: 'Mom', en: 'Sure! First, we should make a to-do list.', tr: 'Tabii! Önce bir yapılacaklar listesi yapmalıyız.' },
-          { speaker: 'Deniz', en: 'I will buy balloons, party hats, and invitations!', tr: 'Balon, parti şapkası ve davetiyeler alacağım!' },
+          { speaker: 'Sam', en: 'I will buy balloons, party hats, and invitations!', tr: 'Balon, parti şapkası ve davetiyeler alacağım!' },
         ],
       },
     },
@@ -586,10 +586,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Hafta Sonu Sporu',
         lines: [
-          { speaker: 'Arda', en: 'Let’s go cycling tomorrow morning!', tr: 'Hadi yarın sabah bisiklet sürmeye gidelim!' },
-          { speaker: 'Selin', en: 'I’d love to, but my bike is broken.', tr: 'Çok isterdim ama bisikletim bozuk.' },
-          { speaker: 'Arda', en: 'Then how about playing badminton?', tr: 'O zaman badminton oynamaya ne dersin?' },
-          { speaker: 'Selin', en: 'Awesome! See you at 10 a.m.', tr: 'Harika! Saat 10’da görüşürüz.' },
+          { speaker: 'Leo', en: 'Let’s go cycling tomorrow morning!', tr: 'Hadi yarın sabah bisiklet sürmeye gidelim!' },
+          { speaker: 'Lily', en: 'I’d love to, but my bike is broken.', tr: 'Çok isterdim ama bisikletim bozuk.' },
+          { speaker: 'Leo', en: 'Then how about playing badminton?', tr: 'O zaman badminton oynamaya ne dersin?' },
+          { speaker: 'Lily', en: 'Awesome! See you at 10 a.m.', tr: 'Harika! Saat 10’da görüşürüz.' },
         ],
       },
     },
@@ -622,10 +622,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Spor Hafta Sonu',
       contextTr: 'Arkadaşların hangi sporu seçtiğini dinle.',
-      script: 'Hi Ela! Would you like to go weightlifting with me? Ela says, "No, thanks. It is too hard for me." What about cycling or jogging in the park? "Jogging sounds great! Let’s wear our sneakers and meet at 9 a.m.!"',
-      scriptTr: 'Selam Ela! Benimle halter çalışmak ister misin? Ela "Hayır sağ ol, benim için çok zor." diyor. Parkta bisiklet sürmeye veya tempolu koşuya ne dersin? "Tempolu koşu harika fikir! Spor ayakkabılarımızı giyip sabah 9’da buluşalım!"',
+      script: 'Hi Sarah! Would you like to go weightlifting with me? Sarah says, "No, thanks. It is too hard for me." What about cycling or jogging in the park? "Jogging sounds great! Let’s wear our sneakers and meet at 9 a.m.!"',
+      scriptTr: 'Selam Sarah! Benimle halter çalışmak ister misin? Sarah "Hayır sağ ol, benim için çok zor." diyor. Parkta bisiklet sürmeye veya tempolu koşuya ne dersin? "Tempolu koşu harika fikir! Spor ayakkabılarımızı giyip sabah 9’da buluşalım!"',
       questions: [
-        { id: 'lq58-1', question: 'Why does Ela refuse weightlifting?', options: ['It is too hard', 'It is rainy', 'She is sleeping'], correctIndex: 0, explanationTr: 'Onun için çok zor olduğu için reddediyor.' },
+        { id: 'lq58-1', question: 'Why does Sarah refuse weightlifting?', options: ['It is too hard', 'It is rainy', 'She is sleeping'], correctIndex: 0, explanationTr: 'Onun için çok zor olduğu için reddediyor.' },
         { id: 'lq58-2', question: 'Which sport do they agree to do?', options: ['Cycling', 'Jogging', 'Hiking'], correctIndex: 1, explanationTr: 'Tempolu koşu ("jogging") konusunda anlaşıyorlar.' },
       ],
       orderTask: {
@@ -704,9 +704,9 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
         title: 'Barınakta Gönüllüler',
         lines: [
           { speaker: 'Maya', en: 'Look! What is the vet doing?', tr: 'Bak! Veteriner ne yapıyor?' },
-          { speaker: 'Ali', en: 'He is examining a cute puppy.', tr: 'Sevimli bir yavru köpeği muayene ediyor.' },
+          { speaker: 'Sam', en: 'He is examining a cute puppy.', tr: 'Sevimli bir yavru köpeği muayene ediyor.' },
           { speaker: 'Maya', en: 'Can I adopt that white kitten?', tr: 'Şu beyaz yavru kediyi sahiplenebilir miyim?' },
-          { speaker: 'Ali', en: 'Ask the shelter keeper first!', tr: 'Önce barınak görevlisine sor!' },
+          { speaker: 'Sam', en: 'Ask the shelter keeper first!', tr: 'Önce barınak görevlisine sor!' },
         ],
       },
     },
@@ -764,7 +764,7 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       levelLabel: 'A1',
       paragraphs: [
         'Every Saturday, students from our school volunteer at the city animal shelter. There are dogs, cats, rabbits, and even injured birds there.',
-        'Right now, Deniz is brushing a friendly puppy, and Mert is giving fresh water to the kittens.',
+        'Right now, Sam is brushing a friendly puppy, and Tom is giving fresh water to the kittens.',
         'Remember: "Adopt, don’t shop!" Every animal deserves a loving home.',
       ],
       glossary: [
@@ -774,7 +774,7 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
         { word: 'deserves', tr: 'hak eder' },
       ],
       questions: [
-        { id: 'rq59-1', question: 'What is Mert doing right now?', options: ['Giving fresh water', 'Brushing a puppy', 'Cleaning cages'], correctIndex: 0, explanationTr: 'Mert yavru kedilere taze su veriyor.' },
+        { id: 'rq59-1', question: 'What is Tom doing right now?', options: ['Giving fresh water', 'Brushing a puppy', 'Cleaning cages'], correctIndex: 0, explanationTr: 'Tom yavru kedilere taze su veriyor.' },
         { id: 'rq59-2', question: 'What is the message at the end?', options: ['Adopt, don’t shop', 'Run fast', 'Stay indoors'], correctIndex: 0, explanationTr: '"Satın alma, sahiplen!" mesajı veriliyor.' },
       ],
     },
@@ -814,10 +814,10 @@ export const GRADE_5_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: '23 Nisan Hazırlığı',
         lines: [
-          { speaker: 'Zeynep', en: 'How do you celebrate Children’s Day?', tr: 'Çocuk Bayramını nasıl kutlarsınız?' },
-          { speaker: 'Can', en: 'We decorate schools with flags and perform folk dances!', tr: 'Okulları bayraklarla süsler ve halk dansları sergileriz!' },
-          { speaker: 'Zeynep', en: 'How many students are in the stadium?', tr: 'Stadyumda kaç öğrenci var?' },
-          { speaker: 'Can', en: 'About five hundred and fifty students!', tr: 'Yaklaşık beş yüz elli öğrenci!' },
+          { speaker: 'Mia', en: 'How do you celebrate Children’s Day?', tr: 'Çocuk Bayramını nasıl kutlarsınız?' },
+          { speaker: 'Ben', en: 'We decorate schools with flags and perform folk dances!', tr: 'Okulları bayraklarla süsler ve halk dansları sergileriz!' },
+          { speaker: 'Mia', en: 'How many students are in the stadium?', tr: 'Stadyumda kaç öğrenci var?' },
+          { speaker: 'Ben', en: 'About five hundred and fifty students!', tr: 'Yaklaşık beş yüz elli öğrenci!' },
         ],
       },
     },

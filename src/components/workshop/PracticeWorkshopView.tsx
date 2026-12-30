@@ -70,7 +70,6 @@ export function PracticeWorkshopView({
   const [playbackRate, setPlaybackRate] = useState<number>(LISTENING_NORMAL_RATE);
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
-  const [audioError, setAudioError] = useState<string | null>(null);
 
   // Per-tab interactive states (keyed by unitId + questionId)
   const [vocabFilter, setVocabFilter] = useState('');
@@ -110,7 +109,6 @@ export function PracticeWorkshopView({
   }, []);
 
   const handlePlayAudio = (key: string, text: string) => {
-    setAudioError(null);
     if (speakingKey === key) {
       stopSpeaking();
       setSpeakingKey(null);
@@ -134,11 +132,6 @@ export function PracticeWorkshopView({
         onLoadingChange: (isLoading) => {
           setLoadingKey(isLoading ? key : null);
         },
-        onError: (msg) => {
-          setAudioError(msg);
-          setSpeakingKey(null);
-          setLoadingKey(null);
-        },
       }
     );
   };
@@ -152,7 +145,6 @@ export function PracticeWorkshopView({
     stopSpeaking();
     setSpeakingKey(null);
     setLoadingKey(null);
-    setAudioError(null);
     setSelectedGrade(grade);
     setSelectedUnitNumber(1);
     setActiveTab('vocabulary');
@@ -164,7 +156,6 @@ export function PracticeWorkshopView({
     stopSpeaking();
     setSpeakingKey(null);
     setLoadingKey(null);
-    setAudioError(null);
     setSelectedUnitNumber(unitNumber);
     setVocabFilter('');
     setShowReadingTr(false);
@@ -174,7 +165,6 @@ export function PracticeWorkshopView({
     stopSpeaking();
     setSpeakingKey(null);
     setLoadingKey(null);
-    setAudioError(null);
     setActiveTab(tabId);
   };
 
@@ -554,12 +544,6 @@ export function PracticeWorkshopView({
                 );
               })}
             </div>
-
-            {audioError && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700">
-                {audioError}
-              </div>
-            )}
           </div>
 
           {/* Active Tab Body */}

@@ -223,12 +223,12 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "My Picture Box",
-      "textEn": "Hello! I am Can. Look at my picture box! Here is a yellow taxi and a fast train. There is an ambulance and a kind doctor. I also have a funny kangaroo and a black and white zebra. English words are easy!",
-      "textTr": "Merhaba! Ben Can. Resim kutuma bak! İşte sarı bir taksi ve hızlı bir tren. Bir ambulans ve nazik bir doktor var. Ayrıca komik bir kangurum ve siyah beyaz bir zebram var. İngilizce kelimeler çok kolay!",
+      "textEn": "Hello! I am Ben. Look at my picture box! Here is a yellow taxi and a fast train. There is an ambulance and a kind doctor. I also have a funny kangaroo and a black and white zebra. English words are easy!",
+      "textTr": "Merhaba! Ben Ben. Resim kutuma bak! İşte sarı bir taksi ve hızlı bir tren. Bir ambulans ve nazik bir doktor var. Ayrıca komik bir kangurum ve siyah beyaz bir zebram var. İngilizce kelimeler çok kolay!",
       "questions": [
         {
           "id": "w21-r1",
-          "statementEn": "Can has a red taxi.",
+          "statementEn": "Ben has a red taxi.",
           "isTrue": false,
           "explanationTr": "Yanlış! Metinde taksinin sarı (\"yellow taxi\") olduğu söyleniyor."
         },
@@ -405,7 +405,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "Bu bir ambulans mı?",
         "options": [
           "Yes, it is.",
-          "My name is Ali.",
+          "My name is Sam.",
           "Ten balloons."
         ],
         "correctIndex": 0,
@@ -448,14 +448,14 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       {
         "en": "hello",
         "tr": "merhaba",
-        "exampleEn": "Hello, Ela!",
-        "exampleTr": "Merhaba Ela!"
+        "exampleEn": "Hello, Sarah!",
+        "exampleTr": "Merhaba Sarah!"
       },
       {
         "en": "hi",
         "tr": "selam",
-        "exampleEn": "Hi! I am Mert.",
-        "exampleTr": "Selam! Ben Mert."
+        "exampleEn": "Hi! I am Tom.",
+        "exampleTr": "Selam! Ben Tom."
       },
       {
         "en": "good morning",
@@ -538,8 +538,8 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       {
         "en": "my name is",
         "tr": "benim adım ...",
-        "exampleEn": "My name is Defne.",
-        "exampleTr": "Benim adım Defne."
+        "exampleEn": "My name is Emma.",
+        "exampleTr": "Benim adım Emma."
       },
       {
         "en": "nice to meet you",
@@ -635,20 +635,20 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "New Friends at School",
-      "textEn": "Good morning! My name is Efe. I am a student. Today I meet a new friend in class. \"Hello! What is your name?\" I ask. \"Hi! My name is Ada. How are you?\" says Ada. \"I am great, thanks! Nice to meet you!\" I say.",
-      "textTr": "Günaydın! Benim adım Efe. Ben bir öğrenciyim. Bugün sınıfta yeni bir arkadaşla tanışıyorum. \"Merhaba! Adın ne?\" diye soruyorum. \"Selam! Benim adım Ada. Nasılsın?\" diyor Ada. \"Harikayım, teşekkürler! Tanıştığımıza memnun oldum!\" diyorum.",
+      "textEn": "Good morning! My name is Ben. I am a student. Today I meet a new friend in class. \"Hello! What is your name?\" I ask. \"Hi! My name is Anna. How are you?\" says Anna. \"I am great, thanks! Nice to meet you!\" I say.",
+      "textTr": "Günaydın! Benim adım Ben. Ben bir öğrenciyim. Bugün sınıfta yeni bir arkadaşla tanışıyorum. \"Merhaba! Adın ne?\" diye soruyorum. \"Selam! Benim adım Anna. Nasılsın?\" diyor Anna. \"Harikayım, teşekkürler! Tanıştığımıza memnun oldum!\" diyorum.",
       "questions": [
         {
           "id": "w22-r1",
-          "statementEn": "Efe is a teacher.",
+          "statementEn": "Ben is a teacher.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Efe kendisini öğrenci (\"I am a student\") olarak tanıtıyor."
+          "explanationTr": "Yanlış! Ben kendisini öğrenci (\"I am a student\") olarak tanıtıyor."
         },
         {
           "id": "w22-r2",
-          "statementEn": "The new friend’s name is Ada.",
+          "statementEn": "The new friend’s name is Anna.",
           "isTrue": true,
-          "explanationTr": "Doğru! Yeni arkadaşı \"My name is Ada\" diyor."
+          "explanationTr": "Doğru! Yeni arkadaşı \"My name is Anna\" diyor."
         },
         {
           "id": "w22-r3",
@@ -658,9 +658,9 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         },
         {
           "id": "w22-r4",
-          "statementEn": "Efe feels great today.",
+          "statementEn": "Ben feels great today.",
           "isTrue": true,
-          "explanationTr": "Doğru! Efe \"I am great, thanks!\" diye cevap veriyor."
+          "explanationTr": "Doğru! Ben \"I am great, thanks!\" diye cevap veriyor."
         }
       ]
     },
@@ -680,16 +680,16 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       },
       {
         "id": "w22-w2",
-        "promptTr": "Benim adım Ali.",
-        "answerEn": "My name is Ali.",
+        "promptTr": "Benim adım Sam.",
+        "answerEn": "My name is Sam.",
         "words": [
-          "Ali.",
+          "Sam.",
           "name",
           "is",
           "My"
         ],
-        "explanationTr": "Doğru cümle: \"My name is Ali.\"",
-        "promptEn": "Your name is Ali."
+        "explanationTr": "Doğru cümle: \"My name is Sam.\"",
+        "promptEn": "Your name is Sam."
       },
       {
         "id": "w22-w3",
@@ -774,14 +774,14 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       {
         "id": "w22-g4",
         "before": "My",
-        "after": "is Zeynep.",
+        "after": "is Mia.",
         "options": [
           "name",
           "friend",
           "good"
         ],
         "answer": "name",
-        "translationTr": "Benim adım Zeynep.",
+        "translationTr": "Benim adım Mia.",
         "explanationTr": "İsim söylerken \"My name is...\" kalıbı kullanılır."
       },
       {
@@ -804,7 +804,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptEn": "What is your name?",
         "speakerPromptTr": "Senin adın ne?",
         "options": [
-          "My name is Emir.",
+          "My name is Tom.",
           "I am fine.",
           "Good morning!"
         ],
@@ -818,7 +818,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "options": [
           "I am great, thanks!",
           "It is a book.",
-          "My name is Ece."
+          "My name is Kate."
         ],
         "correctIndex": 0,
         "explanationTr": "\"How are you?\" sorusuna \"I am fine / great, thanks!\" denir."
@@ -1083,8 +1083,8 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Art Lesson in Class",
-      "textEn": "Hello! Today we are in our classroom. Our teacher says, \"Sit down, please! Open your school bags and take your pencil, ruler, and paper.\" I draw a big flower and color it yellow. My friend Pelin cuts a paper star. Then we clean our desks.",
-      "textTr": "Merhaba! Bugün sınıfımızdayız. Öğretmenimiz \"Lütfen oturun! Okul çantalarınızı açın ve kaleminizi, cetvelinizi ve kağıdınızı alın\" diyor. Ben büyük bir çiçek çiziyorum ve sarıya boyuyorum. Arkadaşım Pelin kağıttan bir yıldız kesiyor. Sonra sıralarımızı temizliyoruz.",
+      "textEn": "Hello! Today we are in our classroom. Our teacher says, \"Sit down, please! Open your school bags and take your pencil, ruler, and paper.\" I draw a big flower and color it yellow. My friend Kate cuts a paper star. Then we clean our desks.",
+      "textTr": "Merhaba! Bugün sınıfımızdayız. Öğretmenimiz \"Lütfen oturun! Okul çantalarınızı açın ve kaleminizi, cetvelinizi ve kağıdınızı alın\" diyor. Ben büyük bir çiçek çiziyorum ve sarıya boyuyorum. Arkadaşım Kate kağıttan bir yıldız kesiyor. Sonra sıralarımızı temizliyoruz.",
       "questions": [
         {
           "id": "w23-r1",
@@ -1100,9 +1100,9 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         },
         {
           "id": "w23-r3",
-          "statementEn": "Pelin draws a red flower.",
+          "statementEn": "Kate draws a red flower.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Pelin kağıttan yıldız kesiyor, anlatıcı sarı çiçek çiziyor."
+          "explanationTr": "Yanlış! Kate kağıttan yıldız kesiyor, anlatıcı sarı çiçek çiziyor."
         },
         {
           "id": "w23-r4",
@@ -1135,7 +1135,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
           "Close",
           "the"
         ],
-        "explanationTr": "Emir cümlesi fiille başlar: \"Close the door.\"",
+        "explanationTr": "Tom cümlesi fiille başlar: \"Close the door.\"",
         "promptEn": "Say: close door."
       },
       {
@@ -1286,7 +1286,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "Okul çantanda ne var?",
         "options": [
           "Two books and a pencil.",
-          "My name is Ali.",
+          "My name is Sam.",
           "Close the window."
         ],
         "correctIndex": 0,
@@ -1377,8 +1377,8 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       {
         "en": "how old are you",
         "tr": "kaç yaşındasın?",
-        "exampleEn": "How old are you, Can?",
-        "exampleTr": "Kaç yaşındasın Can?"
+        "exampleEn": "How old are you, Ben?",
+        "exampleTr": "Kaç yaşındasın Ben?"
       },
       {
         "en": "years old",
@@ -1491,15 +1491,15 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       }
     ],
     "reading": {
-      "title": "Ece’s Birthday Party",
-      "textEn": "Today is Ece’s birthday! She is eight years old now. Look at the big cake: there are eight candles on it! Four girls and three boys are at the party. They count ten balloons together: one, two, three, four, five, six, seven, eight, nine, ten!",
-      "textTr": "Bugün Ece’nin doğum günü! O artık sekiz yaşında. Büyük pastaya bak: üzerinde sekiz mum var! Partide dört kız ve üç erkek çocuk var. Birlikte on balonu sayıyorlar: bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on!",
+      "title": "Kate’s Birthday Party",
+      "textEn": "Today is Kate’s birthday! She is eight years old now. Look at the big cake: there are eight candles on it! Four girls and three boys are at the party. They count ten balloons together: one, two, three, four, five, six, seven, eight, nine, ten!",
+      "textTr": "Bugün Kate’in doğum günü! O artık sekiz yaşında. Büyük pastaya bak: üzerinde sekiz mum var! Partide dört kız ve üç erkek çocuk var. Birlikte on balonu sayıyorlar: bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on!",
       "questions": [
         {
           "id": "w24-r1",
-          "statementEn": "Ece is nine years old today.",
+          "statementEn": "Kate is nine years old today.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Ece sekiz (\"eight\") yaşında."
+          "explanationTr": "Yanlış! Kate sekiz (\"eight\") yaşında."
         },
         {
           "id": "w24-r2",
@@ -1662,7 +1662,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "Kaç yaşındasın?",
         "options": [
           "I am eight years old.",
-          "My name is Ece.",
+          "My name is Kate.",
           "It is a ruler."
         ],
         "correctIndex": 0,
@@ -1682,8 +1682,8 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
       },
       {
         "id": "w24-s3",
-        "speakerPromptEn": "Happy birthday, Mert!",
-        "speakerPromptTr": "Doğum günün kutlu olsun Mert!",
+        "speakerPromptEn": "Happy birthday, Tom!",
+        "speakerPromptTr": "Doğum günün kutlu olsun Tom!",
         "options": [
           "Thank you so much!",
           "Sit down, please.",
@@ -1892,8 +1892,8 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Colors of the Rainbow",
-      "textEn": "Look outside! After the rain, there is a big rainbow in the blue sky. It has red, orange, yellow, green, blue, and purple! My friend Arda says, \"I like green and blue.\" My favorite color is pink, and I don’t like gray.",
-      "textTr": "Dışarı bak! Yağmurdan sonra mavi gökyüzünde büyük bir gökkuşağı var. Kırmızı, turuncu, sarı, yeşil, mavi ve mor renkleri var! Arkadaşım Arda \"Yeşil ve maviyi severim\" diyor. Benim en sevdiğim renk pembe ve griyi sevmem.",
+      "textEn": "Look outside! After the rain, there is a big rainbow in the blue sky. It has red, orange, yellow, green, blue, and purple! My friend Leo says, \"I like green and blue.\" My favorite color is pink, and I don’t like gray.",
+      "textTr": "Dışarı bak! Yağmurdan sonra mavi gökyüzünde büyük bir gökkuşağı var. Kırmızı, turuncu, sarı, yeşil, mavi ve mor renkleri var! Arkadaşım Leo \"Yeşil ve maviyi severim\" diyor. Benim en sevdiğim renk pembe ve griyi sevmem.",
       "questions": [
         {
           "id": "w25-r1",
@@ -1903,9 +1903,9 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         },
         {
           "id": "w25-r2",
-          "statementEn": "Arda likes pink and gray.",
+          "statementEn": "Leo likes pink and gray.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Arda yeşil ve maviyi seviyor."
+          "explanationTr": "Yanlış! Leo yeşil ve maviyi seviyor."
         },
         {
           "id": "w25-r3",
@@ -2074,7 +2074,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "En sevdiğin renk nedir?",
         "options": [
           "I like green!",
-          "My name is Efe.",
+          "My name is Ben.",
           "Open the book."
         ],
         "correctIndex": 0,
@@ -2286,20 +2286,20 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Saturday at the Playground",
-      "textEn": "It is a sunny day! Ali and Selin are at the playground. \"Do you play football?\" asks Ali. \"No, I don’t. Let’s skip rope!\" says Selin. They skip rope and jump on the grass. Then they swing and slide. They run and laugh all afternoon!",
-      "textTr": "Güneşli bir gün! Ali ve Selin oyun parkında. \"Futbol oynar mısın?\" diye soruyor Ali. \"Hayır, oynamam. Hadi ip atlayalım!\" diyor Selin. Çimenlerde ip atlayıp zıplıyorlar. Sonra salıncakta sallanıp kaydıraktan kayıyorlar. Bütün öğleden sonra koşup gülüyorlar!",
+      "textEn": "It is a sunny day! Sam and Lily are at the playground. \"Do you play football?\" asks Sam. \"No, I don’t. Let’s skip rope!\" says Lily. They skip rope and jump on the grass. Then they swing and slide. They run and laugh all afternoon!",
+      "textTr": "Güneşli bir gün! Sam ve Lily oyun parkında. \"Futbol oynar mısın?\" diye soruyor Sam. \"Hayır, oynamam. Hadi ip atlayalım!\" diyor Lily. Çimenlerde ip atlayıp zıplıyorlar. Sonra salıncakta sallanıp kaydıraktan kayıyorlar. Bütün öğleden sonra koşup gülüyorlar!",
       "questions": [
         {
           "id": "w26-r1",
-          "statementEn": "Ali and Selin are in the classroom.",
+          "statementEn": "Sam and Lily are in the classroom.",
           "isTrue": false,
           "explanationTr": "Yanlış! Onlar oyun parkındalar (\"at the playground\")."
         },
         {
           "id": "w26-r2",
-          "statementEn": "Selin plays football with Ali.",
+          "statementEn": "Lily plays football with Sam.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Selin \"No, I don’t\" diyerek ip atlamayı öneriyor."
+          "explanationTr": "Yanlış! Lily \"No, I don’t\" diyerek ip atlamayı öneriyor."
         },
         {
           "id": "w26-r3",
@@ -2490,7 +2490,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "Hadi sallanalım!",
         "options": [
           "Okay, let’s go!",
-          "My name is Can.",
+          "My name is Ben.",
           "Open the book."
         ],
         "correctIndex": 0,
@@ -2894,7 +2894,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "Bana dizlerini göster!",
         "options": [
           "Here are my knees!",
-          "My name is Ali.",
+          "My name is Sam.",
           "I like bananas."
         ],
         "correctIndex": 0,
@@ -3282,7 +3282,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "Köpek sepetin içinde mi?",
         "options": [
           "No, it is on the sofa.",
-          "My name is Mert.",
+          "My name is Tom.",
           "Ten oranges."
         ],
         "correctIndex": 0,
@@ -3488,8 +3488,8 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "The Fruit Basket",
-      "textEn": "Look at Grandma’s big fruit basket! There are red apples, yellow bananas, and sweet strawberries. \"I like melons and peaches!\" says Kaan. His sister Ela says, \"I like grapes and cherries, but I don’t like lemons.\" Fresh fruits are yummy and healthy!",
-      "textTr": "Büyükannenin büyük meyve sepetine bak! Kırmızı elmalar, sarı muzlar ve tatlı çilekler var. \"Kavun ve şeftaliyi severim!\" diyor Kaan. Kız kardeşi Ela \"Üzüm ve kirazı severim ama limonu sevmem\" diyor. Taze meyveler nefis ve sağlıklıdır!",
+      "textEn": "Look at Grandma’s big fruit basket! There are red apples, yellow bananas, and sweet strawberries. \"I like melons and peaches!\" says Max. His sister Sarah says, \"I like grapes and cherries, but I don’t like lemons.\" Fresh fruits are yummy and healthy!",
+      "textTr": "Büyükannenin büyük meyve sepetine bak! Kırmızı elmalar, sarı muzlar ve tatlı çilekler var. \"Kavun ve şeftaliyi severim!\" diyor Max. Kız kardeşi Sarah \"Üzüm ve kirazı severim ama limonu sevmem\" diyor. Taze meyveler nefis ve sağlıklıdır!",
       "questions": [
         {
           "id": "w29-r1",
@@ -3499,15 +3499,15 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         },
         {
           "id": "w29-r2",
-          "statementEn": "Kaan likes lemons and grapefruits.",
+          "statementEn": "Max likes lemons and grapefruits.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Kaan kavun ve şeftaliyi (\"melons and peaches\") seviyor."
+          "explanationTr": "Yanlış! Max kavun ve şeftaliyi (\"melons and peaches\") seviyor."
         },
         {
           "id": "w29-r3",
-          "statementEn": "Ela doesn’t like lemons.",
+          "statementEn": "Sarah doesn’t like lemons.",
           "isTrue": true,
-          "explanationTr": "Doğru! Ela \"I don’t like lemons\" diyor."
+          "explanationTr": "Doğru! Sarah \"I don’t like lemons\" diyor."
         },
         {
           "id": "w29-r4",
@@ -3680,7 +3680,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         "speakerPromptTr": "En sevdiğin meyve nedir?",
         "options": [
           "I love watermelon!",
-          "My name is Ada.",
+          "My name is Anna.",
           "Turn right!"
         ],
         "correctIndex": 0,
@@ -3950,7 +3950,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
           "Elephants"
         ],
         "explanationTr": "Doğru sıra: \"Elephants can’t fly.\"",
-        "promptEn": "Can elephants fly?"
+        "promptEn": "Ben elephants fly?"
       },
       {
         "id": "w210-w3",
@@ -3975,7 +3975,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
           "Can",
           "a"
         ],
-        "explanationTr": "Soru kelimesi \"Can\" başta gelir.",
+        "explanationTr": "Soru kelimesi \"Ben\" başta gelir.",
         "promptEn": "Ask if monkeys climb."
       },
       {
@@ -4031,7 +4031,7 @@ export const WORKSHOP_GRADE_2: WorkshopUnitContent[] = [
         ],
         "answer": "Can",
         "translationTr": "Atlar hızlı koşabilir mi? — Evet, koşabilir.",
-        "explanationTr": "Yetenek sorusu \"Can\" ile sorulur."
+        "explanationTr": "Yetenek sorusu \"Ben\" ile sorulur."
       },
       {
         "id": "w210-g4",

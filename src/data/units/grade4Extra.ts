@@ -24,10 +24,10 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Favori Kahraman',
         lines: [
-          { speaker: 'Efe', en: 'Who is your favorite cartoon character?', tr: 'En sevdiğin çizgi film karakteri kim?' },
-          { speaker: 'Ada', en: 'I love Elsa! She can make ice.', tr: 'Elsa’yı severim! Buz yapabiliyor.' },
-          { speaker: 'Efe', en: 'Can she fly?', tr: 'Uçabilir mi?' },
-          { speaker: 'Ada', en: 'No, she can’t fly, but she can sing beautifully!', tr: 'Hayır uçamaz ama çok güzel şarkı söyleyebilir!' },
+          { speaker: 'Ben', en: 'Who is your favorite cartoon character?', tr: 'En sevdiğin çizgi film karakteri kim?' },
+          { speaker: 'Anna', en: 'I love Elsa! She can make ice.', tr: 'Elsa’yı severim! Buz yapabiliyor.' },
+          { speaker: 'Ben', en: 'Can she fly?', tr: 'Uçabilir mi?' },
+          { speaker: 'Anna', en: 'No, she can’t fly, but she can sing beautifully!', tr: 'Hayır uçamaz ama çok güzel şarkı söyleyebilir!' },
         ],
       },
     },
@@ -52,19 +52,19 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'm43-6', left: 'her', right: 'onun (kız)' },
     ],
     fillInBlanks: [
-      { id: 'fb43-1', before: 'That is Ela.', after: 'guitar is red.', answer: 'Her', options: ['His', 'Her', 'My'], translationTr: 'Şu Ela. Onun gitarı kırmızı.', explanationTr: 'Kızlar için "onun" = "Her".' },
-      { id: 'fb43-2', before: 'This is Mert.', after: 'bike is blue.', answer: 'His', options: ['His', 'Her', 'Our'], translationTr: 'Bu Mert. Onun bisikleti mavi.', explanationTr: 'Erkekler için "onun" = "His".' },
+      { id: 'fb43-1', before: 'That is Sarah.', after: 'guitar is red.', answer: 'Her', options: ['His', 'Her', 'My'], translationTr: 'Şu Sarah. Onun gitarı kırmızı.', explanationTr: 'Kızlar için "onun" = "Her".' },
+      { id: 'fb43-2', before: 'This is Tom.', after: 'bike is blue.', answer: 'His', options: ['His', 'Her', 'Our'], translationTr: 'Bu Tom. Onun bisikleti mavi.', explanationTr: 'Erkekler için "onun" = "His".' },
       { id: 'fb43-3', before: 'Superboy can', after: 'heavy cars.', answer: 'lift', options: ['lift', 'dive', 'take'], translationTr: 'Superboy ağır arabaları kaldırabilir.', explanationTr: '"lift" kaldırmak demektir.' },
       { id: 'fb43-4', before: 'Can you', after: 'pictures?', answer: 'take', options: ['take', 'play', 'drive'], translationTr: 'Fotoğraf çekebilir misin?', explanationTr: '"take pictures" fotoğraf çekmektir.' },
     ],
     listening: {
       title: 'Çizgi Film Kulübü',
       contextTr: 'İki kahramanın yapabildiklerini ve yapamadıklarını dinle.',
-      script: 'Today we talk about our favorite cartoon characters! Captain Star can fly, dive, and help people, but he can’t play the guitar. Mina the Explorer can ride a horse, take pictures, and catch balls, but she can’t lift cars.',
-      scriptTr: 'Bugün en sevdiğimiz çizgi film karakterlerini konuşuyoruz! Kaptan Yıldız uçabilir, dalabilir ve insanlara yardım edebilir ama gitar çalamaz. Kaşif Mina ata binebilir, fotoğraf çekebilir ve top yakalayabilir ama araba kaldıramaz.',
+      script: 'Today we talk about our favorite cartoon characters! Captain Star can fly, dive, and help people, but he can’t play the guitar. Mia the Explorer can ride a horse, take pictures, and catch balls, but she can’t lift cars.',
+      scriptTr: 'Bugün en sevdiğimiz çizgi film karakterlerini konuşuyoruz! Kaptan Yıldız uçabilir, dalabilir ve insanlara yardım edebilir ama gitar çalamaz. Kaşif Mia ata binebilir, fotoğraf çekebilir ve top yakalayabilir ama araba kaldıramaz.',
       questions: [
         { id: 'lq43-1', question: 'What can Captain Star NOT do?', options: ['Fly', 'Play the guitar', 'Dive'], correctIndex: 1, explanationTr: 'Gitar çalamıyor ("can’t play the guitar").' },
-        { id: 'lq43-2', question: 'Who can take pictures?', options: ['Captain Star', 'Mina the Explorer', 'Nobody'], correctIndex: 1, explanationTr: 'Kaşif Mina fotoğraf çekebiliyor.' },
+        { id: 'lq43-2', question: 'Who can take pictures?', options: ['Captain Star', 'Mia the Explorer', 'Nobody'], correctIndex: 1, explanationTr: 'Kaşif Mia fotoğraf çekebiliyor.' },
       ],
       orderTask: {
         id: 'lo43-1',
@@ -110,7 +110,7 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       ],
     },
     quiz: [
-      { id: 'q43-1', question: 'Look at Selin! _____ backpack is pink.', options: ['His', 'Her', 'He', 'She'], correctIndex: 1, explanationTr: 'Selin kız olduğu için "Her" kullanılır.' },
+      { id: 'q43-1', question: 'Look at Lily! _____ backpack is pink.', options: ['His', 'Her', 'He', 'She'], correctIndex: 1, explanationTr: 'Lily kız olduğu için "Her" kullanılır.' },
       { id: 'q43-2', question: 'My hero can _____ heavy stones.', options: ['lift', 'dive', 'sing', 'speak'], correctIndex: 0, explanationTr: '"lift" kaldırmak demektir.' },
       { id: 'q43-3', question: 'A: Can Tom drive a car?\nB: No, _____.', options: ['he can', "he can't", "she can't", 'I can'], correctIndex: 1, explanationTr: 'Tom erkek olduğundan "No, he can’t." doğrudur.' },
       { id: 'q43-4', question: 'Hangisi "yakalamak" anlamına gelir?', options: ['carry', 'dive', 'catch', 'help'], correctIndex: 2, explanationTr: '"catch" yakalamaktır.' },
@@ -140,10 +140,10 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Hafta Sonu Hobileri',
         lines: [
-          { speaker: 'Beren', en: 'What do you like doing in your free time?', tr: 'Boş zamanında ne yapmayı seversin?' },
-          { speaker: 'Tuna', en: 'I like playing chess and flying a kite!', tr: 'Satranç oynamayı ve uçurtma uçurmayı severim!' },
-          { speaker: 'Beren', en: 'Pardon me? Say that again, please.', tr: 'Pardon? Tekrar söyler misin lütfen.' },
-          { speaker: 'Tuna', en: 'Playing chess and flying a kite!', tr: 'Satranç oynamak ve uçurtma uçurmak!' },
+          { speaker: 'Mia', en: 'What do you like doing in your free time?', tr: 'Boş zamanında ne yapmayı seversin?' },
+          { speaker: 'Jack', en: 'I like playing chess and flying a kite!', tr: 'Satranç oynamayı ve uçurtma uçurmayı severim!' },
+          { speaker: 'Mia', en: 'Pardon me? Say that again, please.', tr: 'Pardon? Tekrar söyler misin lütfen.' },
+          { speaker: 'Jack', en: 'Playing chess and flying a kite!', tr: 'Satranç oynamak ve uçurtma uçurmak!' },
         ],
       },
     },
@@ -176,11 +176,11 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Boş Zamanlarımız',
       contextTr: 'Çocukların hafta sonu hobilerini dinle.',
-      script: 'What a nice weekend! Mert likes playing table tennis and skating in the park. Ela loves reading comics and planting flowers. I dislike watching TV all day, so I prefer riding my scooter!',
-      scriptTr: 'Ne güzel bir hafta sonu! Mert parkta masa tenisi oynamayı ve paten kaymayı seviyor. Ela çizgi roman okumayı ve çiçek dikmeyi seviyor. Bütün gün TV izlemeyi sevmiyorum, bu yüzden scooter sürmeyi tercih ediyorum!',
+      script: 'What a nice weekend! Tom likes playing table tennis and skating in the park. Sarah loves reading comics and planting flowers. I dislike watching TV all day, so I prefer riding my scooter!',
+      scriptTr: 'Ne güzel bir hafta sonu! Tom parkta masa tenisi oynamayı ve paten kaymayı seviyor. Sarah çizgi roman okumayı ve çiçek dikmeyi seviyor. Bütün gün TV izlemeyi sevmiyorum, bu yüzden scooter sürmeyi tercih ediyorum!',
       questions: [
-        { id: 'lq44-1', question: 'What does Ela love?', options: ['Skating', 'Reading comics and planting flowers', 'Watching TV'], correctIndex: 1, explanationTr: 'Ela çizgi roman okuyup çiçek dikmeyi seviyor.' },
-        { id: 'lq44-2', question: 'What does Mert like doing in the park?', options: ['Table tennis and skating', 'Swimming', 'Coloring books'], correctIndex: 0, explanationTr: 'Masa tenisi ve paten kaymayı seviyor.' },
+        { id: 'lq44-1', question: 'What does Sarah love?', options: ['Skating', 'Reading comics and planting flowers', 'Watching TV'], correctIndex: 1, explanationTr: 'Sarah çizgi roman okuyup çiçek dikmeyi seviyor.' },
+        { id: 'lq44-2', question: 'What does Tom like doing in the park?', options: ['Table tennis and skating', 'Swimming', 'Coloring books'], correctIndex: 0, explanationTr: 'Masa tenisi ve paten kaymayı seviyor.' },
       ],
       orderTask: {
         id: 'lo44-1',
@@ -252,10 +252,10 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sabah Rutinim',
         lines: [
-          { speaker: 'Kaan', en: 'What time do you wake up?', tr: 'Saat kaçta uyanırsın?' },
-          { speaker: 'Zeynep', en: 'I wake up at seven o’clock, then I wash my face and brush my teeth.', tr: 'Saat yedide uyanırım, sonra yüzümü yıkayıp dişlerimi fırçalarım.' },
-          { speaker: 'Kaan', en: 'What do you do in the afternoon?', tr: 'Öğleden sonra ne yaparsın?' },
-          { speaker: 'Zeynep', en: 'I do my homework and meet my friends!', tr: 'Ödevimi yapar ve arkadaşlarımla buluşurum!' },
+          { speaker: 'Max', en: 'What time do you wake up?', tr: 'Saat kaçta uyanırsın?' },
+          { speaker: 'Mia', en: 'I wake up at seven o’clock, then I wash my face and brush my teeth.', tr: 'Saat yedide uyanırım, sonra yüzümü yıkayıp dişlerimi fırçalarım.' },
+          { speaker: 'Max', en: 'What do you do in the afternoon?', tr: 'Öğleden sonra ne yaparsın?' },
+          { speaker: 'Mia', en: 'I do my homework and meet my friends!', tr: 'Ödevimi yapar ve arkadaşlarımla buluşurum!' },
         ],
       },
     },
@@ -286,12 +286,12 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'fb45-4', before: 'I', after: 'my teeth after breakfast.', answer: 'brush', options: ['brush', 'wash', 'wake'], translationTr: 'Kahvaltıdan sonra dişlerimi fırçalarım.', explanationTr: '"brush my teeth" diş fırçalamaktır.' },
     ],
     listening: {
-      title: 'Tuna’nın Günü',
-      contextTr: 'Tuna’nın günlük saatlerini dinle.',
-      script: 'Hi! I am Tuna. I wake up at seven o’clock. I have breakfast at half past seven and get on the bus at eight. In the afternoon, I do my homework at four o’clock. At night, I go to bed at half past nine.',
-      scriptTr: 'Selam! Ben Tuna. Saat yedide uyanırım. Yedi buçukta kahvaltı yapar ve sekizde otobüse binerim. Öğleden sonra dörtte ödevimi yaparım. Gece dokuz buçukta yatarım.',
+      title: 'Jack’in Günü',
+      contextTr: 'Jack’in günlük saatlerini dinle.',
+      script: 'Hi! I am Jack. I wake up at seven o’clock. I have breakfast at half past seven and get on the bus at eight. In the afternoon, I do my homework at four o’clock. At night, I go to bed at half past nine.',
+      scriptTr: 'Selam! Ben Jack. Saat yedide uyanırım. Yedi buçukta kahvaltı yapar ve sekizde otobüse binerim. Öğleden sonra dörtte ödevimi yaparım. Gece dokuz buçukta yatarım.',
       questions: [
-        { id: 'lq45-1', question: 'What time does Tuna do his homework?', options: ['03:00', '04:00', '08:00'], correctIndex: 1, explanationTr: 'Saat dörtte ("at four o’clock") ödev yapıyor.' },
+        { id: 'lq45-1', question: 'What time does Jack do his homework?', options: ['03:00', '04:00', '08:00'], correctIndex: 1, explanationTr: 'Saat dörtte ("at four o’clock") ödev yapıyor.' },
         { id: 'lq45-2', question: 'When does he wake up?', options: ['07:00', '07:30', '09:30'], correctIndex: 0, explanationTr: 'Saat yedide uyanıyor.' },
       ],
       orderTask: {
@@ -363,10 +363,10 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Renk Karıştırma Deneyi',
         lines: [
-          { speaker: 'Teacher', en: 'Where is the cup, Ali?', tr: 'Bardak nerede Ali?' },
-          { speaker: 'Ali', en: 'It is near the bottle, in front of the scissors.', tr: 'Şişenin yanında, makasın önünde.' },
+          { speaker: 'Teacher', en: 'Where is the cup, Sam?', tr: 'Bardak nerede Sam?' },
+          { speaker: 'Sam', en: 'It is near the bottle, in front of the scissors.', tr: 'Şişenin yanında, makasın önünde.' },
           { speaker: 'Teacher', en: 'Great! Now pour some blue water and mix it with yellow.', tr: 'Harika! Şimdi biraz mavi su dök ve sarıyla karıştır.' },
-          { speaker: 'Ali', en: 'Wow! It turns green!', tr: 'Vay! Yeşile döndü!' },
+          { speaker: 'Sam', en: 'Wow! It turns green!', tr: 'Vay! Yeşile döndü!' },
         ],
       },
     },
@@ -475,9 +475,9 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
         title: 'Büyüyünce Ne Olacaksın?',
         lines: [
           { speaker: 'Maya', en: 'What is your father’s job?', tr: 'Babanın mesleği ne?' },
-          { speaker: 'Ege', en: 'He is a pilot. He flies planes!', tr: 'O bir pilot. Uçak uçurur!' },
+          { speaker: 'Max', en: 'He is a pilot. He flies planes!', tr: 'O bir pilot. Uçak uçurur!' },
           { speaker: 'Maya', en: 'Cool! I want to be a vet.', tr: 'Harika! Ben veteriner olmak istiyorum.' },
-          { speaker: 'Ege', en: 'That is great! You love helping animals.', tr: 'Bu harika! Hayvanlara yardım etmeyi seviyorsun.' },
+          { speaker: 'Max', en: 'That is great! You love helping animals.', tr: 'Bu harika! Hayvanlara yardım etmeyi seviyorsun.' },
         ],
       },
     },
@@ -585,9 +585,9 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Dışarı Çıkarken',
         lines: [
-          { speaker: 'Deniz', en: 'Mom, it is snowy today. What should I wear?', tr: 'Anne bugün karlı. Ne giymeliyim?' },
+          { speaker: 'Sam', en: 'Mom, it is snowy today. What should I wear?', tr: 'Anne bugün karlı. Ne giymeliyim?' },
           { speaker: 'Mom', en: 'Put on your coat, scarf, gloves, and boots!', tr: 'Montunu, atkını, eldivenlerini ve botlarını giy!' },
-          { speaker: 'Deniz', en: 'Can I borrow your sunglasses for the snow?', tr: 'Kar için güneş gözlüğünü ödünç alabilir miyim?' },
+          { speaker: 'Sam', en: 'Can I borrow your sunglasses for the snow?', tr: 'Kar için güneş gözlüğünü ödünç alabilir miyim?' },
           { speaker: 'Mom', en: 'Of course, here you are!', tr: 'Tabii ki, buyur!' },
         ],
       },
@@ -625,7 +625,7 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       scriptTr: 'Tatilim için bavul hazırlıyorum! Önce, Antalya’da yaz olduğu için çantama tişörtler, şortlar, şapka ve güneş gözlüğümü koyuyorum. Dur—ya yağmur yağarsa? Hafif bir şemsiye de alacağım!',
       questions: [
         { id: 'lq48-1', question: 'Which season is it in Antalya?', options: ['Winter', 'Summer', 'Autumn'], correctIndex: 1, explanationTr: 'Antalya’da yaz mevsimi.' },
-        { id: 'lq48-2', question: 'What does the speaker take in case it rains?', options: ['Gloves', 'Boots', 'An umbrella'], correctIndex: 2, explanationTr: 'Yağmur ihtimaline karşı şemsiye alıyor.' },
+        { id: 'lq48-2', question: 'What does the speaker take in case it rains?', options: ['Gloves', 'Boots', 'An umbrella'], correctIndex: 2, explanationTr: 'Sarah ihtimaline karşı şemsiye alıyor.' },
       ],
       orderTask: {
         id: 'lo48-1',
@@ -696,10 +696,10 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sınıf Fotoğrafı',
         lines: [
-          { speaker: 'Ada', en: 'Who is that boy next to the teacher?', tr: 'Öğretmenin yanındaki o çocuk kim?' },
-          { speaker: 'Cem', en: 'Which one? The tall boy with curly hair?', tr: 'Hangisi? Kıvırcık saçlı uzun çocuk mu?' },
-          { speaker: 'Ada', en: 'No, the one with glasses and blonde hair.', tr: 'Hayır, gözlüklü ve sarı saçlı olan.' },
-          { speaker: 'Cem', en: 'Oh! That is my best friend, Kerem.', tr: 'Aa! O benim en iyi arkadaşım Kerem.' },
+          { speaker: 'Anna', en: 'Who is that boy next to the teacher?', tr: 'Öğretmenin yanındaki o çocuk kim?' },
+          { speaker: 'Ben', en: 'Which one? The tall boy with curly hair?', tr: 'Hangisi? Kıvırcık saçlı uzun çocuk mu?' },
+          { speaker: 'Anna', en: 'No, the one with glasses and blonde hair.', tr: 'Hayır, gözlüklü ve sarı saçlı olan.' },
+          { speaker: 'Ben', en: 'Oh! That is my best friend, Leo.', tr: 'Aa! O benim en iyi arkadaşım Leo.' },
         ],
       },
     },
@@ -732,11 +732,11 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'En İyi Arkadaşım',
       contextTr: 'Konuşmacının arkadaşını nasıl tarif ettiğini dinle.',
-      script: 'Let me tell you about my best friend, Deniz! She is medium height and slim. She has got wavy brown hair and big green eyes. She wears round glasses and always has a warm smile!',
-      scriptTr: 'Sana en iyi arkadaşım Deniz’i anlatayım! Orta boylu ve zayıf. Dalgalı kahverengi saçları ve büyük yeşil gözleri var. Yuvarlak gözlük takıyor ve yüzünde hep sıcak bir gülümseme var!',
+      script: 'Let me tell you about my best friend, Sam! She is medium height and slim. She has got wavy brown hair and big green eyes. She wears round glasses and always has a warm smile!',
+      scriptTr: 'Sana en iyi arkadaşım Sam’i anlatayım! Orta boylu ve zayıf. Dalgalı kahverengi saçları ve büyük yeşil gözleri var. Yuvarlak gözlük takıyor ve yüzünde hep sıcak bir gülümseme var!',
       questions: [
-        { id: 'lq49-1', question: 'What kind of hair does Deniz have?', options: ['Straight blonde', 'Wavy brown', 'Short curly'], correctIndex: 1, explanationTr: 'Dalgalı kahverengi saçları ("wavy brown hair") var.' },
-        { id: 'lq49-2', question: 'What does Deniz wear?', options: ['Round glasses', 'A beard', 'A hat'], correctIndex: 0, explanationTr: 'Yuvarlak gözlük ("round glasses") takıyor.' },
+        { id: 'lq49-1', question: 'What kind of hair does Sam have?', options: ['Straight blonde', 'Wavy brown', 'Short curly'], correctIndex: 1, explanationTr: 'Dalgalı kahverengi saçları ("wavy brown hair") var.' },
+        { id: 'lq49-2', question: 'What does Sam wear?', options: ['Round glasses', 'A beard', 'A hat'], correctIndex: 0, explanationTr: 'Yuvarlak gözlük ("round glasses") takıyor.' },
       ],
       orderTask: {
         id: 'lo49-1',
@@ -756,7 +756,7 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
       title: 'Find My Brother!',
       levelLabel: 'A1',
       paragraphs: [
-        'We are at a big park with many children. Can you help me find my brother, Arda?',
+        'We are at a big park with many children. Can you help me find my brother, Leo?',
         'He is tall and slim with short dark curly hair. He has hazel eyes and wears a blue jacket.',
         'Oh, there he is! He is smiling next to the tall tree!',
       ],
@@ -766,8 +766,8 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
         { word: 'smiling', tr: 'gülümsüyor' },
       ],
       questions: [
-        { id: 'rq49-1', question: 'What color is Arda’s jacket?', options: ['Green', 'Blue', 'Red'], correctIndex: 1, explanationTr: 'Mavi bir ceket giyiyor.' },
-        { id: 'rq49-2', question: 'What kind of hair does Arda have?', options: ['Short dark curly', 'Long blonde', 'Bald'], correctIndex: 0, explanationTr: 'Kısa koyu kıvırcık saçlı.' },
+        { id: 'rq49-1', question: 'What color is Leo’s jacket?', options: ['Green', 'Blue', 'Red'], correctIndex: 1, explanationTr: 'Mavi bir ceket giyiyor.' },
+        { id: 'rq49-2', question: 'What kind of hair does Leo have?', options: ['Short dark curly', 'Long blonde', 'Bald'], correctIndex: 0, explanationTr: 'Kısa koyu kıvırcık saçlı.' },
       ],
     },
     writing: {
@@ -807,9 +807,9 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
         title: 'Kafede Sipariş',
         lines: [
           { speaker: 'Waiter', en: 'Welcome! Would you like some soup or salad?', tr: 'Hoş geldiniz! Çorba veya salata ister misiniz?' },
-          { speaker: 'Ece', en: 'Yes, please! I want lentil soup.', tr: 'Evet lütfen! Mercimek çorbası istiyorum.' },
+          { speaker: 'Kate', en: 'Yes, please! I want lentil soup.', tr: 'Evet lütfen! Mercimek çorbası istiyorum.' },
           { speaker: 'Waiter', en: 'How about some lemonade?', tr: 'Limonataya ne dersiniz?' },
-          { speaker: 'Ece', en: 'No, thanks. Just water, please!', tr: 'Hayır, teşekkürler. Sadece su lütfen!' },
+          { speaker: 'Kate', en: 'No, thanks. Just water, please!', tr: 'Hayır, teşekkürler. Sadece su lütfen!' },
         ],
       },
     },
@@ -842,11 +842,11 @@ export const GRADE_4_EXTRA_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Aile Yemeği',
       contextTr: 'Masadaki ikramları ve yanıtları dinle.',
-      script: 'Dinner is ready! Would you like some warm soup and fresh salad? Ali says, "Yes, please! I love soup." Mom asks, "How about some lemonade?" Ali smiles and says, "No, thanks, maybe later. I want water now!"',
-      scriptTr: 'Akşam yemeği hazır! Biraz sıcak çorba ve taze salata ister misin? Ali "Evet lütfen! Çorbayı severim." diyor. Anne "Biraz limonataya ne dersin?" diye soruyor. Ali gülümsüyor ve "Hayır sağ ol, belki sonra. Şimdi su istiyorum!" diyor.',
+      script: 'Dinner is ready! Would you like some warm soup and fresh salad? Sam says, "Yes, please! I love soup." Mom asks, "How about some lemonade?" Sam smiles and says, "No, thanks, maybe later. I want water now!"',
+      scriptTr: 'Akşam yemeği hazır! Biraz sıcak çorba ve taze salata ister misin? Sam "Evet lütfen! Çorbayı severim." diyor. Anne "Biraz limonataya ne dersin?" diye soruyor. Sam gülümsüyor ve "Hayır sağ ol, belki sonra. Şimdi su istiyorum!" diyor.',
       questions: [
-        { id: 'lq410-1', question: 'What does Ali want to drink?', options: ['Lemonade', 'Water', 'Milk'], correctIndex: 1, explanationTr: 'Ali şimdi su ("water") istiyor.' },
-        { id: 'lq410-2', question: 'Does Ali accept the soup?', options: ['Yes, he does.', 'No, he refuses.', 'Maybe later.'], correctIndex: 0, explanationTr: 'Evet, çorbayı "Yes, please!" diyerek kabul ediyor.' },
+        { id: 'lq410-1', question: 'What does Sam want to drink?', options: ['Lemonade', 'Water', 'Milk'], correctIndex: 1, explanationTr: 'Sam şimdi su ("water") istiyor.' },
+        { id: 'lq410-2', question: 'Does Sam accept the soup?', options: ['Yes, he does.', 'No, he refuses.', 'Maybe later.'], correctIndex: 0, explanationTr: 'Evet, çorbayı "Yes, please!" diyerek kabul ediyor.' },
       ],
       orderTask: {
         id: 'lo410-1',

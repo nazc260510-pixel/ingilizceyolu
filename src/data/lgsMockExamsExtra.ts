@@ -21,9 +21,9 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
         visualCard: {
           kind: 'scenario',
           eyebrow: 'PERSONALITY MATCHING',
-          title: 'Who Should Kerem Choose as a Best Friend?',
+          title: 'Who Should Leo Choose as a Best Friend?',
           subtitle:
-            'Kerem looks for a true friend who never tells lies, always backs him up when he is in trouble, and keeps his secrets. Here are comments about four classmates:\n• Ceren: "She loves sharing her notes, but she sometimes tells others what I told her in private."\n• Tolga: "He is super funny and makes great jokes, yet he refuses to help when things get serious."\n• Ozan: "You can always trust him. He tells the truth, protects his friends, and never reveals a secret."\n• Melis: "She never forgets birthdays, though she occasionally stretches the truth to avoid problems."',
+            'Leo looks for a true friend who never tells lies, always backs him up when he is in trouble, and keeps his secrets. Here are comments about four classmates:\n• Mia: "She loves sharing her notes, but she sometimes tells others what I told her in private."\n• Ben: "He is super funny and makes great jokes, yet he refuses to help when things get serious."\n• Leo: "You can always trust him. He tells the truth, protects his friends, and never reveals a secret."\n• Lucy: "She never forgets birthdays, though she occasionally stretches the truth to avoid problems."',
         },
         question: {
           id: 'lgs-d3-q1',
@@ -31,12 +31,12 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Scenario Analysis',
           passage:
-            'Kerem looks for a true friend who never tells lies, always backs him up when he is in trouble, and keeps his secrets.\n• Ceren: Shares notes, but sometimes tells others private secrets.\n• Tolga: Funny, yet refuses to help in serious situations.\n• Ozan: Trustworthy, tells the truth, supports his friends, and never reveals secrets.\n• Melis: Remembers birthdays, though occasionally stretches the truth.',
-          question: 'According to Kerem’s expectations, who is the most suitable friend for him?',
-          options: ['Ceren', 'Tolga', 'Ozan', 'Melis'],
+            'Leo looks for a true friend who never tells lies, always backs him up when he is in trouble, and keeps his secrets.\n• Mia: Shares notes, but sometimes tells others private secrets.\n• Ben: Funny, yet refuses to help in serious situations.\n• Leo: Trustworthy, tells the truth, supports his friends, and never reveals secrets.\n• Lucy: Remembers birthdays, though occasionally stretches the truth.',
+          question: 'According to Leo’s expectations, who is the most suitable friend for him?',
+          options: ['Mia', 'Ben', 'Leo', 'Lucy'],
           correctIndex: 2,
           explanationTr:
-            'Doğru Cevap C (Ozan): Kerem dürüst olan ("never tells lies"), zor durumda destek veren ("backs him up") ve sır saklayan ("keeps his secrets") bir arkadaş aramaktadır. Ozan bu üç özelliğin tamamına sahiptir.\n• A (Ceren) yanlıştır çünkü gizli anlatılanları başkalarına söylemektedir (sır tutamaz).\n• B (Tolga) yanlıştır çünkü ciddi durumlarda yardım etmeyi reddeder.\n• D (Melis) yanlıştır çünkü zaman zaman gerçeği çarpıtmaktadır.',
+            'Doğru Cevap C (Leo): Leo dürüst olan ("never tells lies"), zor durumda destek veren ("backs him up") ve sır saklayan ("keeps his secrets") bir arkadaş aramaktadır. Leo bu üç özelliğin tamamına sahiptir.\n• A (Mia) yanlıştır çünkü gizli anlatılanları başkalarına söylemektedir (sır tutamaz).\n• B (Ben) yanlıştır çünkü ciddi durumlarda yardım etmeyi reddeder.\n• D (Lucy) yanlıştır çünkü zaman zaman gerçeği çarpıtmaktadır.',
         },
       },
 
@@ -101,7 +101,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
               text: 'Welcome to Olive Garden Bistro. May I take your order?',
             },
             {
-              speaker: 'Ece',
+              speaker: 'Kate',
               text: "Yes, please. I'd like a bowl of lentil soup first, followed by grilled chicken with steamed vegetables.",
             },
             {
@@ -109,7 +109,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
               text: 'Great choice! Would you like to order any dessert after your main course?',
             },
             {
-              speaker: 'Ece',
+              speaker: 'Kate',
               text: '________. Could I just have a bottle of mineral water, please?',
             },
           ],
@@ -122,7 +122,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Garson tatlı isteyip istemediğini sorduğunda Ece hemen ardından "Could I just have a bottle of mineral water, please?" (Sadece bir şişe maden suyu alabilir miyim?) diyerek tatlıyı kibarca reddetmiştir. Bu akışa yalnızca B ("Hayır, teşekkürler. Bugün şekerli yiyeceklerden kaçınmaya çalışıyorum.") uyar.\n• A tatlıyı kabul ettiği için devamındaki "just mineral water" ile çelişir.\n• C ve D müşteri siparişi değil yemek tarifi cümleleridir.',
+            'Doğru Cevap B: Garson tatlı isteyip istemediğini sorduğunda Kate hemen ardından "Could I just have a bottle of mineral water, please?" (Sadece bir şişe maden suyu alabilir miyim?) diyerek tatlıyı kibarca reddetmiştir. Bu akışa yalnızca B ("Hayır, teşekkürler. Bugün şekerli yiyeceklerden kaçınmaya çalışıyorum.") uyar.\n• A tatlıyı kabul ettiği için devamındaki "just mineral water" ile çelişir.\n• C ve D müşteri siparişi değil yemek tarifi cümleleridir.',
         },
       },
 
@@ -163,38 +163,38 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           badge: 'LGS · Tech Chat',
           chatMessages: [
             {
-              sender: 'Yiğit',
+              sender: 'Tom',
               time: '20:15',
-              text: "Are you there, Emre? I'm trying to email our 45 MB science slideshow to Mr. Demir, but the system keeps giving a file-size error.",
+              text: "Are you there, Max? I'm trying to email our 45 MB science slideshow to Mr. Brown, but the system keeps giving a file-size error.",
             },
             {
-              sender: 'Emre',
+              sender: 'Max',
               time: '20:17',
               text: 'Oh, most email services do not allow attachments bigger than 25 MB!',
               isMe: true,
             },
             {
-              sender: 'Yiğit',
+              sender: 'Tom',
               time: '20:18',
               text: 'What should I do now? The deadline is tonight at 11 p.m.',
             },
             {
-              sender: 'Emre',
+              sender: 'Max',
               time: '20:20',
               text: 'Upload the file to our cloud drive folder, copy the link, and paste it into your email.',
               isMe: true,
             },
           ],
-          question: 'Why does Yiğit fail to send the email at first, and how does Emre solve it?',
+          question: 'Why does Tom fail to send the email at first, and how does Max solve it?',
           options: [
-            'The internet connection is broken; Emre restarts the school modem.',
-            'The attachment is too large for email; Emre suggests sharing a cloud drive link.',
-            'Mr. Demir changed his email password; Emre sends him a new password.',
-            'The slideshow was deleted by a virus; Emre writes a brand-new project.',
+            'The internet connection is broken; Max restarts the school modem.',
+            'The attachment is too large for email; Max suggests sharing a cloud drive link.',
+            'Mr. Brown changed his email password; Max sends him a new password.',
+            'The slideshow was deleted by a virus; Max writes a brand-new project.',
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Yiğit 45 MB’lık sunumu e-posta eki olarak göndermeye çalışırken dosya boyutu hatası almıştır ("file-size error"). Emre ise dosyayı bulut sürücüye (cloud drive) yükleyip bağlantısını e-postaya yapıştırmasını önermiştir.\n• A, C ve D şıklarında geçen modem arızası, şifre değişimi veya virüs gibi durumlar mesajlarda yoktur.',
+            'Doğru Cevap B: Tom 45 MB’lık sunumu e-posta eki olarak göndermeye çalışırken dosya boyutu hatası almıştır ("file-size error"). Max ise dosyayı bulut sürücüye (cloud drive) yükleyip bağlantısını e-postaya yapıştırmasını önermiştir.\n• A, C ve D şıklarında geçen modem arızası, şifre değişimi veya virüs gibi durumlar mesajlarda yoktur.',
         },
       },
 
@@ -282,10 +282,10 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           dialogueLines: [
             {
               speaker: 'Mom',
-              text: 'Aunt Zeynep and her family are arriving at 6 p.m., and the house still needs a lot of work.',
+              text: 'Aunt Mia and her family are arriving at 6 p.m., and the house still needs a lot of work.',
             },
             {
-              speaker: 'Barış',
+              speaker: 'Jack',
               text: "Don't worry, Mom! I've already vacuumed the carpets and watered the plants. What should I do next?",
             },
             {
@@ -293,7 +293,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
               text: '________. I will prepare the dinner in the kitchen at the same time.',
             },
             {
-              speaker: 'Barış',
+              speaker: 'Jack',
               text: 'Sure, I will put the clean plates, forks, and napkins on the dining table right away.',
             },
           ],
@@ -306,7 +306,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           ],
           correctIndex: 0,
           explanationTr:
-            'Doğru Cevap A: Barış bir sonraki satırda "Elbette, temiz tabakları, çatalları ve peçeteleri hemen yemek masasına koyacağım." dediği için annesi ondan masayı kurmasını ("Could you please set the table before they arrive?") istemiş olmalıdır.\n• B ve C şıklarındaki halıyı süpürme ve çiçek sulama işlerini Barış zaten bitirdiğini söylemiştir.\n• D şıkkı ise masayı kurma yanıtıyla ilgisizdir.',
+            'Doğru Cevap A: Jack bir sonraki satırda "Elbette, temiz tabakları, çatalları ve peçeteleri hemen yemek masasına koyacağım." dediği için annesi ondan masayı kurmasını ("Could you please set the table before they arrive?") istemiş olmalıdır.\n• B ve C şıklarındaki halıyı süpürme ve çiçek sulama işlerini Jack zaten bitirdiğini söylemiştir.\n• D şıkkı ise masayı kurma yanıtıyla ilgisizdir.',
         },
       },
 
@@ -330,7 +330,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           passage:
             'Science Museum Special Rooms:\n• Room 1 (1440): The Printing Press — Spread books rapidly.\n• Room 2 (1769): The Steam Engine — Powered factories and trains.\n• Room 3 (1876): The Telephone — Instant voice communication.\n• Room 4 (1928): Penicillin — First antibiotic discovered by Alexander Fleming, saving millions from deadly infections.',
           question:
-            'Aslı is writing a science report about medical breakthroughs that improved human survival. Which museum room should she visit first?',
+            'Anna is writing a science report about medical breakthroughs that improved human survival. Which museum room should she visit first?',
           options: [
             'Room 1 (The Printing Press)',
             'Room 2 (The Steam Engine)',
@@ -339,7 +339,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           ],
           correctIndex: 3,
           explanationTr:
-            'Doğru Cevap D (Room 4 - Penicillin): Aslı insanların hayatta kalmasını sağlayan tıbbi gelişmeler ("medical breakthroughs") üzerine rapor hazırlamaktadır. İlk antibiyotik olan ve milyonlarca hastayı ölümcül enfeksiyonlardan kurtaran Penisilin 4. odada sergilenmektedir.\n• A basım/yayıncılık, B ulaşım/sanayi, C ise iletişim alanındaki icatlardır.',
+            'Doğru Cevap D (Room 4 - Penicillin): Anna insanların hayatta kalmasını sağlayan tıbbi gelişmeler ("medical breakthroughs") üzerine rapor hazırlamaktadır. İlk antibiyotik olan ve milyonlarca hastayı ölümcül enfeksiyonlardan kurtaran Penisilin 4. odada sergilenmektedir.\n• A basım/yayıncılık, B ulaşım/sanayi, C ise iletişim alanındaki icatlardır.',
         },
       },
 
@@ -401,22 +401,22 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
             caption: 'Classmates’ Personality Traits & Weekend Interests',
             headers: ['Student', 'Personality', 'Loves', 'Dislikes'],
             rows: [
-              ['Alper', 'Punctual, helpful', 'Visiting art exhibitions', 'Loud concerts'],
-              ['Derya', 'Easygoing, creative', 'Painting & visiting galleries', 'Crowded stadiums'],
-              ['Sinan', 'Outgoing, energetic', 'Watching football matches', 'Quiet museums'],
+              ['Max', 'Punctual, helpful', 'Visiting art exhibitions', 'Loud concerts'],
+              ['Lily', 'Easygoing, creative', 'Painting & visiting galleries', 'Crowded stadiums'],
+              ['Leo', 'Outgoing, energetic', 'Watching football matches', 'Quiet museums'],
               ['Yaren', 'Ambitious, serious', 'Playing chess tournaments', 'Art exhibitions'],
             ],
           },
           question: 'Which two students share similar interests and would enjoy going to an art gallery together?',
           options: [
-            'Alper and Sinan',
-            'Derya and Yaren',
-            'Alper and Derya',
-            'Sinan and Yaren',
+            'Max and Leo',
+            'Lily and Yaren',
+            'Max and Lily',
+            'Leo and Yaren',
           ],
           correctIndex: 2,
           explanationTr:
-            'Doğru Cevap C (Alper and Derya): Tabloda Alper sanat sergilerini gezmekten ("Visiting art exhibitions"), Derya ise resim yapmaktan ve galeri gezmekten ("Painting & visiting galleries") hoşlanmaktadır; ikisi de kalabalık ve gürültülü yerlerden hoşlanmadığı için harika anlaşırlar.\n• A, B ve D şıklarındaki Sinan sessiz müzelerden, Yaren ise sanat sergilerinden hoşlanmamaktadır ("Dislikes").',
+            'Doğru Cevap C (Max and Lily): Tabloda Max sanat sergilerini gezmekten ("Visiting art exhibitions"), Lily ise resim yapmaktan ve galeri gezmekten ("Painting & visiting galleries") hoşlanmaktadır; ikisi de kalabalık ve gürültülü yerlerden hoşlanmadığı için harika anlaşırlar.\n• A, B ve D şıklarındaki Leo sessiz müzelerden, Yaren ise sanat sergilerinden hoşlanmamaktadır ("Dislikes").',
         },
       },
 
@@ -431,12 +431,12 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Inference',
           passage:
-            'Twin sisters Lara and Mira look very similar, yet their daily routines could not be more different. Lara prefers casual clothes like hoodies and sneakers, listens to energetic hip-hop tracks, and loves cycling along the seaside before breakfast. Mira, on the other hand, wears classic outfits, enjoys quiet violin melodies, and spends her mornings sketching nature scenes in a notebook. Despite these differences, they always have dinner together and share stories about their day.',
-          question: 'What can we understand about Lara and Mira from the passage?',
+            'Twin sisters Lara and Lucy look very similar, yet their daily routines could not be more different. Lara prefers casual clothes like hoodies and sneakers, listens to energetic hip-hop tracks, and loves cycling along the seaside before breakfast. Lucy, on the other hand, wears classic outfits, enjoys quiet violin melodies, and spends her mornings sketching nature scenes in a notebook. Despite these differences, they always have dinner together and share stories about their day.',
+          question: 'What can we understand about Lara and Lucy from the passage?',
           options: [
             'They have identical tastes in music, sports, and fashion.',
             'Even though they have opposite hobbies, they have a warm relationship.',
-            'Mira prefers hip-hop music and cycling to classical instruments.',
+            'Lucy prefers hip-hop music and cycling to classical instruments.',
             'They never talk to each other because their routines are different.',
           ],
           correctIndex: 1,
@@ -510,38 +510,38 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           badge: 'LGS · Text Messages',
           chatMessages: [
             {
-              sender: 'Can',
+              sender: 'Ben',
               time: '14:02',
-              text: 'Hey Bora, are we still meeting at the history museum entrance at 3:30 p.m.?',
+              text: 'Hey Jack, are we still meeting at the history museum entrance at 3:30 p.m.?',
             },
             {
-              sender: 'Bora',
+              sender: 'Jack',
               time: '14:04',
               text: "Yes, definitely! Just one thing: my phone battery is down to 2%, so it might shut off on the bus.",
               isMe: true,
             },
             {
-              sender: 'Can',
+              sender: 'Ben',
               time: '14:05',
               text: 'No problem! Wait near the ticket booth if you arrive earlier.',
             },
             {
-              sender: 'Bora',
+              sender: 'Jack',
               time: '14:06',
               text: "Okay, I'll bring my museum card too. See you at 3:30!",
               isMe: true,
             },
           ],
-          question: 'Why might Can NOT be able to reach Bora on his mobile phone while Bora is on the bus?',
+          question: 'Why might Can NOT be able to reach Jack on his mobile phone while Jack is on the bus?',
           options: [
-            'Because Bora forgot his museum card at home',
-            'Because Bora’s phone battery is nearly empty and may turn off',
-            'Because Bora refuses to meet Can at the history museum',
+            'Because Jack forgot his museum card at home',
+            'Because Jack’s phone battery is nearly empty and may turn off',
+            'Because Jack refuses to meet Ben at the history museum',
             'Because buses do not allow passengers to speak on the phone',
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Bora mesajında telefonunun şarjının %2’ye düştüğünü ve otobüste kapanabileceğini ("my phone battery is down to 2%, so it might shut off on the bus") söylemiştir.\n• A yanlıştır çünkü müze kartını getireceğini söylemiştir.\n• C yanlıştır çünkü buluşmayı onaylamıştır.\n• D metinde yer almayan bir uydurma bilgidir.',
+            'Doğru Cevap B: Jack mesajında telefonunun şarjının %2’ye düştüğünü ve otobüste kapanabileceğini ("my phone battery is down to 2%, so it might shut off on the bus") söylemiştir.\n• A yanlıştır çünkü müze kartını getireceğini söylemiştir.\n• C yanlıştır çünkü buluşmayı onaylamıştır.\n• D metinde yer almayan bir uydurma bilgidir.',
         },
       },
 
@@ -659,22 +659,22 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
             caption: '8-B Weekly Classroom Duties',
             headers: ['Day', 'Responsible Student', 'Assigned Duty'],
             rows: [
-              ['Monday', 'Nehir', 'Clean the whiteboard and collect homework'],
-              ['Tuesday', 'Kuzey', 'Water the classroom plants and open windows'],
-              ['Wednesday', 'İdil', 'Organize the reading corner bookshelves'],
-              ['Friday', 'Ege', 'Empty the paper recycling bin'],
+              ['Monday', 'Emma', 'Clean the whiteboard and collect homework'],
+              ['Tuesday', 'Jack', 'Water the classroom plants and open windows'],
+              ['Wednesday', 'Lucy', 'Organize the reading corner bookshelves'],
+              ['Friday', 'Max', 'Empty the paper recycling bin'],
             ],
           },
           question: 'Which of the following is NOT correct according to the classroom duty chart?',
           options: [
-            'Nehir cleans the board and gathers students’ homework on Monday.',
-            'Kuzey is in charge of taking care of the plants on Tuesday.',
-            'İdil empties the recycling bin on Wednesday afternoon.',
-            'Ege has a responsibility related to recycling at the end of the week.',
+            'Emma cleans the board and gathers students’ homework on Monday.',
+            'Jack is in charge of taking care of the plants on Tuesday.',
+            'Lucy empties the recycling bin on Wednesday afternoon.',
+            'Max has a responsibility related to recycling at the end of the week.',
           ],
           correctIndex: 2,
           explanationTr:
-            'Doğru Cevap C: Tabloda İdil’in Çarşamba günkü görevi geri dönüşüm kutusunu boşaltmak değil, okuma köşesindeki kitap raflarını düzenlemektir ("Organize the reading corner bookshelves"). Geri dönüşüm kutusunu Cuma günü Ege boşaltmaktadır.\n• A, B ve D seçenekleri tablodaki verilerle tamamen örtüşen doğru ifadelerdir.',
+            'Doğru Cevap C: Tabloda Lucy’nin Çarşamba günkü görevi geri dönüşüm kutusunu boşaltmak değil, okuma köşesindeki kitap raflarını düzenlemektir ("Organize the reading corner bookshelves"). Geri dönüşüm kutusunu Cuma günü Max boşaltmaktadır.\n• A, B ve D seçenekleri tablodaki verilerle tamamen örtüşen doğru ifadelerdir.',
         },
       },
 
@@ -767,32 +767,32 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           badge: 'LGS · Dialogue',
           dialogueLines: [
             {
-              speaker: 'Sarp',
-              text: "Tuna is moving to Ankara next Friday. Let's throw a surprise farewell party for him this Sunday!",
+              speaker: 'Max',
+              text: "Jack is moving to Ankara next Friday. Let's throw a surprise farewell party for him this Sunday!",
             },
             {
-              speaker: 'Ada',
+              speaker: 'Anna',
               text: 'That’s a thoughtful idea! ________?',
             },
             {
-              speaker: 'Sarp',
+              speaker: 'Max',
               text: 'We can decorate our garden at 4 p.m. and order his favorite pepperoni pizza.',
             },
             {
-              speaker: 'Ada',
+              speaker: 'Anna',
               text: "Count me in! I'll also prepare a photo album of our class memories for him.",
             },
           ],
           question: 'Which question completes the dialogue?',
           options: [
-            'Why is Tuna moving to another city next month',
+            'Why is Jack moving to another city next month',
             'Where and when shall we organize the party',
-            'Do you think Tuna dislikes eating Italian pizza',
+            'Do you think Jack dislikes eating Italian pizza',
             'Who forgot to invite our math teacher to the picnic',
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Sarp yanıtında partinin yerini ve saatini ("our garden at 4 p.m.") söylemektedir. Dolayısıyla Ada’nın sorduğu soru "Partiyi nerede ve ne zaman düzenleyelim?" (Where and when shall we organize the party?) olmalıdır.\n• A taşınma sebebini, C pizza sevip sevmediğini, D ise alakasız bir piknik davetini sormaktadır.',
+            'Doğru Cevap B: Max yanıtında partinin yerini ve saatini ("our garden at 4 p.m.") söylemektedir. Dolayısıyla Anna’nın sorduğu soru "Partiyi nerede ve ne zaman düzenleyelim?" (Where and when shall we organize the party?) olmalıdır.\n• A taşınma sebebini, C pizza sevip sevmediğini, D ise alakasız bir piknik davetini sormaktadır.',
         },
       },
 
@@ -827,7 +827,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
             rsvp: 'Outdoor option: Saturday Nature Cycling Trip',
           },
           question:
-            'Kaan has basketball practice on Tuesday and Thursday afternoons, and he prefers outdoor activities rather than staying inside a lab. Which club suits him?',
+            'Max has basketball practice on Tuesday and Thursday afternoons, and he prefers outdoor activities rather than staying inside a lab. Which club suits him?',
           options: [
             'Drama Club',
             'Robotics Club',
@@ -836,7 +836,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           ],
           correctIndex: 3,
           explanationTr:
-            'Doğru Cevap D (Nature Cycling Trip): Kaan Salı (Drama) ve Perşembe (Acoustic Guitar) öğleden sonraları antrenmanda olduğu için meşguldür. Ayrıca kapalı bir laboratuvarda kalmak yerine açık hava etkinliklerini tercih ettiği için Çarşamba günkü Robotics Club da uygun değildir. Cumartesi sabahı yapılan doğa bisikleti turu tam aradığı seçenektir.',
+            'Doğru Cevap D (Nature Cycling Trip): Max Salı (Drama) ve Perşembe (Acoustic Guitar) öğleden sonraları antrenmanda olduğu için meşguldür. Ayrıca kapalı bir laboratuvarda kalmak yerine açık hava etkinliklerini tercih ettiği için Çarşamba günkü Robotics Club da uygun değildir. Cumartesi sabahı yapılan doğa bisikleti turu tam aradığı seçenektir.',
         },
       },
 
@@ -882,7 +882,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
               text: 'Good afternoon, Marina Restaurant. How can I assist you?',
             },
             {
-              speaker: 'Mrs. Demir',
+              speaker: 'Mrs. Brown',
               text: "Hello, I'd like to book a table for four people on Saturday evening at 7:30 p.m.",
             },
             {
@@ -890,11 +890,11 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
               text: 'Certainly, madam. ________?',
             },
             {
-              speaker: 'Mrs. Demir',
+              speaker: 'Mrs. Brown',
               text: 'Yes, an outdoor table overlooking the sea would be wonderful.',
             },
           ],
-          question: 'Which question did the receptionist ask Mrs. Demir?',
+          question: 'Which question did the receptionist ask Mrs. Brown?',
           options: [
             'Would you prefer sitting indoors or on the terrace',
             'How many people are coming to the wedding',
@@ -984,10 +984,10 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
             {
               sender: 'Emma',
               time: '09:40',
-              text: "Good morning, Nil! I've just arrived in Istanbul for a two-day visit. What should I see first?",
+              text: "Good morning, Anna! I've just arrived in Istanbul for a two-day visit. What should I see first?",
             },
             {
-              sender: 'Nil',
+              sender: 'Anna',
               time: '09:42',
               text: 'Welcome to Istanbul! Start with the Historical Peninsula—visit Hagia Sophia and the Basilica Cistern.',
               isMe: true,
@@ -998,13 +998,13 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
               text: "Sounds amazing! And what's a relaxing way to see both Europe and Asia in one afternoon?",
             },
             {
-              sender: 'Nil',
+              sender: 'Anna',
               time: '09:45',
               text: 'Take a public ferry across the Bosphorus and drink hot Turkish tea on the deck!',
               isMe: true,
             },
           ],
-          question: 'What does Nil suggest Emma do to view two continents at the same time?',
+          question: 'What does Anna suggest Emma do to view two continents at the same time?',
           options: [
             'Stay inside a museum all afternoon',
             'Ride a Bosphorus ferry and enjoy Turkish tea on deck',
@@ -1013,7 +1013,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Emma aynı öğleden sonra hem Avrupa’yı hem Asya’yı görmenin rahatlatıcı bir yolunu sorduğunda Nil, Boğaz vapuruna binmesini ve güvertede sıcak Türk çayı içmesini ("Take a public ferry across the Bosphorus and drink hot Turkish tea on the deck!") önermiştir.\n• A, C ve D şıkları mesajlardaki öneriyle örtüşmemektedir.',
+            'Doğru Cevap B: Emma aynı öğleden sonra hem Avrupa’yı hem Mia’yı görmenin rahatlatıcı bir yolunu sorduğunda Anna, Boğaz vapuruna binmesini ve güvertede sıcak Türk çayı içmesini ("Take a public ferry across the Bosphorus and drink hot Turkish tea on the deck!") önermiştir.\n• A, C ve D şıkları mesajlardaki öneriyle örtüşmemektedir.',
         },
       },
 
@@ -1097,7 +1097,7 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           eyebrow: 'ECO-CLUB CAMPAIGN',
           title: 'Whose Daily Habit Harms the Environment?',
           subtitle:
-            'Four students shared what they do at home to fight climate change and drought:\n• Elif: "I always turn off the tap while brushing my teeth and take short showers."\n• Doruk: "I cycle to school instead of going by car and unplug unused chargers."\n• Batu: "I leave all the bedroom lights on when I go out and throw plastic bottles into regular trash."\n• İpek: "I use both sides of every notebook sheet and carry a cloth shopping bag."',
+            'Four students shared what they do at home to fight climate change and drought:\n• Lucy: "I always turn off the tap while brushing my teeth and take short showers."\n• Jack: "I cycle to school instead of going by car and unplug unused chargers."\n• Batu: "I leave all the bedroom lights on when I go out and throw plastic bottles into regular trash."\n• Anna: "I use both sides of every notebook sheet and carry a cloth shopping bag."',
         },
         question: {
           id: 'lgs-d5-q10',
@@ -1105,12 +1105,12 @@ export const LGS_MOCK_EXAMS_EXTRA: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Eco Scenario',
           passage:
-            'Daily Habits of Four Students:\n• Elif: Turns off the tap while brushing teeth and takes short showers.\n• Doruk: Cycles to school and unplugs unused chargers.\n• Batu: Leaves bedroom lights on when going out and throws plastic bottles into regular trash.\n• İpek: Uses both sides of paper and carries a cloth bag.',
+            'Daily Habits of Four Students:\n• Lucy: Turns off the tap while brushing teeth and takes short showers.\n• Jack: Cycles to school and unplugs unused chargers.\n• Batu: Leaves bedroom lights on when going out and throws plastic bottles into regular trash.\n• Anna: Uses both sides of paper and carries a cloth bag.',
           question: 'Which student’s habit actually wastes energy and harms the environment?',
-          options: ['Elif', 'Doruk', 'Batu', 'İpek'],
+          options: ['Lucy', 'Jack', 'Batu', 'Anna'],
           correctIndex: 2,
           explanationTr:
-            'Doğru Cevap C (Batu): Batu evden çıkarken odanın ışıklarını açık bırakarak elektrik israfı yapmakta ve plastik şişeleri geri dönüşüm yerine normal çöpe atarak çevreye zarar vermektedir.\n• Elif (su tasarrufu), Doruk (bisiklet kullanımı ve elektrik tasarrufu) ve İpek (kağıt tasarrufu ve bez çanta) ise çevre dostu alışkanlıklar sergilemektedir.',
+            'Doğru Cevap C (Batu): Batu evden çıkarken odanın ışıklarını açık bırakarak elektrik israfı yapmakta ve plastik şişeleri geri dönüşüm yerine normal çöpe atarak çevreye zarar vermektedir.\n• Lucy (su tasarrufu), Jack (bisiklet kullanımı ve elektrik tasarrufu) ve Anna (kağıt tasarrufu ve bez çanta) ise çevre dostu alışkanlıklar sergilemektedir.',
         },
       },
     ],

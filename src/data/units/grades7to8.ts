@@ -21,24 +21,24 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
           tone: 'sky',
           explanation: 'Kısa sıfatlara "-er than", uzun sıfatların önüne "more ... than" gelir. Düzensiz sıfatlar: good → better, bad → worse.',
           formula: [
-            { label: 'Özne 1', example: 'Ali', role: 'subject' },
+            { label: 'Özne 1', example: 'Sam', role: 'subject' },
             { label: 'Fiil', example: 'is', role: 'verb' },
             { label: 'Sıfat + er / more', example: 'taller / more stubborn', role: 'aux' },
-            { label: 'Karşılaştırma', example: 'than Can.', role: 'object' },
+            { label: 'Karşılaştırma', example: 'than Ben.', role: 'object' },
           ],
           examples: [
-            { en: 'Mert is taller than Efe.', tr: 'Mert Efe’den daha uzundur.' },
-            { en: 'Elif is more outgoing than Selin.', tr: 'Elif Selin’den daha dışa dönüktür.' },
+            { en: 'Tom is taller than Ben.', tr: 'Tom Ben’den daha uzundur.' },
+            { en: 'Lucy is more outgoing than Lily.', tr: 'Lucy Lily’den daha dışa dönüktür.' },
           ],
         },
       ],
       dialogue: {
         title: 'İki Kardeşin Karşılaştırması',
         lines: [
-          { speaker: 'Bora', en: 'What does your brother look like, Defne?', tr: 'Abin nasıl görünüyor Defne?' },
-          { speaker: 'Defne', en: 'He is well-built with short curly hair and hazel eyes.', tr: 'Kısa kıvırcık saçlı ve ela gözlü, yapılı biridir.' },
-          { speaker: 'Bora', en: 'What is he like?', tr: 'Peki kişiliği nasıl?' },
-          { speaker: 'Defne', en: 'He is thoughtful and punctual, but sometimes a bit stubborn!', tr: 'Düşünceli ve dakiktir ama bazen biraz inatçı!' },
+          { speaker: 'Jack', en: 'What does your brother look like, Emma?', tr: 'Abin nasıl görünüyor Emma?' },
+          { speaker: 'Emma', en: 'He is well-built with short curly hair and hazel eyes.', tr: 'Kısa kıvırcık saçlı ve ela gözlü, yapılı biridir.' },
+          { speaker: 'Jack', en: 'What is he like?', tr: 'Peki kişiliği nasıl?' },
+          { speaker: 'Emma', en: 'He is thoughtful and punctual, but sometimes a bit stubborn!', tr: 'Düşünceli ve dakiktir ama bazen biraz inatçı!' },
         ],
       },
     },
@@ -63,19 +63,19 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       { id: 'm71-6', left: 'well-built', right: 'yapılı' },
     ],
     fillInBlanks: [
-      { id: 'fb71-1', before: 'Arda always arrives on time. He is very', after: '.', answer: 'punctual', options: ['punctual', 'clumsy', 'stubborn'], translationTr: 'Arda hep zamanında gelir. Çok dakiktir.', explanationTr: 'Zamanında gelmek "punctual" (dakik) özelliğidir.' },
-      { id: 'fb71-2', before: 'Selin is', after: 'than Maya.', answer: 'taller', options: ['tall', 'taller', 'more tall'], translationTr: 'Selin Maya’dan daha uzundur.', explanationTr: 'Tek heceli sıfat olan "tall" → "taller" şeklinde karşılaştırılır.' },
+      { id: 'fb71-1', before: 'Leo always arrives on time. He is very', after: '.', answer: 'punctual', options: ['punctual', 'clumsy', 'stubborn'], translationTr: 'Leo hep zamanında gelir. Çok dakiktir.', explanationTr: 'Zamanında gelmek "punctual" (dakik) özelliğidir.' },
+      { id: 'fb71-2', before: 'Lily is', after: 'than Maya.', answer: 'taller', options: ['tall', 'taller', 'more tall'], translationTr: 'Lily Maya’dan daha uzundur.', explanationTr: 'Tek heceli sıfat olan "tall" → "taller" şeklinde karşılaştırılır.' },
       { id: 'fb71-3', before: 'What does your sister', after: 'like? — She has curly hair.', answer: 'look', options: ['look', 'be', 'do'], translationTr: 'Kız kardeşin nasıl görünüyor? — Kıvırcık saçları var.', explanationTr: 'Dış görünüş sorusunda "look like" kullanılır.' },
-      { id: 'fb71-4', before: 'Cem is', after: 'outgoing than his brother.', answer: 'more', options: ['more', 'er', 'very'], translationTr: 'Cem erkek kardeşinden daha dışa dönüktür.', explanationTr: 'Uzun sıfatların karşılaştırmasında önüne "more" gelir.' },
+      { id: 'fb71-4', before: 'Ben is', after: 'outgoing than his brother.', answer: 'more', options: ['more', 'er', 'very'], translationTr: 'Ben erkek kardeşinden daha dışa dönüktür.', explanationTr: 'Uzun sıfatların karşılaştırmasında önüne "more" gelir.' },
     ],
     listening: {
       title: 'Yeni Takım Arkadaşımız',
       contextTr: 'Konuşmacının yeni arkadaşını tarif edişini dinle.',
-      script: 'We have a new player on our volleyball team, named Deniz. She is taller than most of us and has long straight dark hair. She is not only athletic but also very generous and cheerful. She is never late for training, so our coach loves how punctual she is.',
-      scriptTr: 'Voleybol takımımızda Deniz adında yeni bir oyuncumuz var. Çoğumuzdan daha uzun ve uzun düz koyu saçları var. Sadece atletik değil aynı zamanda çok cömert ve neşeli. Antrenmanlara hiç geç kalmaz, bu yüzden koçumuz onun dakikliğini çok seviyor.',
+      script: 'We have a new player on our volleyball team, named Sam. She is taller than most of us and has long straight dark hair. She is not only athletic but also very generous and cheerful. She is never late for training, so our coach loves how punctual she is.',
+      scriptTr: 'Voleybol takımımızda Sam adında yeni bir oyuncumuz var. Çoğumuzdan daha uzun ve uzun düz koyu saçları var. Sadece atletik değil aynı zamanda çok cömert ve neşeli. Antrenmanlara hiç geç kalmaz, bu yüzden koçumuz onun dakikliğini çok seviyor.',
       questions: [
-        { id: 'lq71-1', question: 'What does Deniz look like?', options: ['Short with curly hair', 'Tall with straight dark hair', 'Plump with blonde hair'], correctIndex: 1, explanationTr: 'Metinde "taller... and has long straight dark hair" deniyor.' },
-        { id: 'lq71-2', question: 'Why does the coach love Deniz?', options: ['She is stubborn', 'She is punctual', 'She is clumsy'], correctIndex: 1, explanationTr: 'Antrenmanlara hiç geç kalmadığı (punctual) için koçu onu seviyor.' },
+        { id: 'lq71-1', question: 'What does Sam look like?', options: ['Short with curly hair', 'Tall with straight dark hair', 'Plump with blonde hair'], correctIndex: 1, explanationTr: 'Metinde "taller... and has long straight dark hair" deniyor.' },
+        { id: 'lq71-2', question: 'Why does the coach love Sam?', options: ['She is stubborn', 'She is punctual', 'She is clumsy'], correctIndex: 1, explanationTr: 'Antrenmanlara hiç geç kalmadığı (punctual) için koçu onu seviyor.' },
       ],
       orderTask: {
         id: 'lo71-1',
@@ -95,9 +95,9 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       title: 'Two Sisters, Different Worlds',
       levelLabel: 'A2',
       paragraphs: [
-        'Sisters Ela and Ece look like twins, because they both have wavy brown hair and hazel eyes. However, their personalities are completely different.',
-        'Ela is outgoing and cheerful. She loves meeting new people and sharing her things, which makes her very generous. She is also punctual and always finishes tasks early.',
-        'Ece is shyer and sometimes clumsy, yet she is the most thoughtful listener in our family. Everyone trusts her because she is completely honest.',
+        'Sisters Sarah and Kate look like twins, because they both have wavy brown hair and hazel eyes. However, their personalities are completely different.',
+        'Sarah is outgoing and cheerful. She loves meeting new people and sharing her things, which makes her very generous. She is also punctual and always finishes tasks early.',
+        'Kate is shyer and sometimes clumsy, yet she is the most thoughtful listener in our family. Everyone trusts her because she is completely honest.',
       ],
       glossary: [
         { word: 'twins', tr: 'ikizler' },
@@ -107,8 +107,8 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
         { word: 'trusts', tr: 'güvenir' },
       ],
       questions: [
-        { id: 'rq71-1', question: 'What is similar between Ela and Ece?', options: ['Their personalities', 'Their appearance', 'Their punctuality'], correctIndex: 1, explanationTr: 'İkisi de dalgalı kahverengi saçlı ve ela gözlü (appearance).' },
-        { id: 'rq71-2', question: 'Why does everyone trust Ece?', options: ['She is outgoing', 'She is honest', 'She is tall'], correctIndex: 1, explanationTr: 'Tamamen dürüst (honest) olduğu için herkes ona güveniyor.' },
+        { id: 'rq71-1', question: 'What is similar between Sarah and Kate?', options: ['Their personalities', 'Their appearance', 'Their punctuality'], correctIndex: 1, explanationTr: 'İkisi de dalgalı kahverengi saçlı ve ela gözlü (appearance).' },
+        { id: 'rq71-2', question: 'Why does everyone trust Kate?', options: ['She is outgoing', 'She is honest', 'She is tall'], correctIndex: 1, explanationTr: 'Tamamen dürüst (honest) olduğu için herkes ona güveniyor.' },
       ],
     },
     writing: {
@@ -118,11 +118,11 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       ],
       translate: [
         { id: 'wt71-1', promptTr: 'O asla yalan söylemez.', acceptedAnswers: ['He never tells lies', 'She never tells lies'], hintEn: 'He/She never t... l...', explanationTr: '"yalan söylemek" = tell lies.' },
-        { id: 'wt71-2', promptTr: 'Mert Ali’den daha uzun.', acceptedAnswers: ['Mert is taller than Ali'], hintEn: 'Mert is t... than Ali.', explanationTr: 'Tek heceli sıfat karşılaştırması: taller than.' },
+        { id: 'wt71-2', promptTr: 'Tom Sam’den daha uzun.', acceptedAnswers: ['Tom is taller than Sam'], hintEn: 'Tom is t... than Sam.', explanationTr: 'Tek heceli sıfat karşılaştırması: taller than.' },
       ],
     },
     quiz: [
-      { id: 'q71-1', question: 'Can always buys presents for his friends and shares his money. He is _____.', options: ['selfish', 'generous', 'clumsy', 'stubborn'], correctIndex: 1, explanationTr: 'Paylaşmayı seven ve hediye alan kişi cömerttir ("generous").' },
+      { id: 'q71-1', question: 'Ben always buys presents for his friends and shares his money. He is _____.', options: ['selfish', 'generous', 'clumsy', 'stubborn'], correctIndex: 1, explanationTr: 'Paylaşmayı seven ve hediye alan kişi cömerttir ("generous").' },
       { id: 'q71-2', question: 'A: What _____ your new teacher like?\nB: She is easygoing and thoughtful.', options: ['does', 'is', 'are', 'do'], correctIndex: 1, explanationTr: 'Kişilik sorulurken "What is ... like?" kullanılır.' },
       { id: 'q71-3', question: 'An honest person is someone who _____.', options: ['breaks things', 'always tells the truth', 'arrives late', 'never smiles'], correctIndex: 1, explanationTr: 'Dürüst kişi her zaman doğruyu söyler.' },
       { id: 'q71-4', question: 'My English is _____ than it was last year.', options: ['gooder', 'more good', 'better', 'best'], correctIndex: 2, explanationTr: '"good" düzensiz bir sıfattır; karşılaştırma hali "better"dır.' },
@@ -148,10 +148,10 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Antrenman Rutini',
         lines: [
-          { speaker: 'Ege', en: 'How often do you practice archery, Selin?', tr: 'Ne sıklıkla okçuluk çalışıyorsun Selin?' },
-          { speaker: 'Selin', en: 'Three times a week. I need a bow and arrows.', tr: 'Haftada üç kez. Yay ve oklara ihtiyacım oluyor.' },
-          { speaker: 'Ege', en: 'Do you ever watch professional tournaments?', tr: 'Hiç profesyonel turnuva izler misin?' },
-          { speaker: 'Selin', en: 'Always! My dream is to win a gold medal and beat the record.', tr: 'Her zaman! Hayalim altın madalya kazanıp rekor kırmak.' },
+          { speaker: 'Max', en: 'How often do you practice archery, Lily?', tr: 'Ne sıklıkla okçuluk çalışıyorsun Lily?' },
+          { speaker: 'Lily', en: 'Three times a week. I need a bow and arrows.', tr: 'Haftada üç kez. Yay ve oklara ihtiyacım oluyor.' },
+          { speaker: 'Max', en: 'Do you ever watch professional tournaments?', tr: 'Hiç profesyonel turnuva izler misin?' },
+          { speaker: 'Lily', en: 'Always! My dream is to win a gold medal and beat the record.', tr: 'Her zaman! Hayalim altın madalya kazanıp rekor kırmak.' },
         ],
       },
     },
@@ -184,10 +184,10 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Altın Madalya Yolunda',
       contextTr: 'Bir sporcunun haftalık antrenman düzenini dinle.',
-      script: 'Hi, I am Emre, a young swimmer. I never skip morning training. I swim six times a week and do stretching exercises every evening to avoid injuries. My coach says I can win a medal at the national championship next month.',
-      scriptTr: 'Merhaba, ben genç yüzücü Emre. Sabah antrenmanlarını asla aksatmam. Haftada altı kez yüzerim ve sakatlıklardan kaçınmak için her akşam esneme hareketleri yaparım. Antrenörüm gelecek ay ulusal şampiyonada madalya kazanabileceğimi söylüyor.',
+      script: 'Hi, I am Max, a young swimmer. I never skip morning training. I swim six times a week and do stretching exercises every evening to avoid injuries. My coach says I can win a medal at the national championship next month.',
+      scriptTr: 'Merhaba, ben genç yüzücü Max. Sabah antrenmanlarını asla aksatmam. Haftada altı kez yüzerim ve sakatlıklardan kaçınmak için her akşam esneme hareketleri yaparım. Antrenörüm gelecek ay ulusal şampiyonada madalya kazanabileceğimi söylüyor.',
       questions: [
-        { id: 'lq72-1', question: 'How often does Emre swim?', options: ['Twice a week', 'Three times a week', 'Six times a week'], correctIndex: 2, explanationTr: '"I swim six times a week" diyor.' },
+        { id: 'lq72-1', question: 'How often does Max swim?', options: ['Twice a week', 'Three times a week', 'Six times a week'], correctIndex: 2, explanationTr: '"I swim six times a week" diyor.' },
         { id: 'lq72-2', question: 'Why does he do stretching exercises?', options: ['To avoid injuries', 'To buy equipment', 'To watch spectators'], correctIndex: 0, explanationTr: 'Sakatlıklardan kaçınmak için esneme yapıyor.' },
       ],
       orderTask: {
@@ -271,19 +271,19 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'LGS Tipi Davet Diyaloğu',
         lines: [
-          { speaker: 'Arda', en: 'Hey Mert! Are you doing anything on Saturday afternoon?', tr: 'Hey Mert! Cumartesi öğleden sonra bir şey yapıyor musun?' },
-          { speaker: 'Mert', en: 'Not at all. Why do you ask?', tr: 'Hiçbir şey. Neden sordun?' },
-          { speaker: 'Arda', en: 'We are throwing a barbecue party. Would you like to come?', tr: 'Bir mangal partisi veriyoruz. Gelmek ister misin?' },
-          { speaker: 'Mert', en: 'Count me in! What time does it start?', tr: 'Beni de yaz! Saat kaçta başlıyor?' },
+          { speaker: 'Leo', en: 'Hey Tom! Are you doing anything on Saturday afternoon?', tr: 'Hey Tom! Cumartesi öğleden sonra bir şey yapıyor musun?' },
+          { speaker: 'Tom', en: 'Not at all. Why do you ask?', tr: 'Hiçbir şey. Neden sordun?' },
+          { speaker: 'Leo', en: 'We are throwing a barbecue party. Would you like to come?', tr: 'Bir mangal partisi veriyoruz. Gelmek ister misin?' },
+          { speaker: 'Tom', en: 'Count me in! What time does it start?', tr: 'Beni de yaz! Saat kaçta başlıyor?' },
         ],
       },
     },
     vocabulary: [
-      { id: 'v81-1', en: 'count on', tr: 'güvenmek', pronunciation: 'kaunt an', category: 'Arkadaşlık', exampleEn: 'I can always count on Selin.', exampleTr: 'Selin’e her zaman güvenebilirim.' },
+      { id: 'v81-1', en: 'count on', tr: 'güvenmek', pronunciation: 'kaunt an', category: 'Arkadaşlık', exampleEn: 'I can always count on Lily.', exampleTr: 'Lily’ye her zaman güvenebilirim.' },
       { id: 'v81-2', en: 'back up', tr: 'desteklemek', pronunciation: 'bek ap', category: 'Arkadaşlık', exampleEn: 'True friends always back you up.', exampleTr: 'Gerçek arkadaşlar seni hep destekler.' },
       { id: 'v81-3', en: 'get on well with', tr: 'iyi anlaşmak', pronunciation: 'get an vel vit', category: 'Arkadaşlık', exampleEn: 'I get on well with my buddies.', exampleTr: 'Kankalarımla iyi anlaşırım.' },
       { id: 'v81-4', en: 'keep a secret', tr: 'sır tutmak', pronunciation: 'kiip ı sii-krıt', category: 'Arkadaşlık', exampleEn: 'She always keeps my secrets.', exampleTr: 'O hep sırlarımı tutar.' },
-      { id: 'v81-5', en: 'laid-back', tr: 'rahat / gamsız', pronunciation: 'leyd-bek', category: 'Kişilik', exampleEn: 'Ege is calm and laid-back.', exampleTr: 'Ege sakin ve rahattır.' },
+      { id: 'v81-5', en: 'laid-back', tr: 'rahat / gamsız', pronunciation: 'leyd-bek', category: 'Kişilik', exampleEn: 'Max is calm and laid-back.', exampleTr: 'Max sakin ve rahattır.' },
       { id: 'v81-6', en: 'sneaky', tr: 'sinsi / güvenilmez', pronunciation: 'snii-ki', category: 'Kişilik', exampleEn: 'Avoid sneaky people.', exampleTr: 'Sinsi insanlardan uzak dur.' },
       { id: 'v81-7', en: 'self-centered', tr: 'bencil', pronunciation: 'self-sen-tırd', category: 'Kişilik', exampleEn: 'Self-centered friends only think about themselves.', exampleTr: 'Bencil arkadaşlar sadece kendilerini düşünür.' },
       { id: 'v81-8', en: 'slumber party', tr: 'pijama partisi', pronunciation: 'slam-bır par-ti', category: 'Etkinlik', exampleEn: 'We’re having a slumber party tonight.', exampleTr: 'Bu gece pijama partisi yapıyoruz.' },
@@ -309,10 +309,10 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Sınıf Buluşması Planı',
       contextTr: 'LGS sınav tarzı: Konuşmayı dinle ve kimin hangi nedenle katılamayacağını yakala.',
-      script: 'Hi guys! I am organizing a class reunion at Café Breeze on Sunday at 2 p.m. Let’s meet! Maya replied, "Sounds awesome, count me in!" However, Kaan said, "I’d love to, but I must visit my uncle in hospital." Finally, Zeynep texted, "Thanks for inviting me, I will definitely be there if I finish my project."',
-      scriptTr: 'Selam millet! Pazar saat 14.00’te Café Breeze’de sınıf buluşması düzenliyorum. Buluşalım! Maya "Kulağa harika geliyor, ben de varım!" diye yanıtladı. Ancak Kaan "Çok isterdim ama hastanedeki amcamı ziyaret etmeliyim." dedi. Son olarak Zeynep "Davet ettiğin için teşekkürler, projemi bitirirsem kesinlikle orada olacağım." yazdı.',
+      script: 'Hi guys! I am organizing a class reunion at Café Breeze on Sunday at 2 p.m. Let’s meet! Maya replied, "Sounds awesome, count me in!" However, Max said, "I’d love to, but I must visit my uncle in hospital." Finally, Mia texted, "Thanks for inviting me, I will definitely be there if I finish my project."',
+      scriptTr: 'Selam millet! Pazar saat 14.00’te Café Breeze’de sınıf buluşması düzenliyorum. Buluşalım! Maya "Kulağa harika geliyor, ben de varım!" diye yanıtladı. Ancak Max "Çok isterdim ama hastanedeki amcamı ziyaret etmeliyim." dedi. Son olarak Mia "Davet ettiğin için teşekkürler, projemi bitirirsem kesinlikle orada olacağım." yazdı.',
       questions: [
-        { id: 'lq81-1', question: 'Who refuses the invitation with an excuse?', options: ['Maya', 'Kaan', 'Zeynep'], correctIndex: 1, explanationTr: 'Kaan hastanedeki amcasını ziyaret edeceği için mazeret sunarak reddediyor.' },
+        { id: 'lq81-1', question: 'Who refuses the invitation with an excuse?', options: ['Maya', 'Max', 'Mia'], correctIndex: 1, explanationTr: 'Max hastanedeki amcasını ziyaret edeceği için mazeret sunarak reddediyor.' },
         { id: 'lq81-2', question: 'Which expression shows Maya accepts the invitation?', options: ['Count me in!', 'Maybe later.', 'Not at all.'], correctIndex: 0, explanationTr: '"Count me in!" (Beni de yaz!) kesin kabul ifadesidir.' },
       ],
       orderTask: {
@@ -377,7 +377,7 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q81-2',
         questionType: 'dialogue',
-        stimulus: 'Mert: Are you busy on Friday night?\nAli: _____\nMert: Great! Shall we go to the rock concert together?',
+        stimulus: 'Tom: Are you busy on Friday night?\nAli: _____\nMert: Great! Shall we go to the rock concert together?',
         question: 'Which of the following completes the dialogue appropriately?',
         options: [
           'Yes, I have a lot of homework.',
@@ -386,12 +386,12 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
           'I hate loud music.',
         ],
         correctIndex: 1,
-        explanationTr: 'Mert "Great!" diyerek davete geçtiği için Ali’nin "Hayır, hiç meşgul değilim. Neden?" anlamındaki "No, not at all. Why?" cevabını vermesi gerekir.',
+        explanationTr: 'Tom "Great!" diyerek davete geçtiği için Sam’in "Hayır, hiç meşgul değilim. Neden?" anlamındaki "No, not at all. Why?" cevabını vermesi gerekir.',
       },
       {
         id: 'q81-3',
         questionType: 'lgs',
-        question: 'Selin always keeps my secrets and backs me up whenever I need her. That’s why I _____ her.',
+        question: 'Lily always keeps my secrets and backs me up whenever I need her. That’s why I _____ her.',
         options: ['argue with', 'count on', 'refuse', 'ignore'],
         correctIndex: 1,
         explanationTr: 'Sır tutan ve destekleyen birine güveniriz ("count on").',
@@ -447,10 +447,10 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Gençlerin Müzik ve Kitap Zevki',
         lines: [
-          { speaker: 'Ece', en: 'What type of music are you keen on, Burak?', tr: 'Ne tür müziğe meraklısın Burak?' },
-          { speaker: 'Burak', en: 'I prefer rock music to pop. I think pop sounds ridiculous.', tr: 'Rock müziği popa tercih ederim. Bence pop gülünç geliyor.' },
-          { speaker: 'Ece', en: 'Really? I can’t stand loud music. I find jazz relaxing and harmonic.', tr: 'Gerçekten mi? Yüksek sese katlanamıyorum. Cazı rahatlatıcı ve uyumlu buluyorum.' },
-          { speaker: 'Burak', en: 'Fair enough! Everyone has different tastes.', tr: 'Mantıklı! Herkesin zevki farklı.' },
+          { speaker: 'Kate', en: 'What type of music are you keen on, Ben?', tr: 'Ne tür müziğe meraklısın Ben?' },
+          { speaker: 'Ben', en: 'I prefer rock music to pop. I think pop sounds ridiculous.', tr: 'Rock müziği popa tercih ederim. Bence pop gülünç geliyor.' },
+          { speaker: 'Kate', en: 'Really? I can’t stand loud music. I find jazz relaxing and harmonic.', tr: 'Gerçekten mi? Yüksek sese katlanamıyorum. Cazı rahatlatıcı ve uyumlu buluyorum.' },
+          { speaker: 'Ben', en: 'Fair enough! Everyone has different tastes.', tr: 'Mantıklı! Herkesin zevki farklı.' },
         ],
       },
     },
@@ -479,17 +479,17 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
     fillInBlanks: [
       { id: 'fb82-1', before: 'I prefer trekking in the forest', after: 'staying at home.', answer: 'to', options: ['to', 'than', 'with'], translationTr: 'Ormanda yürüyüş yapmayı evde kalmaya tercih ederim.', explanationTr: '"prefer ... to ..." kalıbı kullanılır, "than" gelmez.' },
       { id: 'fb82-2', before: 'I can’t', after: 'heavy metal music; it gives me a headache.', answer: 'stand', options: ['stand', 'fond', 'keen'], translationTr: 'Heavy metal müziğe katlanamam; başımı ağrıtıyor.', explanationTr: '"can’t stand" = katlanamamak.' },
-      { id: 'fb82-3', before: 'Ela is very keen', after: 'reading detective novels.', answer: 'on', options: ['on', 'of', 'at'], translationTr: 'Ela polisiye roman okumaya çok meraklıdır.', explanationTr: '"keen on" (+ V-ing) ve "fond of" (+ V-ing) edatlarına dikkat!' },
+      { id: 'fb82-3', before: 'Sarah is very keen', after: 'reading detective novels.', answer: 'on', options: ['on', 'of', 'at'], translationTr: 'Sarah polisiye roman okumaya çok meraklıdır.', explanationTr: '"keen on" (+ V-ing) ve "fond of" (+ V-ing) edatlarına dikkat!' },
       { id: 'fb82-4', before: 'The view from the mountain was truly', after: '!', answer: 'impressive', options: ['impressive', 'unbearable', 'ridiculous'], translationTr: 'Dağdan görünen manzara gerçekten etkileyiciydi!', explanationTr: 'Olumlu bir ifade olduğu için "impressive" (etkileyici) doğrudur.' },
     ],
     listening: {
       title: 'Kamp Hafta Sonu ve Gençlerin Rutini',
       contextTr: 'LGS tarzı dinleme: İki gencin tercihlerini dinle ve karşılaştırma sorularını yanıtla.',
-      script: 'Hi! I am Emre. On weekends, I am crazy about camping in nature. First, my friends and I pitch our tents near the lake, then we go trekking and roast marshmallows around the campfire. My sister Aslı is totally different. She finds camping unbearable because of insects. She prefers reading gothic books and listening to harmonic classical music in her room.',
-      scriptTr: 'Selam! Ben Emre. Hafta sonları doğada kamp yapmaya bayılırım. Önce arkadaşlarımla göl kenarına çadırlarımızı kurarız, sonra yürüyüşe çıkar ve kamp ateşi etrafında marşmelov kızartırız. Kız kardeşim Aslı tamamen farklı. Böcekler yüzünden kamp yapmayı dayanılmaz buluyor. Odasında gotik kitaplar okumayı ve uyumlu klasik müzik dinlemeyi tercih ediyor.',
+      script: 'Hi! I am Max. On weekends, I am crazy about camping in nature. First, my friends and I pitch our tents near the lake, then we go trekking and roast marshmallows around the campfire. My sister Anna is totally different. She finds camping unbearable because of insects. She prefers reading gothic books and listening to harmonic classical music in her room.',
+      scriptTr: 'Selam! Ben Max. Hafta sonları doğada kamp yapmaya bayılırım. Önce arkadaşlarımla göl kenarına çadırlarımızı kurarız, sonra yürüyüşe çıkar ve kamp ateşi etrafında marşmelov kızartırız. Kız kardeşim Anna tamamen farklı. Böcekler yüzünden kamp yapmayı dayanılmaz buluyor. Odasında gotik kitaplar okumayı ve uyumlu klasik müzik dinlemeyi tercih ediyor.',
       questions: [
-        { id: 'lq82-1', question: 'Why does Aslı find camping unbearable?', options: ['Because of loud music', 'Because of insects', 'Because she hates trekking'], correctIndex: 1, explanationTr: 'Metinde "because of insects" (böcekler yüzünden) ifadesi geçiyor.' },
-        { id: 'lq82-2', question: 'What does Emre do right after pitching the tents?', options: ['Reads a book', 'Goes trekking', 'Listens to classical music'], correctIndex: 1, explanationTr: 'Çadırları kurduktan sonra yürüyüşe ("go trekking") çıkıyorlar.' },
+        { id: 'lq82-1', question: 'Why does Anna find camping unbearable?', options: ['Because of loud music', 'Because of insects', 'Because she hates trekking'], correctIndex: 1, explanationTr: 'Metinde "because of insects" (böcekler yüzünden) ifadesi geçiyor.' },
+        { id: 'lq82-2', question: 'What does Max do right after pitching the tents?', options: ['Reads a book', 'Goes trekking', 'Listens to classical music'], correctIndex: 1, explanationTr: 'Çadırları kurduktan sonra yürüyüşe ("go trekking") çıkıyorlar.' },
       ],
       orderTask: {
         id: 'lo82-1',
@@ -539,21 +539,21 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q82-1',
         questionType: 'reading-table',
-        stimulus: 'Weekend Preferences Table:\n• Ali: Jazz (✓) | Rock (✗) | Trekking (✓)\n• Ela: Jazz (✗) | Pop (✓) | Reading Sci-Fi (✓)\n• Mert: Heavy Metal (✓) | Camping (✓) | Sci-Fi (✗)',
+        stimulus: 'Weekend Preferences Table:\n• Sam: Jazz (✓) | Rock (✗) | Trekking (✓)\n• Sarah: Jazz (✗) | Pop (✓) | Reading Sci-Fi (✓)\n• Tom: Heavy Metal (✓) | Camping (✓) | Sci-Fi (✗)',
         question: 'Which statement is CORRECT according to the table?',
         options: [
-          'Ela is fond of listening to jazz music.',
-          'Ali prefers trekking to reading sci-fi.',
-          'Mert hates camping in nature.',
-          'Ali and Ela both love pop music.',
+          'Sarah is fond of listening to jazz music.',
+          'Sam prefers trekking to reading sci-fi.',
+          'Tom hates camping in nature.',
+          'Sam and Sarah both love pop music.',
         ],
         correctIndex: 1,
-        explanationTr: 'Tabloya göre Ali trekking sever (✓), Ela jazz sevmez (✗), Mert camping sever (✓).',
+        explanationTr: 'Tabloya göre Sam trekking sever (✓), Sarah jazz sevmez (✗), Tom camping sever (✓).',
       },
       {
         id: 'q82-2',
         questionType: 'dialogue',
-        stimulus: 'Deniz: What do you think about rap music?\nCan: _____. It gives me energy!',
+        stimulus: 'Sam: What do you think about rap music?\nCan: _____. It gives me energy!',
         question: 'Which phrase completes the dialogue?',
         options: [
           'It sounds unbearable.',
@@ -580,7 +580,7 @@ export const GRADES_7_TO_8_CONTENT: Record<string, UnitContent> = {
       {
         id: 'q82-4',
         questionType: 'lgs',
-        question: 'A: Why do you think Emre is a bit of a snob?\nB: Because he _____.',
+        question: 'A: Why do you think Max is a bit of a snob?\nB: Because he _____.',
         options: [
           'always respects everyone’s opinions',
           'thinks he is better than everyone else',

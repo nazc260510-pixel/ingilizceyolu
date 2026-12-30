@@ -113,11 +113,6 @@ function setModelCooldownFromError(model: string, err: unknown): void {
   modelCooldownUntil.set(model, Date.now() + 45 * 1000);
 }
 
-/**
- * Detects if a passage is formatted as a two-speaker dialogue (e.g. "A: ... / B: ..." or "Alice: ... / Tom: ...").
- * Returns the normalized dialogue script and the 2 distinct speaker labels when eligible for
- * Gemini multiSpeakerVoiceConfig (which requires exactly 2 speakers).
- */
 function detectTwoSpeakerDialogue(rawText: string): {
   isDialogue: boolean;
   speakers: [string, string] | null;
@@ -172,7 +167,8 @@ function detectTwoSpeakerDialogue(rawText: string): {
     'location',
   ]);
 
-  const speakerRegex = /^([A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü][A-Za-z0-9À-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü._' -]{0,20}):\s+(.+)$/;
+  const speakerRegex =
+    /^([A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü][A-Za-z0-9À-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü._' -]{0,20}):\s+(.+)$/;
 
   if (lines.length >= 2) {
     const foundOrder: string[] = [];
@@ -202,7 +198,6 @@ function detectTwoSpeakerDialogue(rawText: string): {
     }
   }
 
-  // Inline dialogue check: e.g. "A: Hi! B: Hello!" or "Sam: How are you? Mia: Great!"
   const inlineMatches = [
     ...normalized.matchAll(/(?:^|\s)([A-ZÀ-ÖØ-ÞÇĞİÖŞÜ][A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü]{0,14}):\s+/g),
   ];
@@ -386,9 +381,8 @@ async function synthesizeWithGemini38(
   const style = isElementary ? ELEMENTARY_STYLE : MIDDLE_SCHOOL_STYLE;
   const singleVoice = isElementary ? 'Puck' : 'Kore';
 
-  // Try multi-speaker Gemini 3.8 Flash TTS for two-speaker dialogues if not in cooldown
   if (dialogue.isDialogue && dialogue.speakers && !isModelInCooldown(TTS_38_MULTI_MODEL)) {
-    const multiVoices: [string, string] = isElementary ? ['Zephyr', 'Puck'] : ['Kore', 'Charon'];
+    const multiVoices: [string, string] = isElementary ? ['Aoede', 'Puck'] : ['Kore', 'Charon'];
     try {
       const inputBlocks = build38DialogueInput(dialogue.script, dialogue.speakers, style);
       const interaction = await audioAi.interactions.create({
@@ -424,7 +418,6 @@ async function synthesizeWithGemini38(
       if (status === 429) {
         setModelCooldownFromError(TTS_38_MULTI_MODEL, err);
       }
-      // Fall through to single-speaker Gemini 3.8 models
     }
   }
 
@@ -432,13 +425,7 @@ async function synthesizeWithGemini38(
   for (const model of [TTS_38_LITE_MODEL, TTS_38_MULTI_MODEL]) {
     if (isModelInCooldown(model)) continue;
     try {
-      return await synthesizeSingleWith38Model(
-        audioAi,
-        model,
-        dialogue.script,
-        style,
-        singleVoice
-      );
+      return await synthesizeSingleWith38Model(audioAi, model, dialogue.script, style, singleVoice);
     } catch (err: unknown) {
       lastErr = err;
       const status = getErrorStatus(err);
@@ -478,7 +465,7 @@ app.post('/api/tts', async (req: Request, res: Response) => {
   const audioAi = getAudioAiClient();
   if (!ai || !audioAi) {
     res.status(503).json({
-      error: 'Seslendirme servisi şu anda yapılandırılmamış. Lütfen daha sonra tekrar deneyin.',
+      error: 'GEMINI_API_KEY yapılandırılmamış. Settings > Secrets bölümünden ekleyin.',
     });
     return;
   }
@@ -495,15 +482,13 @@ app.post('/api/tts', async (req: Request, res: Response) => {
 
   const rawGrade = Number(req.body?.grade);
   const grade =
-    Number.isFinite(rawGrade) && rawGrade >= 2 && rawGrade <= 8
-      ? Math.round(rawGrade)
-      : 5;
+    Number.isFinite(rawGrade) && rawGrade >= 2 && rawGrade <= 8 ? Math.round(rawGrade) : 5;
   const isElementary = grade <= 4;
   const levelBucket = isElementary ? 'elem' : 'mid';
   const instructionPrompt = isElementary ? ELEMENTARY_PROMPT : MIDDLE_SCHOOL_PROMPT;
 
   const dialogue = detectTwoSpeakerDialogue(rawText);
-  const cacheKey = `v6:${levelBucket}:${dialogue.isDialogue ? 'multi' : 'single'}:${
+  const cacheKey = `v7:${levelBucket}:${dialogue.isDialogue ? 'multi' : 'single'}:${
     dialogue.speakers ? dialogue.speakers.join('|') : '-'
   }:${dialogue.script}`;
 
@@ -631,12 +616,11 @@ app.post('/api/tts', async (req: Request, res: Response) => {
     res.json({ ...entry, cached: false });
   } catch (err: unknown) {
     const status = getErrorStatus(err);
-
     if (status === 429) {
       console.warn('[TTS Quota] All Gemini TTS models currently rate-limited (429).');
       res.status(429).json({
         error:
-          'Günlük ücretsiz seslendirme kotası doldu. Lütfen Ayarlar > Gizli Anahtarlar (Settings > Secrets) bölümünden ücretli Gemini API anahtarı ekleyin veya daha sonra tekrar deneyin.',
+          'Günlük ücretsiz seslendirme kotası doldu (429). Lütfen Settings > Secrets bölümünden ücretli Gemini API anahtarı ekleyin veya daha sonra tekrar deneyin.',
       });
       return;
     }
@@ -644,14 +628,12 @@ app.post('/api/tts', async (req: Request, res: Response) => {
     console.error('[TTS API Error]', status ?? 'unknown', (err as Error)?.message || err);
 
     if (status === 401 || status === 403) {
-      res.status(502).json({
-        error: 'Seslendirme anahtarı doğrulanamadı.',
-      });
+      res.status(502).json({ error: `API anahtarı doğrulanamadı (${status}).` });
       return;
     }
 
     res.status(502).json({
-      error: 'Ses oluşturulurken bir bağlantı hatası oluştu. Lütfen tekrar deneyin.',
+      error: `Ses oluşturulurken bağlantı hatası (${status ?? 'network'}).`,
     });
   }
 });

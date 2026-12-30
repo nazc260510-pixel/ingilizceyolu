@@ -41,10 +41,10 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sınıfta Kelime Oyunu',
         lines: [
-          { speaker: 'Ece', en: 'Look, Ali! What is this?', tr: 'Bak Ali! Bu nedir?' },
-          { speaker: 'Ali', en: 'It is a kangaroo!', tr: 'Bu bir kanguru!' },
-          { speaker: 'Ece', en: 'And what is that? Is it a taxi?', tr: 'Peki şu nedir? Bu bir taksi mi?' },
-          { speaker: 'Ali', en: 'Yes! It is a yellow taxi.', tr: 'Evet! Bu sarı bir taksi.' },
+          { speaker: 'Kate', en: 'Look, Sam! What is this?', tr: 'Bak Sam! Bu nedir?' },
+          { speaker: 'Sam', en: 'It is a kangaroo!', tr: 'Bu bir kanguru!' },
+          { speaker: 'Kate', en: 'And what is that? Is it a taxi?', tr: 'Peki şu nedir? Bu bir taksi mi?' },
+          { speaker: 'Sam', en: 'Yes! It is a yellow taxi.', tr: 'Evet! Bu sarı bir taksi.' },
         ],
       },
     },
@@ -103,7 +103,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       title: 'My Word Book',
       levelLabel: 'Başlangıç · A1-',
       paragraphs: [
-        'Hello! I am Elif. This is my word book. Look at the pictures!',
+        'Hello! I am Lucy. This is my word book. Look at the pictures!',
         'Here is a yellow taxi and a fast train. I like the train! On the next page, there is an ambulance and a doctor.',
         'At the end of my book, there is a big cake and a lemon. English words are fun!',
       ],
@@ -150,10 +150,10 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
           formula: [
             { label: 'İyelik', example: 'My name', role: 'subject' },
             { label: 'Fiil', example: 'is', role: 'verb' },
-            { label: 'İsim', example: 'Deniz.', role: 'object' },
+            { label: 'İsim', example: 'Sam.', role: 'object' },
           ],
           examples: [
-            { en: 'Hello! I am Deniz.', tr: 'Merhaba! Ben Deniz.' },
+            { en: 'Hello! I am Sam.', tr: 'Merhaba! Ben Sam.' },
             { en: 'What is your name?', tr: 'Adın ne?' },
             { en: 'Nice to meet you!', tr: 'Tanıştığımıza memnun oldum!' },
           ],
@@ -174,23 +174,23 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
         title: 'Okul Bahçesinde Tanışma',
         lines: [
           { speaker: 'Maya', en: 'Hi! My name is Maya. What is your name?', tr: 'Selam! Benim adım Maya. Senin adın ne?' },
-          { speaker: 'Kerem', en: 'Hello Maya! I am Kerem. How are you?', tr: 'Merhaba Maya! Ben Kerem. Nasılsın?' },
+          { speaker: 'Leo', en: 'Hello Maya! I am Leo. How are you?', tr: 'Merhaba Maya! Ben Leo. Nasılsın?' },
           { speaker: 'Maya', en: 'I am great, thanks! And you?', tr: 'Harikayım, teşekkürler! Ya sen?' },
-          { speaker: 'Kerem', en: 'I am fine. Nice to meet you!', tr: 'İyiyim. Tanıştığımıza memnun oldum!' },
+          { speaker: 'Leo', en: 'I am fine. Nice to meet you!', tr: 'İyiyim. Tanıştığımıza memnun oldum!' },
         ],
       },
     },
     vocabulary: [
       { id: 'v22-1', en: 'hello', tr: 'merhaba', pronunciation: 'he-lo', category: 'Selamlaşma', exampleEn: 'Hello, friends!', exampleTr: 'Merhaba arkadaşlar!' },
-      { id: 'v22-2', en: 'hi', tr: 'selam', pronunciation: 'hay', category: 'Selamlaşma', exampleEn: 'Hi, I am Ali.', exampleTr: 'Selam, ben Ali.' },
+      { id: 'v22-2', en: 'hi', tr: 'selam', pronunciation: 'hay', category: 'Selamlaşma', exampleEn: 'Hi, I am Sam.', exampleTr: 'Selam, ben Sam.' },
       { id: 'v22-3', en: 'good morning', tr: 'günaydın', pronunciation: 'gud mor-ning', category: 'Selamlaşma', exampleEn: 'Good morning, teacher!', exampleTr: 'Günaydın öğretmenim!' },
-      { id: 'v22-4', en: 'good afternoon', tr: 'tünaydın', pronunciation: 'gud af-tır-nuun', category: 'Selamlaşma', exampleEn: 'Good afternoon, Ece.', exampleTr: 'Tünaydın Ece.' },
+      { id: 'v22-4', en: 'good afternoon', tr: 'tünaydın', pronunciation: 'gud af-tır-nuun', category: 'Selamlaşma', exampleEn: 'Good afternoon, Kate.', exampleTr: 'Tünaydın Kate.' },
       { id: 'v22-5', en: 'good evening', tr: 'iyi akşamlar', pronunciation: 'gud iiv-ning', category: 'Selamlaşma', exampleEn: 'Good evening, mom!', exampleTr: 'İyi akşamlar anne!' },
       { id: 'v22-6', en: 'goodbye', tr: 'hoşça kal', pronunciation: 'gud-bay', category: 'Vedalaşma', exampleEn: 'Goodbye, see you!', exampleTr: 'Hoşça kal, görüşürüz!' },
       { id: 'v22-7', en: 'fine', tr: 'iyi', pronunciation: 'fayn', category: 'Duygu', exampleEn: 'I am fine, thanks.', exampleTr: 'İyiyim, teşekkürler.' },
       { id: 'v22-8', en: 'great', tr: 'harika', pronunciation: 'greyt', category: 'Duygu', exampleEn: 'I am great today!', exampleTr: 'Bugün harikayım!' },
       { id: 'v22-9', en: 'okay', tr: 'idare eder / iyi', pronunciation: 'o-key', category: 'Duygu', exampleEn: 'I am okay.', exampleTr: 'İyiyim.' },
-      { id: 'v22-10', en: 'name', tr: 'isim / ad', pronunciation: 'neym', category: 'Tanışma', exampleEn: 'My name is Mert.', exampleTr: 'Benim adım Mert.' },
+      { id: 'v22-10', en: 'name', tr: 'isim / ad', pronunciation: 'neym', category: 'Tanışma', exampleEn: 'My name is Tom.', exampleTr: 'Benim adım Tom.' },
       { id: 'v22-11', en: 'friend', tr: 'arkadaş', pronunciation: 'frend', category: 'Tanışma', exampleEn: 'You are my friend.', exampleTr: 'Sen benim arkadaşımsın.' },
       { id: 'v22-12', en: 'thank you', tr: 'teşekkür ederim', pronunciation: 'tenk yuu', category: 'Nezaket', exampleEn: 'Thank you very much!', exampleTr: 'Çok teşekkür ederim!' },
     ],
@@ -203,7 +203,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'm22-6', left: 'name', right: 'isim' },
     ],
     fillInBlanks: [
-      { id: 'fb22-1', before: 'What is your', after: '? — My name is Ada.', answer: 'name', options: ['name', 'fine', 'hi'], translationTr: 'Adın ne? — Benim adım Ada.', explanationTr: 'İsim sorarken "What is your name?" kalıbını kullanırız.' },
+      { id: 'fb22-1', before: 'What is your', after: '? — My name is Anna.', answer: 'name', options: ['name', 'fine', 'hi'], translationTr: 'Adın ne? — Benim adım Anna.', explanationTr: 'İsim sorarken "What is your name?" kalıbını kullanırız.' },
       { id: 'fb22-2', before: 'How are', after: '? — I am fine, thanks.', answer: 'you', options: ['you', 'is', 'my'], translationTr: 'Nasılsın? — İyiyim, teşekkürler.', explanationTr: '"How are you?" doğru sorudur.' },
       { id: 'fb22-3', before: 'Good', after: ', teacher! (Sabah)', answer: 'morning', options: ['morning', 'evening', 'goodbye'], translationTr: 'Günaydın öğretmenim!', explanationTr: 'Sabahları "Good morning" deriz.' },
       { id: 'fb22-4', before: 'I am', after: ', thank you!', answer: 'great', options: ['great', 'name', 'hello'], translationTr: 'Harikayım, teşekkür ederim!', explanationTr: '"I am" sonrasında duygu bildiren "great" uygundur.' },
@@ -214,7 +214,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       script: 'Good morning! My name is Leo. I am fine today. This is my friend Sara. She is great. Goodbye, see you tomorrow!',
       scriptTr: 'Günaydın! Benim adım Leo. Bugün iyiyim. Bu benim arkadaşım Sara. O harika. Hoşça kal, yarın görüşürüz!',
       questions: [
-        { id: 'lq22-1', question: 'What is the boy’s name?', options: ['Leo', 'Ali', 'Tom'], correctIndex: 0, explanationTr: 'Metinde "My name is Leo" diyor.' },
+        { id: 'lq22-1', question: 'What is the boy’s name?', options: ['Leo', 'Sam', 'Tom'], correctIndex: 0, explanationTr: 'Metinde "My name is Leo" diyor.' },
         { id: 'lq22-2', question: 'How is Sara?', options: ['Great', 'Bad', 'Sad'], correctIndex: 0, explanationTr: 'Metinde "She is great" ifadesi geçiyor.' },
       ],
       orderTask: {
@@ -235,9 +235,9 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       title: 'New Friends at School',
       levelLabel: 'Başlangıç · A1-',
       paragraphs: [
-        'Good morning! Today is Monday. Ali meets a new friend at school.',
-        'Ali says, "Hi! I am Ali. What is your name?" The girl smiles and says, "Hello! My name is Defne."',
-        '"How are you, Defne?" asks Ali. "I am great, thanks! Nice to meet you!"',
+        'Good morning! Today is Monday. Sam meets a new friend at school.',
+        'Sam says, "Hi! I am Sam. What is your name?" The girl smiles and says, "Hello! My name is Emma."',
+        '"How are you, Emma?" asks Sam. "I am great, thanks! Nice to meet you!"',
       ],
       glossary: [
         { word: 'today', tr: 'bugün' },
@@ -247,13 +247,13 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
         { word: 'asks', tr: 'sorar' },
       ],
       questions: [
-        { id: 'rq22-1', question: 'What is the girl’s name?', options: ['Defne', 'Ece', 'Maya'], correctIndex: 0, explanationTr: 'Kız "My name is Defne" diyor.' },
-        { id: 'rq22-2', question: 'How is Defne?', options: ['Great', 'Tired', 'Angry'], correctIndex: 0, explanationTr: 'Defne "I am great, thanks!" diye cevap veriyor.' },
+        { id: 'rq22-1', question: 'What is the girl’s name?', options: ['Emma', 'Kate', 'Maya'], correctIndex: 0, explanationTr: 'Kız "My name is Emma" diyor.' },
+        { id: 'rq22-2', question: 'How is Emma?', options: ['Great', 'Tired', 'Angry'], correctIndex: 0, explanationTr: 'Emma "I am great, thanks!" diye cevap veriyor.' },
       ],
     },
     writing: {
       scramble: [
-        { id: 'ws22-1', promptTr: 'Benim adım Ali.', correctSentence: 'My name is Ali.', words: ['Ali.', 'name', 'My', 'is'] },
+        { id: 'ws22-1', promptTr: 'Benim adım Sam.', correctSentence: 'My name is Sam.', words: ['Sam.', 'name', 'My', 'is'] },
         { id: 'ws22-2', promptTr: 'İyiyim, teşekkürler.', correctSentence: 'I am fine, thanks.', words: ['thanks.', 'am', 'I', 'fine,'] },
       ],
       translate: [
@@ -262,8 +262,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       ],
     },
     quiz: [
-      { id: 'q22-1', question: 'A: How are you?\nB: _____', options: ['My name is Ece.', 'I am fine, thanks.', 'Goodbye.', 'It is a cake.'], correctIndex: 1, explanationTr: '"Nasılsın?" sorusuna "I am fine, thanks." cevabı verilir.' },
-      { id: 'q22-2', question: 'A: _____ is your name?\nB: I am Mert.', options: ['How', 'Who', 'What', 'It'], correctIndex: 2, explanationTr: 'İsim sorarken "What" soru kelimesi kullanılır.' },
+      { id: 'q22-1', question: 'A: How are you?\nB: _____', options: ['My name is Kate.', 'I am fine, thanks.', 'Goodbye.', 'It is a cake.'], correctIndex: 1, explanationTr: '"Nasılsın?" sorusuna "I am fine, thanks." cevabı verilir.' },
+      { id: 'q22-2', question: 'A: _____ is your name?\nB: I am Tom.', options: ['How', 'Who', 'What', 'It'], correctIndex: 2, explanationTr: 'İsim sorarken "What" soru kelimesi kullanılır.' },
       { id: 'q22-3', question: 'Okuldan ayrılırken hangisini söyleriz?', options: ['Good morning', 'Goodbye', 'Nice to meet you', 'Hello'], correctIndex: 1, explanationTr: 'Ayrılırken "Goodbye" (hoşça kal) denir.' },
       { id: 'q22-4', question: 'A: Nice to meet you!\nB: _____', options: ['Good night.', 'Me too! Nice to meet you.', 'It is a taxi.', 'I am five.'], correctIndex: 1, explanationTr: 'Tanışma ifadesine "Nice to meet you, too." ile karşılık verilir.' },
     ],
@@ -304,9 +304,9 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
         title: 'Kütüphane Kaydı',
         lines: [
           { speaker: 'Officer', en: 'Good afternoon! What is your name?', tr: 'Tünaydın! Adın ne?' },
-          { speaker: 'Cem', en: 'My name is Cem.', tr: 'Benim adım Cem.' },
+          { speaker: 'Ben', en: 'My name is Ben.', tr: 'Benim adım Ben.' },
           { speaker: 'Officer', en: 'Spell your name, please.', tr: 'Lütfen adını kodlar mısın?' },
-          { speaker: 'Cem', en: 'C - E - M. And I am nine years old.', tr: 'C - E - M. Ve dokuz yaşındayım.' },
+          { speaker: 'Ben', en: 'C - E - M. And I am nine years old.', tr: 'C - E - M. Ve dokuz yaşındayım.' },
         ],
       },
     },
@@ -339,10 +339,10 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Doğum Günü Daveti',
       contextTr: 'Konuşmayı dinle ve yaş ile sayı bilgilerini yakala.',
-      script: 'Hi! My name is Bora. B - O - R - A. I am nine years old today! There are fifteen balloons and twenty cupcakes at my party. See you soon!',
-      scriptTr: 'Selam! Benim adım Bora. B - O - R - A. Bugün dokuz yaşındayım! Partimde on beş balon ve yirmi kapkek var. Yakında görüşürüz!',
+      script: 'Hi! My name is Jack. B - O - R - A. I am nine years old today! There are fifteen balloons and twenty cupcakes at my party. See you soon!',
+      scriptTr: 'Selam! Benim adım Jack. B - O - R - A. Bugün dokuz yaşındayım! Partimde on beş balon ve yirmi kapkek var. Yakında görüşürüz!',
       questions: [
-        { id: 'lq31-1', question: 'How old is Bora?', options: ['Eight', 'Nine', 'Twelve'], correctIndex: 1, explanationTr: 'Bora "I am nine years old" diyor.' },
+        { id: 'lq31-1', question: 'How old is Jack?', options: ['Eight', 'Nine', 'Twelve'], correctIndex: 1, explanationTr: 'Jack "I am nine years old" diyor.' },
         { id: 'lq31-2', question: 'How many cupcakes are there?', options: ['Fifteen', 'Twenty', 'Eleven'], correctIndex: 1, explanationTr: 'Metinde "twenty cupcakes" deniyor.' },
       ],
       orderTask: {
@@ -364,8 +364,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       levelLabel: 'A1-',
       paragraphs: [
         'Good morning! Today is the first day of Grade 3. Everyone is happy.',
-        'My teacher says, "Hello! I am Ms. Kaya. Spell your name and say your age!"',
-        'I stand up and say, "I am Zeynep. Z-E-Y-N-E-P. I am eight years old. Nice to meet you!"',
+        'My teacher says, "Hello! I am Ms. Smith. Spell your name and say your age!"',
+        'I stand up and say, "I am Mia. Z-E-Y-N-E-P. I am eight years old. Nice to meet you!"',
       ],
       glossary: [
         { word: 'first day', tr: 'ilk gün' },
@@ -374,8 +374,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
         { word: 'stand up', tr: 'ayağa kalkmak' },
       ],
       questions: [
-        { id: 'rq31-1', question: 'Who is the teacher?', options: ['Ms. Kaya', 'Mr. Ali', 'Ms. Ece'], correctIndex: 0, explanationTr: 'Öğretmen "I am Ms. Kaya" diyor.' },
-        { id: 'rq31-2', question: 'How old is Zeynep?', options: ['Seven', 'Eight', 'Ten'], correctIndex: 1, explanationTr: 'Zeynep "I am eight years old" diyor.' },
+        { id: 'rq31-1', question: 'Who is the teacher?', options: ['Ms. Smith', 'Mr. Sam', 'Ms. Kate'], correctIndex: 0, explanationTr: 'Öğretmen "I am Ms. Smith" diyor.' },
+        { id: 'rq31-2', question: 'How old is Mia?', options: ['Seven', 'Eight', 'Ten'], correctIndex: 1, explanationTr: 'Mia "I am eight years old" diyor.' },
       ],
     },
     writing: {
@@ -391,7 +391,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
     quiz: [
       { id: 'q31-1', question: 'Twelve + eight = _____', options: ['eighteen', 'nineteen', 'twenty', 'fifteen'], correctIndex: 2, explanationTr: '12 + 8 = 20 (twenty).' },
       { id: 'q31-2', question: 'A: Spell your name, please.\nB: _____', options: ['M-E-R-T', 'I am fine', 'Good morning', 'I am nine'], correctIndex: 0, explanationTr: 'Kodlama (spell) istendiğinde harf harf söylenir.' },
-      { id: 'q31-3', question: 'A: How old are you?\nB: _____', options: ['I am great.', 'I am nine years old.', 'My name is Ali.', 'See you soon.'], correctIndex: 1, explanationTr: 'Yaş sorusuna sayı ile cevap verilir.' },
+      { id: 'q31-3', question: 'A: How old are you?\nB: _____', options: ['I am great.', 'I am nine years old.', 'My name is Sam.', 'See you soon.'], correctIndex: 1, explanationTr: 'Yaş sorusuna sayı ile cevap verilir.' },
       { id: 'q31-4', question: 'Hangisi bir vedalaşma ifadesidir?', options: ['Good morning', 'Take care', 'Hello', 'Welcome'], correctIndex: 1, explanationTr: '"Take care" (kendine iyi bak) vedalaşırken söylenir.' },
     ],
   },
@@ -420,11 +420,11 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Aile Albümü',
         lines: [
-          { speaker: 'Deniz', en: 'Look at this photo! This is my family.', tr: 'Bu fotoğrafa bak! Bu benim ailem.' },
-          { speaker: 'Efe', en: 'Who is he?', tr: 'O kim?' },
-          { speaker: 'Deniz', en: 'He is my grandfather. He is very kind.', tr: 'O benim dedem. Çok naziktir.' },
-          { speaker: 'Efe', en: 'And who is this little girl?', tr: 'Peki bu küçük kız kim?' },
-          { speaker: 'Deniz', en: 'She is my sister, Ela.', tr: 'O benim kız kardeşim, Ela.' },
+          { speaker: 'Sam', en: 'Look at this photo! This is my family.', tr: 'Bu fotoğrafa bak! Bu benim ailem.' },
+          { speaker: 'Ben', en: 'Who is he?', tr: 'O kim?' },
+          { speaker: 'Sam', en: 'He is my grandfather. He is very kind.', tr: 'O benim dedem. Çok naziktir.' },
+          { speaker: 'Ben', en: 'And who is this little girl?', tr: 'Peki bu küçük kız kim?' },
+          { speaker: 'Sam', en: 'She is my sister, Sarah.', tr: 'O benim kız kardeşim, Sarah.' },
         ],
       },
     },
@@ -455,12 +455,12 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       { id: 'fb32-4', before: 'This is my', after: 'family.', answer: 'big', options: ['big', 'she', 'who'], translationTr: 'Bu benim büyük ailem.', explanationTr: '"family" ismini niteleyen sıfat "big" (büyük) olmalıdır.' },
     ],
     listening: {
-      title: 'Arda’nın Ailesi',
-      contextTr: 'Arda’nın ailesini tanıttığı kısa metni dinle.',
-      script: 'Hi! I am Arda. There are five people in my family: my mother, my father, my big sister, my baby brother, and me. My grandfather and grandmother live near our house.',
-      scriptTr: 'Selam! Ben Arda. Ailemde beş kişi var: annem, babam, ablam, bebek erkek kardeşim ve ben. Dedem ve büyükannem evimizin yakınında yaşıyor.',
+      title: 'Leo’nun Ailesi',
+      contextTr: 'Leo’nun ailesini tanıttığı kısa metni dinle.',
+      script: 'Hi! I am Leo. There are five people in my family: my mother, my father, my big sister, my baby brother, and me. My grandfather and grandmother live near our house.',
+      scriptTr: 'Selam! Ben Leo. Ailemde beş kişi var: annem, babam, ablam, bebek erkek kardeşim ve ben. Dedem ve büyükannem evimizin yakınında yaşıyor.',
       questions: [
-        { id: 'lq32-1', question: 'How many people are in Arda’s family?', options: ['Four', 'Five', 'Six'], correctIndex: 1, explanationTr: 'Metinde "There are five people" deniyor.' },
+        { id: 'lq32-1', question: 'How many people are in Leo’s family?', options: ['Four', 'Five', 'Six'], correctIndex: 1, explanationTr: 'Metinde "There are five people" deniyor.' },
         { id: 'lq32-2', question: 'Who is the baby?', options: ['His sister', 'His brother', 'His cousin'], correctIndex: 1, explanationTr: 'Metinde "my baby brother" ifadesi var.' },
       ],
       orderTask: {
@@ -482,7 +482,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       levelLabel: 'A1-',
       paragraphs: [
         'On Sunday, my family goes to the park. My father brings sandwiches and my mother brings juice.',
-        'My uncle and aunt come too. I play ball with my cousin, Emre. My grandmother sits under a big tree with my grandfather.',
+        'My uncle and aunt come too. I play ball with my cousin, Max. My grandmother sits under a big tree with my grandfather.',
         'I love my family very much!',
       ],
       glossary: [
@@ -494,7 +494,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       ],
       questions: [
         { id: 'rq32-1', question: 'Who brings juice?', options: ['Father', 'Mother', 'Uncle'], correctIndex: 1, explanationTr: '"my mother brings juice" yazıyor.' },
-        { id: 'rq32-2', question: 'Who does the writer play ball with?', options: ['Cousin Emre', 'Baby brother', 'Grandfather'], correctIndex: 0, explanationTr: 'Yazar kuzeni Emre ile top oynuyor.' },
+        { id: 'rq32-2', question: 'Who does the writer play ball with?', options: ['Cousin Max', 'Baby brother', 'Grandfather'], correctIndex: 0, explanationTr: 'Yazar kuzeni Max ile top oynuyor.' },
       ],
     },
     writing: {
@@ -550,10 +550,10 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sınıfta İzin İsteme',
         lines: [
-          { speaker: 'Tuna', en: 'May I come in, teacher?', tr: 'İçeri girebilir miyim öğretmenim?' },
+          { speaker: 'Jack', en: 'May I come in, teacher?', tr: 'İçeri girebilir miyim öğretmenim?' },
           { speaker: 'Teacher', en: 'Yes, you may. Sit down, please.', tr: 'Evet, girebilirsin. Lütfen otur.' },
-          { speaker: 'Tuna', en: 'Thank you! Can you give me a sharpener, Ela?', tr: 'Teşekkürler! Bana kalemtıraş verir misin Ela?' },
-          { speaker: 'Ela', en: 'Sure, here you are.', tr: 'Tabii, buyur.' },
+          { speaker: 'Jack', en: 'Thank you! Can you give me a sharpener, Sarah?', tr: 'Teşekkürler! Bana kalemtıraş verir misin Sarah?' },
+          { speaker: 'Sarah', en: 'Sure, here you are.', tr: 'Tabii, buyur.' },
         ],
       },
     },
@@ -586,11 +586,11 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'İngilizce Dersinde Kurallar',
       contextTr: 'Öğretmenin sınıf kurallarını dinle ve soruları yanıtla.',
-      script: 'Good morning, class! Please be quiet and open your books to page thirty-five. Deniz, can you clean the board, please? Yes, thank you! If you need an eraser or a ruler, just ask politely.',
-      scriptTr: 'Günaydın sınıf! Lütfen sessiz olun ve kitaplarınızın otuz beşinci sayfasını açın. Deniz, tahtayı silebilir misin lütfen? Evet, teşekkürler! Silgiye veya cetvele ihtiyacınız olursa kibarca isteyin.',
+      script: 'Good morning, class! Please be quiet and open your books to page thirty-five. Sam, can you clean the board, please? Yes, thank you! If you need an eraser or a ruler, just ask politely.',
+      scriptTr: 'Günaydın sınıf! Lütfen sessiz olun ve kitaplarınızın otuz beşinci sayfasını açın. Sam, tahtayı silebilir misin lütfen? Evet, teşekkürler! Silgiye veya cetvele ihtiyacınız olursa kibarca isteyin.',
       questions: [
         { id: 'lq41-1', question: 'Which page should students open?', options: ['Page 25', 'Page 35', 'Page 50'], correctIndex: 1, explanationTr: 'Öğretmen "page thirty-five" (35) diyor.' },
-        { id: 'lq41-2', question: 'What does Deniz do?', options: ['Opens the window', 'Cleans the board', 'Gives a ruler'], correctIndex: 1, explanationTr: 'Öğretmen Deniz’den tahtayı silmesini istiyor.' },
+        { id: 'lq41-2', question: 'What does Sam do?', options: ['Opens the window', 'Cleans the board', 'Gives a ruler'], correctIndex: 1, explanationTr: 'Öğretmen Sam’den tahtayı silmesini istiyor.' },
       ],
       orderTask: {
         id: 'lo41-1',
@@ -637,7 +637,7 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       ],
     },
     quiz: [
-      { id: 'q41-1', question: 'A: May I go out?\nB: _____', options: ['Yes, you may.', 'I am ten.', 'It is a ruler.', 'My name is Ali.'], correctIndex: 0, explanationTr: '"May I...?" sorusuna "Yes, you may." veya "Sorry, not right now." ile yanıt verilir.' },
+      { id: 'q41-1', question: 'A: May I go out?\nB: _____', options: ['Yes, you may.', 'I am ten.', 'It is a ruler.', 'My name is Sam.'], correctIndex: 0, explanationTr: '"May I...?" sorusuna "Yes, you may." veya "Sorry, not right now." ile yanıt verilir.' },
       { id: 'q41-2', question: 'A: Give me the eraser, please.\nB: _____. (Buyur)', options: ['Be quiet.', 'Here you are.', 'Clean the board.', 'Come in.'], correctIndex: 1, explanationTr: '"Buyur" anlamındaki ifade "Here you are."dır.' },
       { id: 'q41-3', question: 'Öğretmenin söylediğini duymadığında hangisini dersin?', options: ['Say that again, please.', 'Open your book.', 'Go to sleep.', 'Turn on the light.'], correctIndex: 0, explanationTr: 'Tekrar etmesini istemek için "Say that again, please." deriz.' },
       { id: 'q41-4', question: 'Forty + ten = _____', options: ['thirty', 'forty-five', 'fifty', 'twenty'], correctIndex: 2, explanationTr: '40 + 10 = 50 (fifty).' },
@@ -669,9 +669,9 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Uluslararası Kamp',
         lines: [
-          { speaker: 'Zeynep', en: 'Hi! Where are you from?', tr: 'Selam! Nerelisin?' },
+          { speaker: 'Mia', en: 'Hi! Where are you from?', tr: 'Selam! Nerelisin?' },
           { speaker: 'Kenji', en: 'I am from Japan. I am Japanese. And you?', tr: 'Japonyalıyım. Japonum. Ya sen?' },
-          { speaker: 'Zeynep', en: 'I am from Türkiye. I am Turkish.', tr: 'Türkiyeliyim. Türküm.' },
+          { speaker: 'Mia', en: 'I am from Türkiye. I am Turkish.', tr: 'Türkiyeliyim. Türküm.' },
           { speaker: 'Kenji', en: 'Great! Look, Sofia is from Germany. She is German!', tr: 'Harika! Bak, Sofia Almanyalı. O Alman!' },
         ],
       },
@@ -705,8 +705,8 @@ export const GRADES_2_TO_4_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Dört Arkadaş, Dört Ülke',
       contextTr: 'Çocukların hangi ülkeden geldiklerini dinle.',
-      script: 'Hello! We are at the World Children’s Day festival. Lucas is from Germany, he is German. Elena is from Spain, she is Spanish. Aoi is from Japan, and I am Kerem from Türkiye. We love friendship!',
-      scriptTr: 'Merhaba! Dünya Çocuk Günü festivalindeyiz. Lucas Almanyalı, o Alman. Elena İspanyalı, o İspanyol. Aoi Japonyalı ve ben Türkiyeli Kerem. Arkadaşlığı seviyoruz!',
+      script: 'Hello! We are at the World Children’s Day festival. Lucas is from Germany, he is German. Elena is from Spain, she is Spanish. Aoi is from Japan, and I am Leo from Türkiye. We love friendship!',
+      scriptTr: 'Merhaba! Dünya Çocuk Günü festivalindeyiz. Lucas Almanyalı, o Alman. Elena İspanyalı, o İspanyol. Aoi Japonyalı ve ben Türkiyeli Leo. Arkadaşlığı seviyoruz!',
       questions: [
         { id: 'lq42-1', question: 'Where is Elena from?', options: ['Germany', 'Spain', 'Italy'], correctIndex: 1, explanationTr: 'Metinde "Elena is from Spain" deniyor.' },
         { id: 'lq42-2', question: 'What nationality is Lucas?', options: ['German', 'Japanese', 'Turkish'], correctIndex: 0, explanationTr: 'Lucas Almanyalı ve Alman (German)dır.' },

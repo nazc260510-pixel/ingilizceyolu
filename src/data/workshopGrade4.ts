@@ -42,8 +42,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       {
         "en": "clean the board",
         "tr": "tahtayı sil",
-        "exampleEn": "Clean the board, Mert.",
-        "exampleTr": "Tahtayı sil Mert."
+        "exampleEn": "Clean the board, Tom.",
+        "exampleTr": "Tahtayı sil Tom."
       },
       {
         "en": "turn on the lights",
@@ -480,8 +480,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       {
         "en": "Pakistan / Pakistani",
         "tr": "Pakistan / Pakistanlı",
-        "exampleEn": "Ali is Pakistani.",
-        "exampleTr": "Ali Pakistanlı."
+        "exampleEn": "Sam is Pakistani.",
+        "exampleTr": "Sam Pakistanlı."
       },
       {
         "en": "north",
@@ -577,12 +577,12 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Our International Club",
-      "textEn": "Hello! I am Elif, and I am from Turkey. I live in Izmir, in the west of my country. Today I meet three friends online. Lucas is from Germany—he is German. Sakura is Japanese, and Leo is from Italy! We share flags and learn about different countries!",
-      "textTr": "Merhaba! Ben Elif ve Türkiyeliyim. Ülkemin batısındaki İzmir’de yaşıyorum. Bugün çevrim içi olarak üç arkadaşla tanışıyorum. Lucas Almanya’dan—o Alman. Sakura Japon ve Leo İtalya’dan! Bayraklarımızı paylaşıyor ve farklı ülkeleri öğreniyoruz!",
+      "textEn": "Hello! I am Lucy, and I am from Turkey. I live in Izmir, in the west of my country. Today I meet three friends online. Lucas is from Germany—he is German. Sakura is Japanese, and Leo is from Italy! We share flags and learn about different countries!",
+      "textTr": "Merhaba! Ben Lucy ve Türkiyeliyim. Ülkemin batısındaki İzmir’de yaşıyorum. Bugün çevrim içi olarak üç arkadaşla tanışıyorum. Lucas Almanya’dan—o Alman. Sakura Japon ve Leo İtalya’dan! Bayraklarımızı paylaşıyor ve farklı ülkeleri öğreniyoruz!",
       "questions": [
         {
           "id": "w42-r1",
-          "statementEn": "Elif lives in the east of Turkey.",
+          "statementEn": "Lucy lives in the east of Turkey.",
           "isTrue": false,
           "explanationTr": "Yanlış! İzmir Türkiye’nin batısındadır (\"in the west\")."
         },
@@ -1057,19 +1057,19 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       {
         "id": "w43-g1",
         "before": "",
-        "after": "bike is this? — It is Mert’s bike.",
+        "after": "bike is this? — It is Tom’s bike.",
         "options": [
           "Whose",
           "Who",
           "Where"
         ],
         "answer": "Whose",
-        "translationTr": "Bu kimin bisikleti? — Mert’in bisikleti.",
+        "translationTr": "Bu kimin bisikleti? — Tom’un bisikleti.",
         "explanationTr": "Eşyanın sahibini sorarken \"Whose\" (Kimin) kullanılır."
       },
       {
         "id": "w43-g2",
-        "before": "Selin has a flute. This is",
+        "before": "Lily has a flute. This is",
         "after": "flute.",
         "options": [
           "her",
@@ -1077,12 +1077,12 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
           "my"
         ],
         "answer": "her",
-        "translationTr": "Selin’in flütü var. Bu onun flütü.",
-        "explanationTr": "Selin kız olduğu için \"her\" kullanılır."
+        "translationTr": "Lily’nin flütü var. Bu onun flütü.",
+        "explanationTr": "Lily kız olduğu için \"her\" kullanılır."
       },
       {
         "id": "w43-g3",
-        "before": "Ali can run fast,",
+        "before": "Sam can run fast,",
         "after": "he can’t dive.",
         "options": [
           "but",
@@ -1090,7 +1090,7 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
           "or"
         ],
         "answer": "but",
-        "translationTr": "Ali hızlı koşabilir ama dalamaz.",
+        "translationTr": "Sam hızlı koşabilir ama dalamaz.",
         "explanationTr": "Olumlu ve olumsuz yetenekleri bağlarken \"but\" (ama) kullanılır."
       },
       {
@@ -1108,7 +1108,7 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       },
       {
         "id": "w43-g5",
-        "before": "This is Emre.",
+        "before": "This is Max.",
         "after": "bag is blue.",
         "options": [
           "His",
@@ -1116,8 +1116,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
           "She"
         ],
         "answer": "His",
-        "translationTr": "Bu Emre. Onun çantası mavidir.",
-        "explanationTr": "Emre erkek olduğu için \"His\" kullanılır."
+        "translationTr": "Bu Max. Onun çantası mavidir.",
+        "explanationTr": "Max erkek olduğu için \"His\" kullanılır."
       }
     ],
     "speaking": [
@@ -1339,30 +1339,30 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Weekend Hobbies",
-      "textEn": "Hello! I am Emre. On weekends, I have lots of free time! I like riding my bike in the park and playing table tennis with my cousin. I enjoy reading comics before dinner, too. I dislike watching scary movies, so I prefer watching funny cartoons!",
-      "textTr": "Merhaba! Ben Emre. Hafta sonları çok boş zamanım oluyor! Parkta bisiklete binmeyi ve kuzenimle masa tenisi oynamayı seviyorum. Akşam yemeğinden önce çizgi roman okumaktan da hoşlanıyorum. Korkunç filmler izlemeyi sevmem, bu yüzden komik çizgi filmler izlemeyi tercih ederim!",
+      "textEn": "Hello! I am Max. On weekends, I have lots of free time! I like riding my bike in the park and playing table tennis with my cousin. I enjoy reading comics before dinner, too. I dislike watching scary movies, so I prefer watching funny cartoons!",
+      "textTr": "Merhaba! Ben Max. Hafta sonları çok boş zamanım oluyor! Parkta bisiklete binmeyi ve kuzenimle masa tenisi oynamayı seviyorum. Akşam yemeğinden önce çizgi roman okumaktan da hoşlanıyorum. Korkunç filmler izlemeyi sevmem, bu yüzden komik çizgi filmler izlemeyi tercih ederim!",
       "questions": [
         {
           "id": "w44-r1",
-          "statementEn": "Emre likes riding his bike in the park.",
+          "statementEn": "Max likes riding his bike in the park.",
           "isTrue": true,
           "explanationTr": "Doğru! Parkta bisiklete binmeyi seviyor."
         },
         {
           "id": "w44-r2",
-          "statementEn": "Emre plays table tennis with his teacher.",
+          "statementEn": "Max plays table tennis with his teacher.",
           "isTrue": false,
           "explanationTr": "Yanlış! Kuzeniyle (\"with my cousin\") oynuyor."
         },
         {
           "id": "w44-r3",
-          "statementEn": "Emre likes reading comics before dinner.",
+          "statementEn": "Max likes reading comics before dinner.",
           "isTrue": true,
           "explanationTr": "Doğru! Akşam yemeğinden önce çizgi roman okuyor."
         },
         {
           "id": "w44-r4",
-          "statementEn": "Emre loves scary movies.",
+          "statementEn": "Max loves scary movies.",
           "isTrue": false,
           "explanationTr": "Yanlış! Korkunç filmleri sevmiyor (\"dislike watching scary movies\")."
         }
@@ -1730,15 +1730,15 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       }
     ],
     "reading": {
-      "title": "Duru’s Weekday Routine",
-      "textEn": "Hi! I am Duru. On weekdays, I get up at seven o’clock in the morning. I wash my face, brush my teeth, and have breakfast with my parents. At eight o’clock, I go to school by bus. In the afternoon, I come home at three, do my homework, and play with my cat!",
-      "textTr": "Selam! Ben Duru. Hafta içi sabah saat yedide kalkarım. Yüzümü yıkarım, dişlerimi fırçalarım ve anne babamla kahvaltı yaparım. Saat sekizde otobüsle okula giderim. Öğleden sonra üçte eve gelir, ödevimi yapar ve kedimle oynarım!",
+      "title": "Kate’s Weekday Routine",
+      "textEn": "Hi! I am Kate. On weekdays, I get up at seven o’clock in the morning. I wash my face, brush my teeth, and have breakfast with my parents. At eight o’clock, I go to school by bus. In the afternoon, I come home at three, do my homework, and play with my cat!",
+      "textTr": "Selam! Ben Kate. Hafta içi sabah saat yedide kalkarım. Yüzümü yıkarım, dişlerimi fırçalarım ve anne babamla kahvaltı yaparım. Saat sekizde otobüsle okula giderim. Öğleden sonra üçte eve gelir, ödevimi yapar ve kedimle oynarım!",
       "questions": [
         {
           "id": "w45-r1",
-          "statementEn": "Duru gets up at eight o’clock.",
+          "statementEn": "Kate gets up at eight o’clock.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Duru saat yedide (\"at seven o’clock\") kalkıyor."
+          "explanationTr": "Yanlış! Kate saat yedide (\"at seven o’clock\") kalkıyor."
         },
         {
           "id": "w45-r2",
@@ -1748,7 +1748,7 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
         },
         {
           "id": "w45-r3",
-          "statementEn": "Duru comes home at three in the afternoon.",
+          "statementEn": "Kate comes home at three in the afternoon.",
           "isTrue": true,
           "explanationTr": "Doğru! Öğleden sonra üçte eve geliyor."
         },
@@ -2540,20 +2540,20 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Jobs in Our Town",
-      "textEn": "Every person in our town has an important job! Mr. Demir is a doctor, and Ms. Seda is a nurse—they work at the city hospital. My neighbor Ali is a firefighter at the fire station. My sister wants to be a vet because she loves cats and dogs. What do you want to be?",
-      "textTr": "Kasabamızdaki herkesin önemli bir mesleği var! Bay Demir doktor, Bayan Seda hemşire—şehir hastanesinde çalışıyorlar. Komşumuz Ali itfaiye istasyonunda bir itfaiyeci. Kız kardeşim kedi ve köpekleri çok sevdiği için veteriner olmak istiyor. Sen ne olmak istiyorsun?",
+      "textEn": "Every person in our town has an important job! Mr. Brown is a doctor, and Ms. Sarah is a nurse—they work at the city hospital. My neighbor Sam is a firefighter at the fire station. My sister wants to be a vet because she loves cats and dogs. What do you want to be?",
+      "textTr": "Kasabamızdaki herkesin önemli bir mesleği var! Bay Demir doktor, Bayan Sarah hemşire—şehir hastanesinde çalışıyorlar. Komşumuz Sam itfaiye istasyonunda bir itfaiyeci. Kız kardeşim kedi ve köpekleri çok sevdiği için veteriner olmak istiyor. Sen ne olmak istiyorsun?",
       "questions": [
         {
           "id": "w47-r1",
-          "statementEn": "Mr. Demir and Ms. Seda work at the hospital.",
+          "statementEn": "Mr. Brown and Ms. Sarah work at the hospital.",
           "isTrue": true,
           "explanationTr": "Doğru! Doktor ve hemşire şehir hastanesinde çalışıyorlar."
         },
         {
           "id": "w47-r2",
-          "statementEn": "Ali is a police officer.",
+          "statementEn": "Sam is a police officer.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Komşuları Ali bir itfaiyecidir (\"firefighter\")."
+          "explanationTr": "Yanlış! Komşuları Sam bir itfaiyecidir (\"firefighter\")."
         },
         {
           "id": "w47-r3",
@@ -3147,8 +3147,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       },
       {
         "id": "w48-s4",
-        "speakerPromptEn": "What is Ece wearing today?",
-        "speakerPromptTr": "Ece bugün ne giyiyor?",
+        "speakerPromptEn": "What is Kate wearing today?",
+        "speakerPromptTr": "Kate bugün ne giyiyor?",
         "options": [
           "She is wearing a pink dress!",
           "She is from Japan.",
@@ -3188,8 +3188,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       {
         "en": "curly hair",
         "tr": "kıvırcık saç",
-        "exampleEn": "Ada has got curly hair.",
-        "exampleTr": "Ada’nın kıvırcık saçı var."
+        "exampleEn": "Anna has got curly hair.",
+        "exampleTr": "Anna’nın kıvırcık saçı var."
       },
       {
         "en": "wavy hair",
@@ -3242,8 +3242,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       {
         "en": "glasses",
         "tr": "gözlük",
-        "exampleEn": "Kerem wears glasses.",
-        "exampleTr": "Kerem gözlük takar."
+        "exampleEn": "Leo wears glasses.",
+        "exampleTr": "Leo gözlük takar."
       },
       {
         "en": "middle-aged",
@@ -3261,8 +3261,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
     "listening": [
       {
         "id": "w49-l1",
-        "audioText": "What does Nil look like? She has got long curly hair and hazel eyes.",
-        "promptTr": "Nil’in saçı nasıldır?",
+        "audioText": "What does Anna look like? She has got long curly hair and hazel eyes.",
+        "promptTr": "Anna’nın saçı nasıldır?",
         "options": [
           "Long and curly",
           "Short and straight",
@@ -3287,8 +3287,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       },
       {
         "id": "w49-l3",
-        "audioText": "Is Mert short? No, he is tall and slim.",
-        "promptTr": "Mert nasıl tarif ediliyor?",
+        "audioText": "Is Tom short? No, he is tall and slim.",
+        "promptTr": "Tom nasıl tarif ediliyor?",
         "options": [
           "Tall and slim",
           "Short and plump",
@@ -3296,7 +3296,7 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"tall and slim\" uzun ve zayıf demektir.",
-        "promptEn": "How is Mert?"
+        "promptEn": "How is Tom?"
       },
       {
         "id": "w49-l4",
@@ -3313,8 +3313,8 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       },
       {
         "id": "w49-l5",
-        "audioText": "Look at Ece! She has got straight blonde hair.",
-        "promptTr": "Ece’nin saçı ne renk ve nasıl?",
+        "audioText": "Look at Kate! She has got straight blonde hair.",
+        "promptTr": "Kate’in saçı ne renk ve nasıl?",
         "options": [
           "Straight and blonde",
           "Curly and black",
@@ -3322,35 +3322,35 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"straight blonde hair\" düz sarı saç demektir.",
-        "promptEn": "How is Ece's hair?"
+        "promptEn": "How is Kate's hair?"
       }
     ],
     "reading": {
       "title": "Describing My Best Friends",
-      "textEn": "Look at this photo of my two best friends! On the left is Tarik. He is tall and slim, with short straight black hair and dark eyes. He also wears blue glasses. On the right is Zeynep. She is short, and she has got wavy blonde hair and green eyes. We always have fun together!",
-      "textTr": "İki en iyi arkadaşımın bu fotoğrafına bak! Soldaki Tarık. Uzun ve zayıf; kısa düz siyah saçları ve koyu renk gözleri var. Ayrıca mavi gözlük takıyor. Sağdaki Zeynep. Kısa boylu; dalgalı sarı saçları ve yeşil gözleri var. Birlikte her zaman çok eğleniriz!",
+      "textEn": "Look at this photo of my two best friends! On the left is Sam. He is tall and slim, with short straight black hair and dark eyes. He also wears blue glasses. On the right is Mia. She is short, and she has got wavy blonde hair and green eyes. We always have fun together!",
+      "textTr": "İki en iyi arkadaşımın bu fotoğrafına bak! Soldaki Sam. Uzun ve zayıf; kısa düz siyah saçları ve koyu renk gözleri var. Ayrıca mavi gözlük takıyor. Sağdaki Mia. Kısa boylu; dalgalı sarı saçları ve yeşil gözleri var. Birlikte her zaman çok eğleniriz!",
       "questions": [
         {
           "id": "w49-r1",
-          "statementEn": "Tarik is short and plump.",
+          "statementEn": "Sam is short and plump.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Tarık uzun ve zayıf (\"tall and slim\")."
+          "explanationTr": "Yanlış! Sam uzun ve zayıf (\"tall and slim\")."
         },
         {
           "id": "w49-r2",
-          "statementEn": "Tarik wears blue glasses.",
+          "statementEn": "Sam wears blue glasses.",
           "isTrue": true,
-          "explanationTr": "Doğru! Tarık mavi gözlük (\"blue glasses\") takıyor."
+          "explanationTr": "Doğru! Sam mavi gözlük (\"blue glasses\") takıyor."
         },
         {
           "id": "w49-r3",
-          "statementEn": "Zeynep has got curly black hair.",
+          "statementEn": "Mia has got curly black hair.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Zeynep’in dalgalı sarı saçları (\"wavy blonde hair\") var."
+          "explanationTr": "Yanlış! Mia’nın dalgalı sarı saçları (\"wavy blonde hair\") var."
         },
         {
           "id": "w49-r4",
-          "statementEn": "Zeynep has got green eyes.",
+          "statementEn": "Mia has got green eyes.",
           "isTrue": true,
           "explanationTr": "Doğru! Yeşil gözleri (\"green eyes\") var."
         }
@@ -3400,7 +3400,7 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
       },
       {
         "id": "w49-w4",
-        "promptTr": "Ela gözlerim var.",
+        "promptTr": "Sarah gözlerim var.",
         "answerEn": "I have got hazel eyes.",
         "words": [
           "eyes.",
@@ -3536,7 +3536,7 @@ export const WORKSHOP_GRADE_4: WorkshopUnitContent[] = [
         "speakerPromptEn": "Who is the girl wearing glasses?",
         "speakerPromptTr": "Gözlüklü kız kim?",
         "options": [
-          "That is my friend Defne!",
+          "That is my friend Emma!",
           "She can climb walls.",
           "Ten crayons."
         ],

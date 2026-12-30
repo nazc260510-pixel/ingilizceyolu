@@ -18,7 +18,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'On Sunday morning, Mert always wakes up around half past nine.',
+          'On Sunday morning, Tom always wakes up around half past nine.',
           'Before going out, he helps his parents prepare a traditional breakfast.',
           'There are olives, white cheese, tomatoes, cucumbers, honey, and fresh bagels on the table.',
           '"It’s all nutritious and delicious! Would you like some orange juice?" asks his mom.',
@@ -33,10 +33,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'At two o’clock, Mert meets his classmate Duru at the town fair.',
+          'At two o’clock, Tom meets his classmate Kate at the town fair.',
           'The fairground is bright, noisy, and full of joyful music.',
           'There are bumper cars, a giant Ferris wheel, a carousel, and a roller coaster.',
-          '"I think the carousel is a bit boring, but the Ferris wheel looks amazing!" says Duru.',
+          '"I think the carousel is a bit boring, but the Ferris wheel looks amazing!" says Kate.',
         ],
         scene: {
           backdrop: 'fair',
@@ -51,7 +51,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
           'First, they buy two tokens and get on the big Ferris wheel.',
           'From the very top, the whole city looks tiny and peaceful.',
           'Next, they try the bumper cars and laugh every time they bump gently.',
-          '"The roller coaster is faster than the bumper cars, and even more thrilling!" laughs Mert.',
+          '"The roller coaster is faster than the bumper cars, and even more thrilling!" laughs Tom.',
         ],
         scene: {
           backdrop: 'fair',
@@ -63,9 +63,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'At five o’clock, Mert feels tired after such an exciting afternoon.',
+          'At five o’clock, Tom feels tired after such an exciting afternoon.',
           'They eat a quick snack and take the bus back home.',
-          'Mert attends his guitar course on Tuesdays, so he prepares his bag early.',
+          'Tom attends his guitar course on Tuesdays, so he prepares his bag early.',
           'Healthy mornings and fun weekends make life wonderful!',
         ],
         scene: {
@@ -87,17 +87,17 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g6-s1-q1',
-        question: 'What is on Mert’s Sunday breakfast table?',
+        question: 'What is on Tom’s Sunday breakfast table?',
         options: ['Pizza and cola', 'Olives, cheese, tomatoes, honey, and bagels', 'Only cereal and coffee', 'Soup and pasta'],
         correctIndex: 1,
         explanationTr: '1. sayfada kahvaltı masasında zeytin, beyaz peynir, domates, salatalık, bal ve simit ("olives, cheese, tomatoes, cucumbers, honey, and bagels") olduğu yazıyor.',
       },
       {
         id: 'g6-s1-q2',
-        question: 'What does Duru think about the carousel?',
+        question: 'What does Kate think about the carousel?',
         options: ['It is very slow', 'It is faster than the roller coaster', 'It is a bit boring', 'It is too quiet'],
         correctIndex: 2,
-        explanationTr: '2. sayfada Duru’nun atlıkarıncayı biraz sıkıcı ("a bit boring") bulduğunu söylediği geçiyor.',
+        explanationTr: '2. sayfada Kate’nun atlıkarıncayı biraz sıkıcı ("a bit boring") bulduğunu söylediği geçiyor.',
       },
       {
         id: 'g6-s1-q3',
@@ -108,10 +108,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       },
       {
         id: 'g6-s1-q4',
-        question: 'Which course does Mert attend on Tuesdays?',
+        question: 'Which course does Tom attend on Tuesdays?',
         options: ['Chess course', 'Swimming course', 'Guitar course', 'Painting course'],
         correctIndex: 2,
-        explanationTr: '4. sayfada Mert’in salı günleri gitar kursuna ("guitar course") gittiği belirtiliyor.',
+        explanationTr: '4. sayfada Tom’un salı günleri gitar kursuna ("guitar course") gittiği belirtiliyor.',
       },
     ],
   },
@@ -130,23 +130,23 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Elif is preparing a school project about life downtown versus village life.',
+          'Lucy is preparing a school project about life downtown versus village life.',
           'Downtown is noisier and more crowded than her grandparents’ quiet village.',
           'Tall skyscrapers stand beside busy cafes, banks, and subway stations.',
-          'Today, Elif is interviewing workers on Main Street with her notebook.',
+          'Today, Lucy is interviewing workers on Main Street with her notebook.',
         ],
         scene: {
           backdrop: 'city',
           timeOfDay: 'morning',
           props: ['girl', 'bus', 'books'],
-          captionEn: 'Page 1 · Elif interviews people downtown',
+          captionEn: 'Page 1 · Lucy interviews people downtown',
         },
       },
       {
         pageNumber: 2,
         sentences: [
           'Soon, a gentle afternoon rain begins to fall over the skyscrapers.',
-          'Elif feels calm and curious as she watches the sparkling raindrops.',
+          'Lucy feels calm and curious as she watches the sparkling raindrops.',
           'She steps into a cozy restaurant to wait for the light rain to pass.',
           'The restaurant is warmer and calmer than the street outside.',
         ],
@@ -160,10 +160,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'Inside, she meets Chef Ahmet, who cooks healthy meals for dozens of guests.',
-          'At the next table sits Ms. Selin, an architect who designs eco-friendly buildings.',
-          '"I became an architect in 2018," Ms. Selin tells Elif proudly.',
-          '"Every occupation helps make our city better," adds Chef Ahmet.',
+          'Inside, she meets Chef Tom, who cooks healthy meals for dozens of guests.',
+          'At the next table sits Ms. Lily, an architect who designs eco-friendly buildings.',
+          '"I became an architect in 2018," Ms. Lily tells Lucy proudly.',
+          '"Every occupation helps make our city better," adds Chef Tom.',
         ],
         scene: {
           backdrop: 'kitchen',
@@ -176,7 +176,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
         pageNumber: 4,
         sentences: [
           'An hour later, the light rain stops and the sunshine returns.',
-          'Elif feels cheerful and energetic again as she walks back home.',
+          'Lucy feels cheerful and energetic again as she walks back home.',
           'She has great notes comparing downtown buildings and inspiring jobs.',
           'Her classmates will love reading her interview project!',
         ],
@@ -206,24 +206,24 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       },
       {
         id: 'g6-s2-q2',
-        question: 'How does Elif feel when the gentle rain begins?',
+        question: 'How does Lucy feel when the gentle rain begins?',
         options: ['Bored', 'Calm and curious', 'Sleepy', 'Surprised'],
         correctIndex: 1,
-        explanationTr: '2. sayfada hafif yağmur başlayınca Elif’in kendini sakin ve meraklı ("calm and curious") hissettiği söyleniyor.',
+        explanationTr: '2. sayfada hafif yağmur başlayınca Lucy’nin kendini sakin ve meraklı ("calm and curious") hissettiği söyleniyor.',
       },
       {
         id: 'g6-s2-q3',
-        question: 'When did Ms. Selin become an architect?',
+        question: 'When did Ms. Lily become an architect?',
         options: ['In 2012', 'In 2015', 'In 2018', 'In 2022'],
         correctIndex: 2,
-        explanationTr: '3. sayfada Ms. Selin’in 2018 yılında mimar olduğu ("became an architect in 2018") belirtiliyor.',
+        explanationTr: '3. sayfada Ms. Lily’nin 2018 yılında mimar olduğu ("became an architect in 2018") belirtiliyor.',
       },
       {
         id: 'g6-s2-q4',
-        question: 'What does Ms. Selin design?',
+        question: 'What does Ms. Lily design?',
         options: ['School buses', 'Eco-friendly buildings', 'Toy trains', 'Summer clothes'],
         correctIndex: 1,
-        explanationTr: '3. sayfada mimar Ms. Selin’in çevre dostu binalar ("eco-friendly buildings") tasarladığı anlatılıyor.',
+        explanationTr: '3. sayfada mimar Ms. Lily’nin çevre dostu binalar ("eco-friendly buildings") tasarladığı anlatılıyor.',
       },
     ],
   },
@@ -242,9 +242,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Last July, Emre and his classmates went on a nature camp near the sea.',
+          'Last July, Max and his classmates went on a nature camp near the sea.',
           'During the holiday, they swam in the clear water and picked up shells.',
-          'Every afternoon, Emre read mystery novels under a shady pine tree.',
+          'Every afternoon, Max read mystery novels under a shady pine tree.',
           'He is a true bookworm who always carries a book in his backpack!',
         ],
         scene: {
@@ -258,7 +258,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
         pageNumber: 2,
         sentences: [
           'One morning, the students noticed plastic bottles along the sandy beach.',
-          '"We shouldn’t pollute nature! Let’s clean the beach together," said Emre.',
+          '"We shouldn’t pollute nature! Let’s clean the beach together," said Max.',
           'They put plastic bottles, paper, and glass jars into separate recycling bins.',
           'They also turned off unused camp lights to save energy.',
         ],
@@ -287,7 +287,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'Emre won the election and immediately started the "Green Bookworms Club."',
+          'Max won the election and immediately started the "Green Bookworms Club."',
           'Students donated old books so everyone could borrow free stories.',
           'They also planted ten young trees in the schoolyard.',
           'Reading, democracy, and caring for our planet go hand in hand!',
@@ -311,10 +311,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g6-s3-q1',
-        question: 'What did Emre read under the pine tree at the camp?',
+        question: 'What did Max read under the pine tree at the camp?',
         options: ['Sports magazines', 'Mystery novels', 'Cookbooks', 'Map guides'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Emre’nin çam ağacının altında gizem romanları ("mystery novels") okuduğu yazıyor.',
+        explanationTr: '1. sayfada Max’ın çam ağacının altında gizem romanları ("mystery novels") okuduğu yazıyor.',
       },
       {
         id: 'g6-s3-q2',
@@ -375,7 +375,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
           'That evening, Lara reads the biography of a famous Turkish Olympic athlete.',
           'The athlete grew up in a small town, won three gold medals, and never gave up after injuries.',
           '"Success comes from patience and teamwork, not just talent," Lara whispers.',
-          'The biography inspires her to help a shy new teammate named Berk.',
+          'The biography inspires her to help a shy new teammate named Max.',
         ],
         scene: {
           backdrop: 'home',
@@ -402,8 +402,8 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'In the final ten seconds, Lara passes the ball to Berk near the basket.',
-          'Swish! Berk scores the winning shot just as the buzzer rings!',
+          'In the final ten seconds, Lara passes the ball to Max near the basket.',
+          'Swish! Max scores the winning shot just as the buzzer rings!',
           'The spectators cheer loudly as the team lifts the shiny championship cup.',
           'Being generous and determined makes a true captain.',
         ],
@@ -441,9 +441,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         id: 'g7-s1-q3',
         question: 'Who scored the winning shot in the final ten seconds?',
-        options: ['The rival captain', 'Lara', 'Berk', 'The coach'],
+        options: ['The rival captain', 'Lara', 'Max', 'The coach'],
         correctIndex: 2,
-        explanationTr: '4. sayfada Lara’nın pasıyla Berk’in son saniyede kazandıran basketi ("winning shot") attığı yazıyor.',
+        explanationTr: '4. sayfada Lara’nın pasıyla Max’ın son saniyede kazandıran basketi ("winning shot") attığı yazıyor.',
       },
       {
         id: 'g7-s1-q4',
@@ -469,9 +469,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'On Wednesday evening, Tuna prefers watching educational documentaries instead of reality shows.',
+          'On Wednesday evening, Jack prefers watching educational documentaries instead of reality shows.',
           'Tonight’s wildlife program shows African savannah animals in their natural habitat.',
-          'Tuna watches massive elephants, fast cheetahs, and majestic lions roaming freely.',
+          'Jack watches massive elephants, fast cheetahs, and majestic lions roaming freely.',
           'The narrator also explains how students can help protect wild habitats.',
         ],
         scene: {
@@ -486,7 +486,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
         sentences: [
           'The documentary explains how forests and oceans stay clean and healthy.',
           'Planting trees, saving water, and reducing plastic waste help animals thrive every year.',
-          'Tuna feels inspired and writes down five helpful ideas for his school.',
+          'Jack feels inspired and writes down five helpful ideas for his school.',
           '"We can all take good care of nature together!" he thinks.',
         ],
         scene: {
@@ -499,7 +499,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'The next day, Tuna presents his ideas to his science teacher and classmates.',
+          'The next day, Jack presents his ideas to his science teacher and classmates.',
           'They launch an eco-friendly school campaign called "Zero Plastic, More Trees."',
           'Students replace disposable bottles with reusable flasks and organize a neighborhood cleanup.',
           'Everyone agrees to use solar energy tips and stop wasting clean water.',
@@ -514,9 +514,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'A month later, a local TV channel interviews Tuna’s eco-club on the morning news!',
+          'A month later, a local TV channel interviews Jack’s eco-club on the morning news!',
           'Viewers across the city praise the students for protecting the environment.',
-          '"Small habits can save giant ecosystems," Tuna tells the camera proudly.',
+          '"Small habits can save giant ecosystems," Jack tells the camera proudly.',
           'From a TV documentary to real-world action, every student can make a difference!',
         ],
         scene: {
@@ -538,10 +538,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g7-s2-q1',
-        question: 'What kind of TV program does Tuna prefer watching?',
+        question: 'What kind of TV program does Jack prefer watching?',
         options: ['Quiz shows', 'Reality shows', 'Educational documentaries', 'Soap operas'],
         correctIndex: 2,
-        explanationTr: '1. sayfada Tuna’nın eğitici belgeseller ("educational documentaries") izlemeyi tercih ettiği yazıyor.',
+        explanationTr: '1. sayfada Jack’in eğitici belgeseller ("educational documentaries") izlemeyi tercih ettiği yazıyor.',
       },
       {
         id: 'g7-s2-q2',
@@ -559,7 +559,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       },
       {
         id: 'g7-s2-q4',
-        question: 'Who interviews Tuna’s eco-club a month later?',
+        question: 'Who interviews Jack’s eco-club a month later?',
         options: ['A local TV channel', 'A radio DJ', 'A sports coach', 'A museum guard'],
         correctIndex: 0,
         explanationTr: '4. sayfada bir ay sonra yerel bir televizyon kanalının ("local TV channel") öğrencilerle röportaj yaptığı anlatılıyor.',
@@ -581,8 +581,8 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Next Saturday is Nil’s older brother’s graduation celebration!',
-          'Nil walks downtown to buy gifts and prepare a surprise party.',
+          'Next Saturday is Anna’s older brother’s graduation celebration!',
+          'Anna walks downtown to buy gifts and prepare a surprise party.',
           'First, she goes to the post office to send invitation cards to her cousins.',
           'Then she stops by the bakery to order a chocolate cake shaped like a rocket.',
         ],
@@ -596,7 +596,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'In the afternoon, Nil visits the city planetarium near the art gallery.',
+          'In the afternoon, Anna visits the city planetarium near the art gallery.',
           'Inside the dark dome, glowing stars and giant planets float above her head.',
           'She learns that Jupiter is the largest planet and Mars is called the Red Planet.',
           'Satellites and space probes help scientists explore our solar system.',
@@ -611,7 +611,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'The planetarium show inspires Nil to imagine her future career.',
+          'The planetarium show inspires Anna to imagine her future career.',
           '"I believe I will become an astronomer and study distant galaxies," she dreams.',
           '"Maybe people will travel to Mars by fast spacecraft in the future!"',
           'Her brother also hopes to design eco-friendly rockets at a space agency.',
@@ -627,7 +627,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
         pageNumber: 4,
         sentences: [
           'On Saturday evening, family and friends gather at home with confetti and balloons.',
-          '"Surprise! Happy Graduation!" everyone shouts as Nil’s brother walks in.',
+          '"Surprise! Happy Graduation!" everyone shouts as Anna’s brother walks in.',
           'They cut the rocket cake and share their biggest dreams for tomorrow.',
           'Every great journey into space begins with curiosity on Earth!',
         ],
@@ -650,10 +650,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g7-s3-q1',
-        question: 'Why does Nil go to the post office?',
+        question: 'Why does Anna go to the post office?',
         options: ['To buy a telescope', 'To send invitation cards', 'To pay an electricity bill', 'To meet her teacher'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Nil’in kuzenlerine davetiye kartı göndermek için ("send invitation cards") postaneye gittiği belirtiliyor.',
+        explanationTr: '1. sayfada Anna’nın kuzenlerine davetiye kartı göndermek için ("send invitation cards") postaneye gittiği belirtiliyor.',
       },
       {
         id: 'g7-s3-q2',
@@ -664,10 +664,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       },
       {
         id: 'g7-s3-q3',
-        question: 'What does Nil dream of becoming in the future?',
+        question: 'What does Anna dream of becoming in the future?',
         options: ['An astronomer', 'A chef', 'A dentist', 'A pilot'],
         correctIndex: 0,
-        explanationTr: '3. sayfada Nil’in gelecekte gökbilimci ("astronomer") olmayı hayal ettiği söyleniyor.',
+        explanationTr: '3. sayfada Anna’nın gelecekte gökbilimci ("astronomer") olmayı hayal ettiği söyleniyor.',
       },
       {
         id: 'g7-s3-q4',
@@ -696,10 +696,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Kaan, Deniz, and Kerem have been close buddies since sixth grade because they are honest and supportive.',
+          'Max, Sam, and Leo have been close buddies since sixth grade because they are honest and supportive.',
           'They always back each other up and help each other succeed at school.',
-          'On Friday afternoon, Kaan sends a message: "Would you like to join our school’s weekend trekking camp?"',
-          '"Sure, that sounds awesome! I’d love to!" replies Kerem, while Deniz says, "I’m sorry, I must visit my aunt first, but I’ll join on Sunday morning."',
+          'On Friday afternoon, Max sends a message: "Would you like to join our school’s weekend trekking camp?"',
+          '"Sure, that sounds awesome! I’d love to!" replies Leo, while Sam says, "I’m sorry, I must visit my aunt first, but I’ll join on Sunday morning."',
         ],
         scene: {
           backdrop: 'camp',
@@ -711,9 +711,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'On Saturday, Kaan and Kerem pitch their orange tent near a crystal-clear mountain river with the camp group.',
-          'Kerem prefers outdoor water sports like kayaking and rafting, whereas Kaan finds trekking safer.',
-          'In the evening, instead of staring at smartphones, Kaan plays acoustic guitar by the campfire.',
+          'On Saturday, Max and Leo pitch their orange tent near a crystal-clear mountain river with the camp group.',
+          'Leo prefers outdoor water sports like kayaking and rafting, whereas Max finds trekking safer.',
+          'In the evening, instead of staring at smartphones, Max plays acoustic guitar by the campfire.',
           'They roast corn and share their goals for the upcoming LGS high school exam.',
         ],
         scene: {
@@ -726,8 +726,8 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 3,
         sentences: [
-          'Early on Sunday, Deniz arrives with helmets, life jackets, and fresh fruit.',
-          '"I’m crazy about outdoor adventures, especially rock climbing and canoeing!" says Deniz.',
+          'Early on Sunday, Sam arrives with helmets, life jackets, and fresh fruit.',
+          '"I’m crazy about outdoor adventures, especially rock climbing and canoeing!" says Sam.',
           'Under an instructor’s guidance, the three friends paddle smoothly across the calm lake.',
           'Although kayaking is more challenging than cycling, they feel thrilled by the fresh air.',
         ],
@@ -742,7 +742,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
         pageNumber: 4,
         sentences: [
           'Before leaving, they carefully pack every piece of litter and extinguish the fire.',
-          '"Thanks for inviting me, guys! Real friendship makes every challenge easier," smiles Deniz.',
+          '"Thanks for inviting me, guys! Real friendship makes every challenge easier," smiles Sam.',
           'Back at school on Monday, they feel refreshed and ready to study together.',
           'True friends inspire you to be brave, balanced, and kind.',
         ],
@@ -765,17 +765,17 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g8-s1-q1',
-        question: 'Why does Deniz apologize for Saturday on the group chat?',
+        question: 'Why does Sam apologize for Saturday on the group chat?',
         options: ['He has to study for math', 'He has to visit his aunt first', 'He is afraid of camping', 'He lost his tent'],
         correctIndex: 1,
-        explanationTr: '1. sayfada Deniz’in önce teyzesini/halasını ziyaret etmesi gerektiği ("must visit my aunt first") için cumartesi gelemediği ama pazar katılacağı belirtiliyor.',
+        explanationTr: '1. sayfada Sam’in önce teyzesini/halasını ziyaret etmesi gerektiği ("must visit my aunt first") için cumartesi gelemediği ama pazar katılacağı belirtiliyor.',
       },
       {
         id: 'g8-s1-q2',
-        question: 'What is the main difference between Kerem’s and Kaan’s preferences?',
-        options: ['Kerem prefers kayaking while Kaan prefers trekking', 'Kaan prefers skydiving while Kerem likes chess', 'Both dislike nature', 'Kerem hates music'],
+        question: 'What is the main difference between Leo’s and Max’s preferences?',
+        options: ['Leo prefers kayaking while Max prefers trekking', 'Max prefers skydiving while Leo likes chess', 'Both dislike nature', 'Leo hates music'],
         correctIndex: 0,
-        explanationTr: '2. sayfada Kerem’in kano ve rafting gibi su sporlarını, Kaan’ın ise doğa yürüyüşünü ("trekking") daha güvenli bulup tercih ettiği yazıyor.',
+        explanationTr: '2. sayfada Leo’nun kano ve rafting gibi su sporlarını, Max’ın ise doğa yürüyüşünü ("trekking") daha güvenli bulup tercih ettiği yazıyor.',
       },
       {
         id: 'g8-s1-q3',
@@ -787,7 +787,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         id: 'g8-s1-q4',
         question: 'Which statement is TRUE according to the passage?',
-        options: ['They left trash near the river', 'They feel exhausted on Monday', 'They always back each other up at school', 'Deniz forgot to bring safety equipment'],
+        options: ['They left trash near the river', 'They feel exhausted on Monday', 'They always back each other up at school', 'Sam forgot to bring safety equipment'],
         correctIndex: 2,
         explanationTr: '1. sayfada üç arkadaşın okulda her zaman birbirlerine destek olduğu ("back each other up") açıkça ifade ediliyor.',
       },
@@ -808,10 +808,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'Today is Mother’s Day, and siblings Ece and Kerem want to cook dinner as a surprise.',
-          'First, they share household chores fairly: Kerem vacuums the floor while Ece sets the table.',
-          'Next, Ece searches online for a traditional lentil soup recipe, but the website asks for personal info.',
-          '"Hold on! Never share private information on untrusted websites," warns Kerem safely.',
+          'Today is Mother’s Day, and siblings Kate and Leo want to cook dinner as a surprise.',
+          'First, they share household chores fairly: Leo vacuums the floor while Kate sets the table.',
+          'Next, Kate searches online for a traditional lentil soup recipe, but the website asks for personal info.',
+          '"Hold on! Never share private information on untrusted websites," warns Leo safely.',
         ],
         scene: {
           backdrop: 'home',
@@ -823,7 +823,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'Instead, Kerem calls their grandmother on the phone.',
+          'Instead, Leo calls their grandmother on the phone.',
           '"Hello, Grandma speaking! How can I help you, sweetheart?" asks Grandma.',
           '"Could you tell me the recipe for your famous vegetable pasta? The line is clear!"',
           '"Of course! Grab a pen and follow each cooking step carefully," she replies.',
@@ -853,7 +853,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'Before their parents arrive, Kerem loads the dishwasher and dries the kitchen counter.',
+          'Before their parents arrive, Leo loads the dishwasher and dries the kitchen counter.',
           'When Mom steps inside, the dining table sparkles and delicious aromas fill the house.',
           '"It’s mouth-watering! Thank you for cooperating on the chores and dinner!" says Mom happily.',
           'Responsible habits at home and online make every family proud.',
@@ -877,10 +877,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g8-s2-q1',
-        question: 'Why did Kerem warn Ece not to use the soup website?',
+        question: 'Why did Leo warn Kate not to use the soup website?',
         options: ['The recipe had too much salt', 'The website asked for personal information', 'Their Wi-Fi disconnected', 'The page was in French'],
         correctIndex: 1,
-        explanationTr: '1. sayfada sitenin kişisel bilgi istemesi ("asked for personal info") üzerine Kerem’in internet güvenliği uyarısı yaptığı anlatılıyor.',
+        explanationTr: '1. sayfada sitenin kişisel bilgi istemesi ("asked for personal info") üzerine Leo’nun internet güvenliği uyarısı yaptığı anlatılıyor.',
       },
       {
         id: 'g8-s2-q2',
@@ -891,17 +891,17 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       },
       {
         id: 'g8-s2-q3',
-        question: 'Which chores did Kerem do in the story?',
+        question: 'Which chores did Leo do in the story?',
         options: ['Watering plants and ironing', 'Vacuuming the floor and loading the dishwasher', 'Walking the dog and cooking soup', 'Making the beds and shopping'],
         correctIndex: 1,
-        explanationTr: '1. ve 4. sayfalarda Kerem’in yeri süpürdüğü ("vacuums the floor") ve bulaşık makinesini doldurduğu ("loads the dishwasher") belirtiliyor.',
+        explanationTr: '1. ve 4. sayfalarda Leo’nun yeri süpürdüğü ("vacuums the floor") ve bulaşık makinesini doldurduğu ("loads the dishwasher") belirtiliyor.',
       },
       {
         id: 'g8-s2-q4',
         question: 'How did they get the vegetable pasta recipe?',
         options: ['By texting a friend', 'By calling Grandma on the phone', 'From a TV commercial', 'From a school book'],
         correctIndex: 1,
-        explanationTr: '2. sayfada Kerem’in telefonla büyükannesini arayıp ("calls their grandmother on the phone") tarifi aldığı geçiyor.',
+        explanationTr: '2. sayfada Leo’nun telefonla büyükannesini arayıp ("calls their grandmother on the phone") tarifi aldığı geçiyor.',
       },
     ],
   },
@@ -920,9 +920,9 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 1,
         sentences: [
-          'During the spring break, Bilge’s family visits Cappadocia, one of Turkey’s greatest cultural wonders.',
+          'During the spring break, Lily’s family visits Cappadocia, one of Turkey’s greatest cultural wonders.',
           'At sunrise, dozens of colorful hot-air balloons float silently over ancient fairy chimneys.',
-          '"This historical region is far more fascinating than any modern mall!" says Bilge.',
+          '"This historical region is far more fascinating than any modern mall!" says Lily.',
           'They stay in a cozy stone guesthouse and explore an ancient underground city.',
         ],
         scene: {
@@ -935,7 +935,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 2,
         sentences: [
-          'At a local museum, Bilge reads how wind, rain, and ancient minerals shaped these soft rocks over millions of years.',
+          'At a local museum, Lily reads how wind, rain, and ancient minerals shaped these soft rocks over millions of years.',
           'She also visits the Science Corner, displaying great inventions like the compass and the printing press.',
           'Scientists today examine rock samples under high-tech microscopes to understand Earth’s past.',
           '"Science explains both tiny cells and giant geological formations!" remarks her father.',
@@ -965,7 +965,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       {
         pageNumber: 4,
         sentences: [
-          'When Bilge returns home, she prepares a neat travel safety bag with her family.',
+          'When Lily returns home, she prepares a neat travel safety bag with her family.',
           'She also creates a bilingual travel brochure about Cappadocia’s heritage and science.',
           'Understanding tourism, scientific discovery, and nature’s power makes us wiser citizens.',
           'Knowledge is our strongest shield for a safer, brighter future!',
@@ -989,7 +989,7 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
     questions: [
       {
         id: 'g8-s3-q1',
-        question: 'What did Bilge see floating over Cappadocia at sunrise?',
+        question: 'What did Lily see floating over Cappadocia at sunrise?',
         options: ['Giant planes', 'Colorful hot-air balloons', 'Fast trains', 'Sailing boats'],
         correctIndex: 1,
         explanationTr: '1. sayfada gün doğumunda peri bacalarının üzerinde renkli sıcak hava balonlarının ("colorful hot-air balloons") süzüldüğü yazıyor.',
@@ -1010,10 +1010,10 @@ export const MIDDLE_SCHOOL_STORIES: Storybook[] = [
       },
       {
         id: 'g8-s3-q4',
-        question: 'What did Bilge create after returning home?',
+        question: 'What did Lily create after returning home?',
         options: ['A travel brochure about Cappadocia and science', 'A wooden model airplane', 'A cooking video', 'A sports poster'],
         correctIndex: 0,
-        explanationTr: '4. sayfada Bilge’nin eve dönünce Kapadokya’nın mirası ve bilimi anlatan iki dilli bir gezi broşürü ("bilingual travel brochure") hazırladığı yazıyor.',
+        explanationTr: '4. sayfada Lily’nin eve dönünce Kapadokya’nın mirası ve bilimi anlatan iki dilli bir gezi broşürü ("bilingual travel brochure") hazırladığı yazıyor.',
       },
     ],
   },

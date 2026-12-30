@@ -157,37 +157,37 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           badge: 'LGS · Group Chat',
           chatMessages: [
             {
-              sender: 'Selin',
+              sender: 'Lily',
               time: '16:10',
               text: 'Hey guys! Are you doing anything on Sunday afternoon? How about going to the bowling alley at 3 p.m.?',
             },
             {
-              sender: 'Kaan',
+              sender: 'Max',
               time: '16:12',
               text: "I'd love to come, but my grandparents are visiting us on Sunday.",
             },
             {
-              sender: 'Mert',
+              sender: 'Tom',
               time: '16:14',
               text: "That sounds awesome! I'll definitely be there. Can I bring my cousin, too?",
               isMe: true,
             },
             {
-              sender: 'Defne',
+              sender: 'Emma',
               time: '16:16',
               text: "I'm sorry, I have a basketball training until 4 p.m. Maybe next time!",
             },
           ],
-          question: 'According to the messages above, who accepts Selin’s invitation?',
+          question: 'According to the messages above, who accepts Lily’s invitation?',
           options: [
-            'Only Mert accepts the invitation.',
-            'Both Kaan and Defne accept the invitation.',
-            'Mert and Kaan decide to go bowling together.',
-            'All of Selin’s friends refuse the invitation.',
+            'Only Tom accepts the invitation.',
+            'Both Max and Emma accept the invitation.',
+            'Tom and Max decide to go bowling together.',
+            'All of Lily’s friends refuse the invitation.',
           ],
           correctIndex: 0,
           explanationTr:
-            'Doğru Cevap A: Grupta yalnızca Mert "That sounds awesome! I’ll definitely be there." diyerek daveti kabul etmiştir.\n• B yanlıştır çünkü Kaan büyükanne ve büyükbabasının ziyaretini, Defne ise basketbol antrenmanını mazeret göstererek daveti reddetmiştir.\n• C yanlıştır çünkü Kaan katılamamaktadır.\n• D yanlıştır çünkü Mert daveti kabul ettiği için herkes reddetmiş sayılmaz.',
+            'Doğru Cevap A: Grupta yalnızca Tom "That sounds awesome! I’ll definitely be there." diyerek daveti kabul etmiştir.\n• B yanlıştır çünkü Max büyükanne ve büyükbabasının ziyaretini, Emma ise basketbol antrenmanını mazeret göstererek daveti reddetmiştir.\n• C yanlıştır çünkü Max katılamamaktadır.\n• D yanlıştır çünkü Tom daveti kabul ettiği için herkes reddetmiş sayılmaz.',
         },
       },
 
@@ -247,8 +247,8 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Specific Information',
           passage:
-            "Hi, I'm Arda. I usually wake up at 7:15 a.m. on weekdays. After school, I attend a chess club on Tuesdays and Thursdays. I never stay up late on school nights because I need to feel energetic in the morning. At weekends, I love meeting my buddies at the skatepark, and I sometimes watch documentaries with my dad on Sunday evenings. However, I can't stand loud heavy metal music.",
-          question: 'According to the text, what does Arda do at the weekend?',
+            "Hi, I'm Leo. I usually wake up at 7:15 a.m. on weekdays. After school, I attend a chess club on Tuesdays and Thursdays. I never stay up late on school nights because I need to feel energetic in the morning. At weekends, I love meeting my buddies at the skatepark, and I sometimes watch documentaries with my dad on Sunday evenings. However, I can't stand loud heavy metal music.",
+          question: 'According to the text, what does Leo do at the weekend?',
           options: [
             'He joins the school chess club with his classmates.',
             'He listens to loud heavy metal music in his room.',
@@ -310,9 +310,9 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
         visualCard: {
           kind: 'scenario',
           eyebrow: 'COOKING HABITS PROFILE',
-          title: 'Emir’s Kitchen Preferences',
+          title: 'Tom’s Kitchen Preferences',
           subtitle:
-            'Emir loves preparing meals for his family. He always prefers healthy cooking methods such as steaming and grilling because he thinks fried food is too greasy and unhealthy. He usually buys fresh ingredients from the local market on Saturdays. His favorite dessert is homemade apple pie, though he never adds too much sugar to it. He dislikes spicy dishes, so he never uses red chili pepper in his recipes.',
+            'Tom loves preparing meals for his family. He always prefers healthy cooking methods such as steaming and grilling because he thinks fried food is too greasy and unhealthy. He usually buys fresh ingredients from the local market on Saturdays. His favorite dessert is homemade apple pie, though he never adds too much sugar to it. He dislikes spicy dishes, so he never uses red chili pepper in his recipes.',
         },
         question: {
           id: 'lgs-d1-q6',
@@ -320,8 +320,8 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Scenario Analysis',
           passage:
-            'Emir loves preparing meals for his family. He always prefers healthy cooking methods such as steaming and grilling because he thinks fried food is too greasy and unhealthy. He usually buys fresh ingredients from the local market on Saturdays. His favorite dessert is homemade apple pie, though he never adds too much sugar to it. He dislikes spicy dishes, so he never uses red chili pepper in his recipes.',
-          question: 'Which of the following is NOT correct about Emir?',
+            'Tom loves preparing meals for his family. He always prefers healthy cooking methods such as steaming and grilling because he thinks fried food is too greasy and unhealthy. He usually buys fresh ingredients from the local market on Saturdays. His favorite dessert is homemade apple pie, though he never adds too much sugar to it. He dislikes spicy dishes, so he never uses red chili pepper in his recipes.',
+          question: 'Which of the following is NOT correct about Tom?',
           options: [
             'He avoids frying food because he thinks it is unhealthy.',
             'He shops for fresh ingredients at the weekend.',
@@ -330,7 +330,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           ],
           correctIndex: 2,
           explanationTr:
-            'Doğru Cevap C: Metinde Emir’in baharatlı yemekleri sevmediği ve tariflerinde asla kırmızı acı biber kullanmadığı ("dislikes spicy dishes, so he never uses red chili pepper") yazılıdır; bu yüzden C seçeneği YANLIŞTIR.\n• A doğrudur çünkü kızartmayı yağlı ve sağlıksız bulduğu için buharda pişirme ve ızgarayı seçer.\n• B doğrudur çünkü alışverişini cumartesi günleri (hafta sonu) yapar.\n• D doğrudur çünkü elmalı turtasına çok fazla şeker eklemez.',
+            'Doğru Cevap C: Metinde Tom’un baharatlı yemekleri sevmediği ve tariflerinde asla kırmızı acı biber kullanmadığı ("dislikes spicy dishes, so he never uses red chili pepper") yazılıdır; bu yüzden C seçeneği YANLIŞTIR.\n• A doğrudur çünkü kızartmayı yağlı ve sağlıksız bulduğu için buharda pişirme ve ızgarayı seçer.\n• B doğrudur çünkü alışverişini cumartesi günleri (hafta sonu) yapar.\n• D doğrudur çünkü elmalı turtasına çok fazla şeker eklemez.',
         },
       },
 
@@ -350,15 +350,15 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
               text: 'Good morning, Star Dental Clinic. How may I help you?',
             },
             {
-              speaker: 'Mr. Kaya',
-              text: 'Hello, this is Kerem Kaya. Could I speak to Dr. Aydın, please?',
+              speaker: 'Mr. Smith',
+              text: 'Hello, this is Leo Kaya. Could I speak to Dr. Aydın, please?',
             },
             {
               speaker: 'Secretary',
               text: "Hold on a moment, please. Let me check... I'm sorry, he is examining a patient right now. ________?",
             },
             {
-              speaker: 'Mr. Kaya',
+              speaker: 'Mr. Smith',
               text: 'Yes, please. Could you tell him to call me back after 2 p.m.?',
             },
           ],
@@ -386,17 +386,17 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Inference',
           passage:
-            "Yesterday, 8th-grade students discussed how they keep in touch with friends. Ece said she prefers sending text messages because she thinks talking on the phone takes too much time. Berk prefers making video calls so he can see his friends' facial expressions. Meanwhile, Tuna likes writing emails for school projects, and Zeynep enjoys meeting face-to-face at a cafe whenever possible.",
+            "Yesterday, 8th-grade students discussed how they keep in touch with friends. Kate said she prefers sending text messages because she thinks talking on the phone takes too much time. Max prefers making video calls so he can see his friends' facial expressions. Meanwhile, Jack likes writing emails for school projects, and Mia enjoys meeting face-to-face at a cafe whenever possible.",
           question: 'We can understand from the text that ________.',
           options: [
-            'Ece spends hours talking on the phone every day',
-            'Berk wants to see the person he is communicating with',
-            'Tuna never uses the Internet for his school assignments',
-            'Zeynep prefers texting to meeting her friends in person',
+            'Kate spends hours talking on the phone every day',
+            'Max wants to see the person he is communicating with',
+            'Jack never uses the Internet for his school assignments',
+            'Mia prefers texting to meeting her friends in person',
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Metinde Berk’in arkadaşlarının yüz ifadelerini görebilmek için görüntülü arama yapmayı ("making video calls so he can see his friends’ facial expressions") tercih ettiği söylenmektedir; buradan konuştuğu kişiyi görmek istediği çıkarımı yapılır.\n• A yanlıştır çünkü Ece telefonda konuşmanın çok zaman aldığını düşünmektedir.\n• C yanlıştır çünkü Tuna okul projeleri için e-posta yazmaktadır (internet kullanır).\n• D yanlıştır çünkü Zeynep mesajlaşmayı değil, yüz yüze buluşmayı sevmektedir.',
+            'Doğru Cevap B: Metinde Max’ın arkadaşlarının yüz ifadelerini görebilmek için görüntülü arama yapmayı ("making video calls so he can see his friends’ facial expressions") tercih ettiği söylenmektedir; buradan konuştuğu kişiyi görmek istediği çıkarımı yapılır.\n• A yanlıştır çünkü Kate telefonda konuşmanın çok zaman aldığını düşünmektedir.\n• C yanlıştır çünkü Jack okul projeleri için e-posta yazmaktadır (internet kullanır).\n• D yanlıştır çünkü Mia mesajlaşmayı değil, yüz yüze buluşmayı sevmektedir.',
         },
       },
 
@@ -408,9 +408,9 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
         visualCard: {
           kind: 'scenario',
           eyebrow: 'ONLINE SAFETY SCENARIO',
-          title: 'What Happened to Deniz’s Laptop?',
+          title: 'What Happened to Sam’s Laptop?',
           subtitle:
-            'Deniz wanted to download a popular racing game for free. Instead of checking an official store, he clicked on a strange pop-up link from an unknown website and downloaded a file without using any antivirus software. Soon after, his laptop slowed down, and strangers sent messages from his social media account. His older sister warned him immediately.',
+            'Sam wanted to download a popular racing game for free. Instead of checking an official store, he clicked on a strange pop-up link from an unknown website and downloaded a file without using any antivirus software. Soon after, his laptop slowed down, and strangers sent messages from his social media account. His older sister warned him immediately.',
         },
         question: {
           id: 'lgs-d1-q9',
@@ -418,8 +418,8 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Scenario Analysis',
           passage:
-            'Deniz wanted to download a popular racing game for free. Instead of checking an official store, he clicked on a strange pop-up link from an unknown website and downloaded a file without using any antivirus software. Soon after, his laptop slowed down, and strangers sent messages from his social media account. His older sister warned him immediately.',
-          question: 'Which safety advice should Deniz’s sister give him first to avoid this problem in the future?',
+            'Sam wanted to download a popular racing game for free. Instead of checking an official store, he clicked on a strange pop-up link from an unknown website and downloaded a file without using any antivirus software. Soon after, his laptop slowed down, and strangers sent messages from his social media account. His older sister warned him immediately.',
+          question: 'Which safety advice should Sam’s sister give him first to avoid this problem in the future?',
           options: [
             'Never download files from untrusted sites and always use antivirus protection.',
             'Share your social media password with friends so they can check your account.',
@@ -428,7 +428,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           ],
           correctIndex: 0,
           explanationTr:
-            'Doğru Cevap A: Deniz bilinmeyen bir siteden dosya indirip antivirüs kullanmadığı için bilgisayarına virüs bulaşmış ve hesabı ele geçirilmiştir. Gelecekte bunu önlemek için güvenilmeyen sitelerden dosya indirmemeli ve mutlaka antivirüs koruması kullanmalıdır.\n• B yanlıştır çünkü şifre paylaşmak güvenliği daha da tehlikeye atar.\n• C yanlıştır çünkü pop-up reklamlara tıklamak zaten sorunun kaynağıdır.\n• D yanlıştır çünkü eğitim uygulamalarını silmek konuyla ilgisizdir.',
+            'Doğru Cevap A: Sam bilinmeyen bir siteden dosya indirip antivirüs kullanmadığı için bilgisayarına virüs bulaşmış ve hesabı ele geçirilmiştir. Gelecekte bunu önlemek için güvenilmeyen sitelerden dosya indirmemeli ve mutlaka antivirüs koruması kullanmalıdır.\n• B yanlıştır çünkü şifre paylaşmak güvenliği daha da tehlikeye atar.\n• C yanlıştır çünkü pop-up reklamlara tıklamak zaten sorunun kaynağıdır.\n• D yanlıştır çünkü eğitim uygulamalarını silmek konuyla ilgisizdir.',
         },
       },
 
@@ -485,23 +485,23 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           badge: 'LGS · Messaging Screen',
           chatMessages: [
             {
-              sender: 'Ayşe',
+              sender: 'Emma',
               time: '15:20',
-              text: "Hi Buse! I'm organizing a surprise slumber party for Elif on Friday night. Can you make it?",
+              text: "Hi Lucy! I'm organizing a surprise slumber party for Lucy on Friday night. Can you make it?",
             },
             {
-              sender: 'Buse',
+              sender: 'Lucy',
               time: '15:22',
-              text: "I'd love to, Ayşe, thanks for inviting me! Do you need anything?",
+              text: "I'd love to, Emma, thanks for inviting me! Do you need anything?",
               isMe: true,
             },
             {
-              sender: 'Ayşe',
+              sender: 'Emma',
               time: '15:23',
-              text: 'Could you bring some fruit juice and chips? Melis is bringing the birthday cake.',
+              text: 'Could you bring some fruit juice and chips? Lucy is bringing the birthday cake.',
             },
             {
-              sender: 'Buse',
+              sender: 'Lucy',
               time: '15:24',
               text: 'Sure, no problem! See you at 7 p.m. at your house.',
               isMe: true,
@@ -509,14 +509,14 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           ],
           question: 'Which of the following is CORRECT according to the text messages?',
           options: [
-            'Buse makes an excuse and refuses Ayşe’s invitation.',
-            'Melis is responsible for bringing fruit juice and chips.',
-            'The surprise slumber party is going to be at Buse’s house.',
-            'Buse accepts the invitation and agrees to bring snacks and drinks.',
+            'Lucy makes an excuse and refuses Emma’s invitation.',
+            'Lucy is responsible for bringing fruit juice and chips.',
+            'The surprise slumber party is going to be at Lucy’s house.',
+            'Lucy accepts the invitation and agrees to bring snacks and drinks.',
           ],
           correctIndex: 3,
           explanationTr:
-            'Doğru Cevap D: Buse "I’d love to... Sure, no problem!" diyerek pijama partisi davetini kabul etmiş ve meyve suyu ile cips getirmeyi onaylamıştır.\n• A yanlıştır çünkü daveti reddetmemiş, kabul etmiştir.\n• B yanlıştır çünkü meyve suyu ve cipsi Buse getirecek, Melis ise doğum günü pastasını getirecektir.\n• C yanlıştır çünkü Buse "at your house" (senin evinde) diyerek partinin Ayşe’nin evinde olacağını belirtmektedir.',
+            'Doğru Cevap D: Lucy "I’d love to... Sure, no problem!" diyerek pijama partisi davetini kabul etmiş ve meyve suyu ile cips getirmeyi onaylamıştır.\n• A yanlıştır çünkü daveti reddetmemiş, kabul etmiştir.\n• B yanlıştır çünkü meyve suyu ve cipsi Lucy getirecek, Lucy ise doğum günü pastasını getirecektir.\n• C yanlıştır çünkü Lucy "at your house" (senin evinde) diyerek partinin Emma’nın evinde olacağını belirtmektedir.',
         },
       },
 
@@ -531,8 +531,8 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Inference',
           passage:
-            'Cem is a busy eighth-grader. Every morning before school, he goes jogging in the neighborhood park for thirty minutes. In the afternoons, he plays the acoustic guitar with his school band because he finds classical and pop rhythms very relaxing. Although his classmates play online video games until midnight, Cem prefers reading science magazines before going to sleep at 10 p.m.',
-          question: 'What can we infer about Cem from the paragraph?',
+            'Ben is a busy eighth-grader. Every morning before school, he goes jogging in the neighborhood park for thirty minutes. In the afternoons, he plays the acoustic guitar with his school band because he finds classical and pop rhythms very relaxing. Although his classmates play online video games until midnight, Ben prefers reading science magazines before going to sleep at 10 p.m.',
+          question: 'What can we infer about Ben from the paragraph?',
           options: [
             'He prefers a healthy and balanced lifestyle to staying up late playing games.',
             'He cannot stand playing musical instruments in his free time.',
@@ -541,7 +541,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           ],
           correctIndex: 0,
           explanationTr:
-            'Doğru Cevap A: Cem her sabah koşu yapmakta, öğleden sonraları gitar çalmakta ve gece yarısına kadar oyun oynayan arkadaşlarının aksine akşam saat 10’da bilim dergisi okuyup uyumaktadır; buradan sağlıklı ve dengeli bir yaşam tarzını tercih ettiği çıkarılır.\n• B yanlıştır çünkü gitar çalmayı rahatlatıcı bulmaktadır.\n• C yanlıştır çünkü gece yarısına kadar ayakta kalan Cem değil sınıf arkadaşlarıdır.\n• D yanlıştır çünkü koşuyu sabahları tek başına yapmaktadır.',
+            'Doğru Cevap A: Ben her sabah koşu yapmakta, öğleden sonraları gitar çalmakta ve gece yarısına kadar oyun oynayan arkadaşlarının aksine akşam saat 10’da bilim dergisi okuyup uyumaktadır; buradan sağlıklı ve dengeli bir yaşam tarzını tercih ettiği çıkarılır.\n• B yanlıştır çünkü gitar çalmayı rahatlatıcı bulmaktadır.\n• C yanlıştır çünkü gece yarısına kadar ayakta kalan Ben değil sınıf arkadaşlarıdır.\n• D yanlıştır çünkü koşuyu sabahları tek başına yapmaktadır.',
         },
       },
 
@@ -695,7 +695,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
             ],
           },
           question:
-            'Tarık is 15 years old and has a budget of $70. Which extreme sports can he join according to the table?',
+            'Sam is 15 years old and has a budget of $70. Which extreme sports can he join according to the table?',
           options: [
             'Only Paragliding is suitable for his age and budget.',
             'Both Kayaking and Caving fit his age and budget.',
@@ -704,7 +704,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Tarık 15 yaşındadır ve 70 dolar bütçesi vardır.\n• Kayaking: Yaş sınırı 12 (15 >= 12 ✓) ve ücret $45 (45 <= 70 ✓).\n• Caving: Yaş sınırı 14 (15 >= 14 ✓) ve ücret $60 (60 <= 70 ✓).\nHer iki koşulu da sağlayan etkinlikler yalnızca Kayaking ve Caving’dir.\n• A yanlıştır çünkü Paragliding için yaş en az 16 ve fiyat $120’dır.\n• C ve D yanlıştır çünkü Bungee Jumping için yaş 18 ve fiyat $95’tir.',
+            'Doğru Cevap B: Sam 15 yaşındadır ve 70 dolar bütçesi vardır.\n• Kayaking: Yaş sınırı 12 (15 >= 12 ✓) ve ücret $45 (45 <= 70 ✓).\n• Caving: Yaş sınırı 14 (15 >= 14 ✓) ve ücret $60 (60 <= 70 ✓).\nHer iki koşulu da sağlayan etkinlikler yalnızca Kayaking ve Caving’dir.\n• A yanlıştır çünkü Paragliding için yaş en az 16 ve fiyat $120’dır.\n• C ve D yanlıştır çünkü Bungee Jumping için yaş 18 ve fiyat $95’tir.',
         },
       },
 
@@ -724,7 +724,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
               text: 'Have you ever visited Cappadocia in Türkiye?',
             },
             {
-              speaker: 'Sude',
+              speaker: 'Emma',
               text: 'Yes, I went there last autumn with my family. It was unforgettable!',
             },
             {
@@ -732,7 +732,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
               text: 'Really? ________?',
             },
             {
-              speaker: 'Sude',
+              speaker: 'Emma',
               text: 'The fairy chimneys, the ancient underground cities, and taking a hot-air balloon ride at sunrise!',
             },
           ],
@@ -745,7 +745,7 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           ],
           correctIndex: 1,
           explanationTr:
-            'Doğru Cevap B: Sude’nin cevabı ("Peri bacaları, antik yeraltı şehirleri ve gün doğumunda sıcak hava balonu turu!") gezide en çok beğendiği şeyleri sıralamaktadır. Bu cevaba uygun soru "Gezide en çok neyi sevdin?" (What did you like most about the trip?) sorusudur.\n• A Roma’da kalış süresini, C Londra hava durumunu, D uçak bileti fiyatını sorduğu için bağlama uymaz.',
+            'Doğru Cevap B: Emma’nın cevabı ("Peri bacaları, antik yeraltı şehirleri ve gün doğumunda sıcak hava balonu turu!") gezide en çok beğendiği şeyleri sıralamaktadır. Bu cevaba uygun soru "Gezide en çok neyi sevdin?" (What did you like most about the trip?) sorusudur.\n• A Roma’da kalış süresini, C Londra hava durumunu, D uçak bileti fiyatını sorduğu için bağlama uymaz.',
         },
       },
 
@@ -757,9 +757,9 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
         visualCard: {
           kind: 'scenario',
           eyebrow: 'HOUSEHOLD CHORES',
-          title: 'The Yılmaz Family Weekly Duties',
+          title: 'The Green Family Weekly Duties',
           subtitle:
-            'In the Yılmaz family, everyone shares the household chores fairly. Mr. Yılmaz is responsible for taking out the garbage every evening and mowing the lawn on Sundays. Mrs. Yılmaz does the grocery shopping and cooks dinner. Their son, Emre, must set the table before meals and feed their cat, Pamuk. Their daughter, İrem, is in charge of loading the dishwasher and tidying up the living room.',
+            'In the Green family, everyone shares the household chores fairly. Mr. Green is responsible for taking out the garbage every evening and mowing the lawn on Sundays. Mrs. Green does the grocery shopping and cooks dinner. Their son, Max, must set the table before meals and feed their cat, Pamuk. Their daughter, Sarah, is in charge of loading the dishwasher and tidying up the living room.',
         },
         question: {
           id: 'lgs-d2-q8',
@@ -767,17 +767,17 @@ export const LGS_MOCK_EXAMS: LgsMockExamDefinition[] = [
           format: 'reading',
           badge: 'LGS · Scenario Analysis',
           passage:
-            'In the Yılmaz family, everyone shares the household chores fairly. Mr. Yılmaz is responsible for taking out the garbage every evening and mowing the lawn on Sundays. Mrs. Yılmaz does the grocery shopping and cooks dinner. Their son, Emre, must set the table before meals and feed their cat, Pamuk. Their daughter, İrem, is in charge of loading the dishwasher and tidying up the living room.',
+            'In the Green family, everyone shares the household chores fairly. Mr. Green is responsible for taking out the garbage every evening and mowing the lawn on Sundays. Mrs. Green does the grocery shopping and cooks dinner. Their son, Max, must set the table before meals and feed their cat, Pamuk. Their daughter, Sarah, is in charge of loading the dishwasher and tidying up the living room.',
           question: 'According to the text, which of the following is CORRECT?',
           options: [
-            'Emre is responsible for doing the grocery shopping on Sundays.',
-            'Mrs. Yılmaz has to mow the lawn and take out the garbage.',
-            'İrem loads the dishwasher and keeps the living room neat.',
+            'Max is responsible for doing the grocery shopping on Sundays.',
+            'Mrs. Green has to mow the lawn and take out the garbage.',
+            'Sarah loads the dishwasher and keeps the living room neat.',
             'Nobody in the family takes care of their pet cat.',
           ],
           correctIndex: 2,
           explanationTr:
-            'Doğru Cevap C: Metinde kızları İrem’in bulaşık makinesini doldurmaktan ve oturma odasını toplamaktan ("loading the dishwasher and tidying up the living room") sorumlu olduğu açıkça belirtilmektedir.\n• A yanlıştır çünkü market alışverişini Bayan Yılmaz yapar.\n• B yanlıştır çünkü çimleri biçmek ve çöpü çıkarmak Bay Yılmaz’ın görevidir.\n• D yanlıştır çünkü Emre kedileri Pamuk’u beslemekle sorumludur.',
+            'Doğru Cevap C: Metinde kızları Sarah’ın bulaşık makinesini doldurmaktan ve oturma odasını toplamaktan ("loading the dishwasher and tidying up the living room") sorumlu olduğu açıkça belirtilmektedir.\n• A yanlıştır çünkü market alışverişini Bayan Yılmaz yapar.\n• B yanlıştır çünkü çimleri biçmek ve çöpü çıkarmak Bay Yılmaz’ın görevidir.\n• D yanlıştır çünkü Max kedileri Pamuk’u beslemekle sorumludur.',
         },
       },
 

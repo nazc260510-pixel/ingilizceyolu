@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  AlertCircle,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -31,7 +30,6 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
   const [activeSource, setActiveSource] = useState<'script' | 'order' | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [audioError, setAudioError] = useState<string | null>(null);
   const [showScript, setShowScript] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
 
@@ -55,7 +53,6 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
     text: string = content.script,
     source: 'script' | 'order' = 'script'
   ) => {
-    setAudioError(null);
     setPlaybackRate(rate);
     setActiveSource(source);
     speakEnglish(
@@ -75,12 +72,6 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
         onLoadingChange: (loading) => {
           setIsLoading(loading);
           if (loading) setIsPlaying(false);
-        },
-        onError: (msg) => {
-          setAudioError(msg);
-          setIsLoading(false);
-          setIsPlaying(false);
-          setActiveSource(null);
         },
       }
     );
@@ -219,13 +210,6 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
             </button>
           )}
         </div>
-
-        {audioError && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span>{audioError}</span>
-          </div>
-        )}
 
         {(showScript || (isTeacher && showTeacherKey)) && (
           <div className="animate-fade-up mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">

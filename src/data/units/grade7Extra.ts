@@ -35,10 +35,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Ünlü Bir Bilim İnsanı Hakkında Sohbet',
         lines: [
-          { speaker: 'Zeynep', en: 'Who is your role model, Emre?', tr: 'Rol modelin kim Emre?' },
-          { speaker: 'Emre', en: 'Aziz Sancar. He was born in Mardin in 1946.', tr: 'Aziz Sancar. 1946’da Mardin’de doğdu.' },
-          { speaker: 'Zeynep', en: 'When did he win the Nobel Prize in Chemistry?', tr: 'Kimya Nobel Ödülü’nü ne zaman kazandı?' },
-          { speaker: 'Emre', en: 'He won it in 2015 for his studies on DNA repair.', tr: 'DNA onarımı üzerine çalışmaları sayesinde 2015’te kazandı.' },
+          { speaker: 'Mia', en: 'Who is your role model, Max?', tr: 'Rol modelin kim Max?' },
+          { speaker: 'Max', en: 'Aziz Sancar. He was born in Mardin in 1946.', tr: 'Aziz Sancar. 1946’da Mardin’de doğdu.' },
+          { speaker: 'Mia', en: 'When did he win the Nobel Prize in Chemistry?', tr: 'Kimya Nobel Ödülü’nü ne zaman kazandı?' },
+          { speaker: 'Max', en: 'He won it in 2015 for his studies on DNA repair.', tr: 'DNA onarımı üzerine çalışmaları sayesinde 2015’te kazandı.' },
         ],
       },
     },
@@ -163,10 +163,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Doğa Belgeseli Sohbeti',
         lines: [
-          { speaker: 'Kaan', en: 'Are pandas endangered or extinct?', tr: 'Pandaların nesli tehlikede mi yoksa tükendi mi?' },
-          { speaker: 'Ela', en: 'They are endangered because people cut down bamboo forests.', tr: 'Nesilleri tehlikede çünkü insanlar bambu ormanlarını kesiyor.' },
-          { speaker: 'Kaan', en: 'What should we do to save them?', tr: 'Onları kurtarmak için ne yapmalıyız?' },
-          { speaker: 'Ela', en: 'We should preserve their habitats and stop deforestation.', tr: 'Yaşam alanlarını korumalı ve ormansızlaşmayı durdurmalıyız.' },
+          { speaker: 'Max', en: 'Are pandas endangered or extinct?', tr: 'Pandaların nesli tehlikede mi yoksa tükendi mi?' },
+          { speaker: 'Sarah', en: 'They are endangered because people cut down bamboo forests.', tr: 'Nesilleri tehlikede çünkü insanlar bambu ormanlarını kesiyor.' },
+          { speaker: 'Max', en: 'What should we do to save them?', tr: 'Onları kurtarmak için ne yapmalıyız?' },
+          { speaker: 'Sarah', en: 'We should preserve their habitats and stop deforestation.', tr: 'Yaşam alanlarını korumalı ve ormansızlaşmayı durdurmalıyız.' },
         ],
       },
     },
@@ -200,9 +200,9 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       title: 'Kar Leoparlarını Korumak',
       contextTr: 'Bir belgesel sunucusunun kar leoparları hakkındaki sözlerini dinle.',
       script: 'Snow leopards live in the cold mountains of Asia. They are carnivores with thick spotted fur that keeps them warm. Unfortunately, they are endangered today because of illegal hunting and climate change. We should educate people and create safe national parks for them.',
-      scriptTr: 'Kar leoparları Asya’nın soğuk dağlarında yaşar. Onları sıcak tutan kalın benekli kürkleri olan etçillerdir. Ne yazık ki yasa dışı avlanma ve iklim değişikliği nedeniyle bugün nesilleri tehlike altında. İnsanları eğitmeli ve onlar için güvenli milli parklar oluşturmalıyız.',
+      scriptTr: 'Kar leoparları Mia’nın soğuk dağlarında yaşar. Onları sıcak tutan kalın benekli kürkleri olan etçillerdir. Ne yazık ki yasa dışı avlanma ve iklim değişikliği nedeniyle bugün nesilleri tehlike altında. İnsanları eğitmeli ve onlar için güvenli milli parklar oluşturmalıyız.',
       questions: [
-        { id: 'lq74-1', question: 'Where do snow leopards live?', options: ['In hot deserts', 'In cold mountains of Asia', 'In deep oceans'], correctIndex: 1, explanationTr: 'Asya’nın soğuk dağlarında yaşadıkları belirtiliyor.' },
+        { id: 'lq74-1', question: 'Where do snow leopards live?', options: ['In hot deserts', 'In cold mountains of Asia', 'In deep oceans'], correctIndex: 1, explanationTr: 'Mia’nın soğuk dağlarında yaşadıkları belirtiliyor.' },
         { id: 'lq74-2', question: 'Why are they endangered?', options: ['Illegal hunting and climate change', 'Too many national parks', 'Eating plants'], correctIndex: 0, explanationTr: 'Yasa dışı avlanma ve iklim değişikliği nedeniyle nesilleri tehlikede.' },
       ],
       orderTask: {
@@ -274,7 +274,7 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
           ],
           examples: [
             { en: 'My father prefers the news to reality shows.', tr: 'Babam haberleri gerçek yaşam programlarına tercih eder.' },
-            { en: 'Ela prefers quiz shows to sitcoms because they are educational.', tr: 'Ela eğitici oldukları için bilgi yarışmalarını komedi dizilerine tercih eder.' },
+            { en: 'Sarah prefers quiz shows to sitcoms because they are educational.', tr: 'Sarah eğitici oldukları için bilgi yarışmalarını komedi dizilerine tercih eder.' },
           ],
           tip: 'Asla "than" kullanma! Doğru kalıp: prefer ... to ...',
         },
@@ -291,10 +291,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Kumanda Kimde?',
         lines: [
-          { speaker: 'Arda', en: 'What’s on TV tonight, Melis?', tr: 'Bu akşam TV’de ne var Melis?' },
-          { speaker: 'Melis', en: 'There is a wildlife documentary on Channel 4 and a sitcom on Channel 2.', tr: '4. kanalda yaban hayatı belgeseli, 2. kanalda komedi dizisi var.' },
-          { speaker: 'Arda', en: 'I prefer documentaries to sitcoms. They are more informative.', tr: 'Belgeselleri komedi dizilerine tercih ederim. Daha bilgilendiriciler.' },
-          { speaker: 'Melis', en: 'Okay, let’s watch the documentary then!', tr: 'Tamam, o zaman belgeseli izleyelim!' },
+          { speaker: 'Leo', en: 'What’s on TV tonight, Lucy?', tr: 'Bu akşam TV’de ne var Lucy?' },
+          { speaker: 'Lucy', en: 'There is a wildlife documentary on Channel 4 and a sitcom on Channel 2.', tr: '4. kanalda yaban hayatı belgeseli, 2. kanalda komedi dizisi var.' },
+          { speaker: 'Leo', en: 'I prefer documentaries to sitcoms. They are more informative.', tr: 'Belgeselleri komedi dizilerine tercih ederim. Daha bilgilendiriciler.' },
+          { speaker: 'Lucy', en: 'Okay, let’s watch the documentary then!', tr: 'Tamam, o zaman belgeseli izleyelim!' },
         ],
       },
     },
@@ -380,7 +380,7 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
     quiz: [
       { id: 'q75-1', question: 'My brother watches TV all day and never exercises. He is a _____.', options: ['scientist', 'couch potato', 'presenter', 'director'], correctIndex: 1, explanationTr: 'Sürekli TV izleyen hareketsiz kişiye "couch potato" denir.' },
       { id: 'q75-2', question: 'A: What kind of program is "Who Wants to Be a Millionaire"?\nB: It is a _____.', options: ['soap opera', 'quiz show', 'commercial', 'weather forecast'], correctIndex: 1, explanationTr: 'Soru cevap yarışması "quiz show"dur.' },
-      { id: 'q75-3', question: 'Elif prefers _____ comedy films _____ horror films.', options: ['watch / than', 'watching / to', 'watching / than', 'to watch / for'], correctIndex: 1, explanationTr: '"prefer V-ing to V-ing" (veya isim) yapısı kullanılır.' },
+      { id: 'q75-3', question: 'Lucy prefers _____ comedy films _____ horror films.', options: ['watch / than', 'watching / to', 'watching / than', 'to watch / for'], correctIndex: 1, explanationTr: '"prefer V-ing to V-ing" (veya isim) yapısı kullanılır.' },
       { id: 'q75-4', question: 'Short ads shown between TV programs are called _____.', options: ['documentaries', 'episodes', 'commercials', 'directors'], correctIndex: 2, explanationTr: 'Program aralarındaki reklamlara "commercials" denir.' },
     ],
   },
@@ -413,10 +413,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Sürpriz Doğum Günü Hazırlığı',
         lines: [
-          { speaker: 'Sena', en: 'How many candles do we need for the cake?', tr: 'Pasta için kaç muma ihtiyacımız var?' },
-          { speaker: 'Deniz', en: 'Thirteen! And let’s buy a lot of balloons and beverages.', tr: 'On üç! Bir de bolca balon ve içecek alalım.' },
-          { speaker: 'Sena', en: 'Did you prepare the guest list and invitation cards?', tr: 'Misafir listesini ve davetiyeleri hazırladın mı?' },
-          { speaker: 'Deniz', en: 'Yes, I sent them all yesterday!', tr: 'Evet, hepsini dün gönderdim!' },
+          { speaker: 'Anna', en: 'How many candles do we need for the cake?', tr: 'Pasta için kaç muma ihtiyacımız var?' },
+          { speaker: 'Sam', en: 'Thirteen! And let’s buy a lot of balloons and beverages.', tr: 'On üç! Bir de bolca balon ve içecek alalım.' },
+          { speaker: 'Anna', en: 'Did you prepare the guest list and invitation cards?', tr: 'Misafir listesini ve davetiyeleri hazırladın mı?' },
+          { speaker: 'Sam', en: 'Yes, I sent them all yesterday!', tr: 'Evet, hepsini dün gönderdim!' },
         ],
       },
     },
@@ -444,16 +444,16 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'fb76-1', before: 'There are only', after: 'apples in the basket; let’s buy more.', answer: 'a few', options: ['a few', 'a little', 'much'], translationTr: 'Sepette sadece birkaç elma var; daha fazla alalım.', explanationTr: '"apples" sayılabilen çoğul isim olduğu için "a few" kullanılır.' },
       { id: 'fb76-2', before: 'We have', after: 'lemonade left, just half a glass.', answer: 'a little', options: ['a few', 'a little', 'many'], translationTr: 'Biraz limonatamız kaldı, sadece yarım bardak.', explanationTr: '"lemonade" sayılamayan bir isim olduğu için "a little" gelir.' },
       { id: 'fb76-3', before: 'Would you like', after: 'birthday cake?', answer: 'some', options: ['some', 'any', 'a few'], translationTr: 'Biraz doğum günü pastası ister misin?', explanationTr: 'İkram sorularında "some" kullanılır.' },
-      { id: 'fb76-4', before: 'How about', after: 'a surprise party for Ela?', answer: 'throwing', options: ['throw', 'throwing', 'to throw'], translationTr: 'Ela için sürpriz bir parti vermeye ne dersin?', explanationTr: '"How about" kalıbından sonra fiil "-ing" alır.' },
+      { id: 'fb76-4', before: 'How about', after: 'a surprise party for Sarah?', answer: 'throwing', options: ['throw', 'throwing', 'to throw'], translationTr: 'Sarah için sürpriz bir parti vermeye ne dersin?', explanationTr: '"How about" kalıbından sonra fiil "-ing" alır.' },
     ],
     listening: {
       title: 'Kostüm Partisi Planı',
-      contextTr: 'Berk’in arkadaşına parti hazırlıklarını anlatışını dinle.',
+      contextTr: 'Max’ın arkadaşına parti hazırlıklarını anlatışını dinle.',
       script: 'Hey Maya! I am throwing a fancy dress party this Saturday at 5 p.m. First, I prepared the guest list and sent 15 invitation cards. My sister is going to wrap the gifts and decorate the garden with colorful lights. We also ordered some sandwiches and a lot of beverages. Don’t forget your superhero costume!',
       scriptTr: 'Selam Maya! Bu cumartesi saat 17.00’de bir kostüm partisi veriyorum. Önce misafir listesini hazırladım ve 15 davetiye kartı gönderdim. Kız kardeşim hediyeleri paketleyecek ve bahçeyi renkli ışıklarla süsleyecek. Ayrıca biraz sandviç ve bolca içecek sipariş ettik. Süper kahraman kostümünü unutma!',
       questions: [
-        { id: 'lq76-1', question: 'What kind of party is Berk throwing?', options: ['A slumber party', 'A fancy dress party', 'A graduation party'], correctIndex: 1, explanationTr: 'Metinde "a fancy dress party" deniyor.' },
-        { id: 'lq76-2', question: 'What will Berk’s sister do?', options: ['Order sandwiches', 'Send invitations', 'Wrap gifts and decorate the garden'], correctIndex: 2, explanationTr: 'Kız kardeşi hediyeleri saracak ve bahçeyi süsleyecek.' },
+        { id: 'lq76-1', question: 'What kind of party is Max throwing?', options: ['A slumber party', 'A fancy dress party', 'A graduation party'], correctIndex: 1, explanationTr: 'Metinde "a fancy dress party" deniyor.' },
+        { id: 'lq76-2', question: 'What will Max’s sister do?', options: ['Order sandwiches', 'Send invitations', 'Wrap gifts and decorate the garden'], correctIndex: 2, explanationTr: 'Kız kardeşi hediyeleri saracak ve bahçeyi süsleyecek.' },
       ],
       orderTask: {
         id: 'lo76-1',
@@ -532,10 +532,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Gelecek Hayalleri',
         lines: [
-          { speaker: 'Bora', en: 'What are your dreams for the future, Selin?', tr: 'Gelecek için hayallerin neler Selin?' },
-          { speaker: 'Selin', en: 'I hope I will study astronomy and travel around the world.', tr: 'Umarım astronomi okurum ve dünyayı gezerim.' },
-          { speaker: 'Bora', en: 'Do you think we will have flying cars soon?', tr: 'Yakında uçan arabalarımız olacağını düşünüyor musun?' },
-          { speaker: 'Selin', en: 'Definitely! Technology will make our lives easier.', tr: 'Kesinlikle! Teknoloji hayatımızı daha kolay hale getirecek.' },
+          { speaker: 'Jack', en: 'What are your dreams for the future, Lily?', tr: 'Gelecek için hayallerin neler Lily?' },
+          { speaker: 'Lily', en: 'I hope I will study astronomy and travel around the world.', tr: 'Umarım astronomi okurum ve dünyayı gezerim.' },
+          { speaker: 'Jack', en: 'Do you think we will have flying cars soon?', tr: 'Yakında uçan arabalarımız olacağını düşünüyor musun?' },
+          { speaker: 'Lily', en: 'Definitely! Technology will make our lives easier.', tr: 'Kesinlikle! Teknoloji hayatımızı daha kolay hale getirecek.' },
         ],
       },
     },
@@ -651,10 +651,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Şehirde Meşgul Bir Gün',
         lines: [
-          { speaker: 'Ece', en: 'Where were you yesterday afternoon, Mert?', tr: 'Dün öğleden sonra neredeydin Mert?' },
-          { speaker: 'Mert', en: 'First, I went to the municipality to pay the water bill.', tr: 'Önce su faturasını ödemek için belediyeye gittim.' },
-          { speaker: 'Ece', en: 'And after that?', tr: 'Ondan sonra?' },
-          { speaker: 'Mert', en: 'I stopped by the florist’s to buy roses for my mom.', tr: 'Anneme gül almak için çiçekçiye uğradım.' },
+          { speaker: 'Kate', en: 'Where were you yesterday afternoon, Tom?', tr: 'Dün öğleden sonra neredeydin Tom?' },
+          { speaker: 'Tom', en: 'First, I went to the municipality to pay the water bill.', tr: 'Önce su faturasını ödemek için belediyeye gittim.' },
+          { speaker: 'Kate', en: 'And after that?', tr: 'Ondan sonra?' },
+          { speaker: 'Tom', en: 'I stopped by the florist’s to buy roses for my mom.', tr: 'Anneme gül almak için çiçekçiye uğradım.' },
         ],
       },
     },
@@ -741,7 +741,7 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       { id: 'q78-1', question: 'You should go to the _____ if you want to see historic objects and statues.', options: ['bakery', 'museum', 'chemist’s', 'greengrocer’s'], correctIndex: 1, explanationTr: 'Tarihi eserler ve heykeller müzede ("museum") görülür.' },
       { id: 'q78-2', question: 'I stopped by the florist’s _____ a bouquet of tulips.', options: ['buying', 'bought', 'to buy', 'buy'], correctIndex: 2, explanationTr: 'Amaç bildiren ifade "to + V1" (to buy) şeklindedir.' },
       { id: 'q78-3', question: 'Where do you go to pay taxes or get official city services?', options: ['Municipality', 'Amusement park', 'Coffee shop', 'Bookshop'], correctIndex: 0, explanationTr: 'Resmi şehir işlemleri belediyede ("municipality") yapılır.' },
-      { id: 'q78-4', question: 'A: Why did Can go to the police station?\nB: _____.', options: ['To ride a roller coaster', 'To buy fresh fruit', 'To report a stolen bike', 'To borrow a novel'], correctIndex: 2, explanationTr: 'Çalınan bisikleti bildirmek için karakola gidilir.' },
+      { id: 'q78-4', question: 'A: Why did Ben go to the police station?\nB: _____.', options: ['To ride a roller coaster', 'To buy fresh fruit', 'To report a stolen bike', 'To borrow a novel'], correctIndex: 2, explanationTr: 'Çalınan bisikleti bildirmek için karakola gidilir.' },
     ],
   },
 
@@ -770,10 +770,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Yeşil Okul Projesi',
         lines: [
-          { speaker: 'Defne', en: 'What is our class project about this week?', tr: 'Bu haftaki sınıf projemiz ne hakkında?' },
-          { speaker: 'Efe', en: 'Global warming and reducing air pollution.', tr: 'Küresel ısınma ve hava kirliliğini azaltma.' },
-          { speaker: 'Defne', en: 'Great! We must encourage everyone to use public transportation.', tr: 'Harika! Herkesi toplu taşıma kullanmaya teşvik etmeliyiz.' },
-          { speaker: 'Efe', en: 'And we mustn’t waste electricity at school!', tr: 'Ve okulda elektriği israf etmemeliyiz!' },
+          { speaker: 'Emma', en: 'What is our class project about this week?', tr: 'Bu haftaki sınıf projemiz ne hakkında?' },
+          { speaker: 'Ben', en: 'Global warming and reducing air pollution.', tr: 'Küresel ısınma ve hava kirliliğini azaltma.' },
+          { speaker: 'Emma', en: 'Great! We must encourage everyone to use public transportation.', tr: 'Harika! Herkesi toplu taşıma kullanmaya teşvik etmeliyiz.' },
+          { speaker: 'Ben', en: 'And we mustn’t waste electricity at school!', tr: 'Ve okulda elektriği israf etmemeliyiz!' },
         ],
       },
     },
@@ -889,10 +889,10 @@ export const GRADE_7_EXTRA_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Gezegen Bilgi Yarışması',
         lines: [
-          { speaker: 'Kaan', en: 'Which planet is the largest in our solar system?', tr: 'Güneş sistemimizdeki en büyük gezegen hangisidir?' },
-          { speaker: 'Sena', en: 'Jupiter! And Saturn is famous for its icy rings.', tr: 'Jüpiter! Satürn de buzlu halkalarıyla ünlüdür.' },
-          { speaker: 'Kaan', en: 'Is Mercury the hottest planet?', tr: 'Merkür en sıcak gezegen midir?' },
-          { speaker: 'Sena', en: 'No, Venus is hotter than Mercury because of its thick atmosphere.', tr: 'Hayır, kalın atmosferi yüzünden Venüs Merkür’den daha sıcaktır.' },
+          { speaker: 'Max', en: 'Which planet is the largest in our solar system?', tr: 'Güneş sistemimizdeki en büyük gezegen hangisidir?' },
+          { speaker: 'Anna', en: 'Jupiter! And Saturn is famous for its icy rings.', tr: 'Jüpiter! Satürn de buzlu halkalarıyla ünlüdür.' },
+          { speaker: 'Max', en: 'Is Mercury the hottest planet?', tr: 'Merkür en sıcak gezegen midir?' },
+          { speaker: 'Anna', en: 'No, Venus is hotter than Mercury because of its thick atmosphere.', tr: 'Hayır, kalın atmosferi yüzünden Venüs Merkür’den daha sıcaktır.' },
         ],
       },
     },

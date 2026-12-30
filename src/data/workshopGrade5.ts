@@ -357,15 +357,15 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       {
         "id": "w51-g4",
         "before": "How many languages",
-        "after": "Mert speak?",
+        "after": "Tom speak?",
         "options": [
           "do",
           "does",
           "is"
         ],
         "answer": "does",
-        "translationTr": "Mert kaç dil konuşur?",
-        "explanationTr": "Üçüncü tekil şahıs (Mert) ile geniş zaman sorusunda \"does\" kullanılır."
+        "translationTr": "Tom kaç dil konuşur?",
+        "explanationTr": "Üçüncü tekil şahıs (Tom) ile geniş zaman sorusunda \"does\" kullanılır."
       },
       {
         "id": "w51-g5",
@@ -408,8 +408,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "id": "w51-s3",
-        "speakerPromptEn": "Glad to meet you, Selin!",
-        "speakerPromptTr": "Tanıştığımıza sevindim, Selin!",
+        "speakerPromptEn": "Glad to meet you, Lily!",
+        "speakerPromptTr": "Tanıştığımıza sevindim, Lily!",
         "options": [
           "Me too! Nice to meet you.",
           "I dislike Art.",
@@ -906,8 +906,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       {
         "en": "chess",
         "tr": "satranç",
-        "exampleEn": "Emre is good at playing chess.",
-        "exampleTr": "Emre satranç oynamakta iyidir."
+        "exampleEn": "Max is good at playing chess.",
+        "exampleTr": "Max satranç oynamakta iyidir."
       },
       {
         "en": "hide and seek",
@@ -960,8 +960,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       {
         "en": "skip rope",
         "tr": "ip atlamak",
-        "exampleEn": "Ece can skip rope very well.",
-        "exampleTr": "Ece çok iyi ip atlayabilir."
+        "exampleEn": "Kate can skip rope very well.",
+        "exampleTr": "Kate çok iyi ip atlayabilir."
       },
       {
         "en": "do puzzles",
@@ -1016,8 +1016,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "id": "w53-l2",
-        "audioText": "Elif does origami and collects stamps in her free time.",
-        "promptTr": "Elif boş zamanlarında hangi iki hobiyi yapıyor?",
+        "audioText": "Lucy does origami and collects stamps in her free time.",
+        "promptTr": "Lucy boş zamanlarında hangi iki hobiyi yapıyor?",
         "options": [
           "Fishing and camping",
           "Origami and collecting stamps",
@@ -1025,7 +1025,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         ],
         "correctIndex": 1,
         "explanationTr": "\"does origami and collects stamps\" origami yapmak ve pul biriktirmektir.",
-        "promptEn": "Which two hobbies does Elif do in her free time?"
+        "promptEn": "Which two hobbies does Lucy do in her free time?"
       },
       {
         "id": "w53-l3",
@@ -1069,8 +1069,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Weekend Hobby Club",
-      "textEn": "Every Saturday afternoon, our friends meet at the Youth Club. Arda loves board games, so he plays chess and checkers. Zeynep is great at outdoor games like hopscotch and dodgeball. Kerem prefers quiet hobbies; he does origami and collects colorful stamps. Everyone has fun together!",
-      "textTr": "Her cumartesi öğleden sonra arkadaşlarımızla Gençlik Kulübü’nde buluşuruz. Arda masa oyunlarını çok sever, bu yüzden satranç ve dama oynar. Zeynep seksek ve yakartop gibi açık hava oyunlarında harikadır. Kerem sessiz hobileri tercih eder; origami yapar ve renkli pullar biriktirir. Herkes birlikte çok eğlenir!",
+      "textEn": "Every Saturday afternoon, our friends meet at the Youth Club. Leo loves board games, so he plays chess and checkers. Mia is great at outdoor games like hopscotch and dodgeball. Leo prefers quiet hobbies; he does origami and collects colorful stamps. Everyone has fun together!",
+      "textTr": "Her cumartesi öğleden sonra arkadaşlarımızla Gençlik Kulübü’nde buluşuruz. Leo masa oyunlarını çok sever, bu yüzden satranç ve dama oynar. Mia seksek ve yakartop gibi açık hava oyunlarında harikadır. Leo sessiz hobileri tercih eder; origami yapar ve renkli pullar biriktirir. Herkes birlikte çok eğlenir!",
       "questions": [
         {
           "id": "w53-r1",
@@ -1080,21 +1080,21 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         },
         {
           "id": "w53-r2",
-          "statementEn": "Arda likes playing chess and checkers.",
+          "statementEn": "Leo likes playing chess and checkers.",
           "isTrue": true,
-          "explanationTr": "Doğru! Arda masa oyunlarından satranç ve dama oynuyor."
+          "explanationTr": "Doğru! Leo masa oyunlarından satranç ve dama oynuyor."
         },
         {
           "id": "w53-r3",
-          "statementEn": "Zeynep is good at hopscotch and dodgeball.",
+          "statementEn": "Mia is good at hopscotch and dodgeball.",
           "isTrue": true,
           "explanationTr": "Doğru! Açık hava oyunlarında harika olduğu belirtiliyor."
         },
         {
           "id": "w53-r4",
-          "statementEn": "Kerem goes fishing at the club.",
+          "statementEn": "Leo goes fishing at the club.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Kerem origami yapıyor ve pul biriktiriyor."
+          "explanationTr": "Yanlış! Leo origami yapıyor ve pul biriktiriyor."
         }
       ]
     },
@@ -1109,7 +1109,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
           "play",
           "you"
         ],
-        "explanationTr": "Yetenek sorusunda \"Can\" başa gelir.",
+        "explanationTr": "Yetenek sorusunda \"Ben\" başa gelir.",
         "promptEn": "Ask if someone can play chess."
       },
       {
@@ -1183,7 +1183,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
     "grammar": [
       {
         "id": "w53-g1",
-        "before": "Can Ali play hopscotch? — Yes, he",
+        "before": "Can Sam play hopscotch? — Yes, he",
         "after": ".",
         "options": [
           "can",
@@ -1191,12 +1191,12 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
           "does"
         ],
         "answer": "can",
-        "translationTr": "Ali seksek oynayabilir mi? — Evet, oynayabilir.",
-        "explanationTr": "\"Can\" ile sorulan sorulara yine \"can\" ile kısa cevap verilir."
+        "translationTr": "Sam seksek oynayabilir mi? — Evet, oynayabilir.",
+        "explanationTr": "\"Ben\" ile sorulan sorulara yine \"can\" ile kısa cevap verilir."
       },
       {
         "id": "w53-g2",
-        "before": "Selin",
+        "before": "Lily",
         "after": "origami every weekend.",
         "options": [
           "plays",
@@ -1204,7 +1204,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
           "goes"
         ],
         "answer": "does",
-        "translationTr": "Selin her hafta sonu origami yapar.",
+        "translationTr": "Lily her hafta sonu origami yapar.",
         "explanationTr": "\"origami\" ve \"puzzles\" ile \"do\" fiili kullanılır."
       },
       {
@@ -1222,7 +1222,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "id": "w53-g4",
-        "before": "Efe is bad",
+        "before": "Ben is bad",
         "after": "playing tic-tac-toe.",
         "options": [
           "in",
@@ -1230,7 +1230,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
           "at"
         ],
         "answer": "at",
-        "translationTr": "Efe X-O-X oynamakta kötüdür.",
+        "translationTr": "Ben X-O-X oynamakta kötüdür.",
         "explanationTr": "\"good at / bad at\" kalıbı \"at\" edatıyla kullanılır."
       },
       {
@@ -1266,7 +1266,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         "speakerPromptTr": "Dama oynayabilir misin?",
         "options": [
           "Yes, I am very good at it.",
-          "My name is Emir.",
+          "My name is Tom.",
           "It is opposite the bank."
         ],
         "correctIndex": 0,
@@ -1443,8 +1443,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "id": "w54-l2",
-        "audioText": "After school, Deniz arrives home at four o’clock and does his homework.",
-        "promptTr": "Deniz eve geldikten sonra ne yapıyor?",
+        "audioText": "After school, Sam arrives home at four o’clock and does his homework.",
+        "promptTr": "Sam eve geldikten sonra ne yapıyor?",
         "options": [
           "Waits for the bus",
           "Does his homework",
@@ -1452,7 +1452,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         ],
         "correctIndex": 1,
         "explanationTr": "\"does his homework\" ödevini yapıyor demektir.",
-        "promptEn": "What does Deniz do after arriving home from school?"
+        "promptEn": "What does Sam do after arriving home from school?"
       },
       {
         "id": "w54-l3",
@@ -1495,13 +1495,13 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       }
     ],
     "reading": {
-      "title": "Kaan’s Weekday Routine",
-      "textEn": "Kaan is a 5th-grade student. On weekdays, he wakes up at 7:00 a.m. First, he washes his face, combs his hair, and gets dressed. He has breakfast with his parents at 7:30. At 8:00, he gets on the school bus. He arrives home at 3:15 p.m., rests for a while, and does his homework. At night, he brushes his teeth and goes to bed at 9:45 p.m.",
-      "textTr": "Kaan 5. sınıf öğrencisidir. Hafta içi saat 07.00’de uyanır. Önce yüzünü yıkar, saçını tarar ve giyinir. 07.30’da anne babasıyla kahvaltı yapar. Saat 08.00’de okul servisine biner. Öğleden sonra 15.15’te eve varır, biraz dinlenir ve ödevini yapar. Gece dişlerini fırçalar ve 21.45’te yatar.",
+      "title": "Max’s Weekday Routine",
+      "textEn": "Max is a 5th-grade student. On weekdays, he wakes up at 7:00 a.m. First, he washes his face, combs his hair, and gets dressed. He has breakfast with his parents at 7:30. At 8:00, he gets on the school bus. He arrives home at 3:15 p.m., rests for a while, and does his homework. At night, he brushes his teeth and goes to bed at 9:45 p.m.",
+      "textTr": "Max 5. sınıf öğrencisidir. Hafta içi saat 07.00’de uyanır. Önce yüzünü yıkar, saçını tarar ve giyinir. 07.30’da anne babasıyla kahvaltı yapar. Saat 08.00’de okul servisine biner. Öğleden sonra 15.15’te eve varır, biraz dinlenir ve ödevini yapar. Gece dişlerini fırçalar ve 21.45’te yatar.",
       "questions": [
         {
           "id": "w54-r1",
-          "statementEn": "Kaan wakes up at half past seven.",
+          "statementEn": "Max wakes up at half past seven.",
           "isTrue": false,
           "explanationTr": "Yanlış! Saat 07.00’de (\"at 7:00 a.m.\") uyanıyor."
         },
@@ -1853,8 +1853,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
     "listening": [
       {
         "id": "w55-l1",
-        "audioText": "What is the matter with you, Ali? — I have a sore throat and a fever.",
-        "promptTr": "Ali’nin şikayeti nedir?",
+        "audioText": "What is the matter with you, Sam? — I have a sore throat and a fever.",
+        "promptTr": "Sam’in şikayeti nedir?",
         "options": [
           "A sore throat and a fever",
           "A toothache",
@@ -1862,7 +1862,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"sore throat and a fever\" boğaz ağrısı ve ateş demektir.",
-        "promptEn": "What is Ali's complaint?"
+        "promptEn": "What is Sam's complaint?"
       },
       {
         "id": "w55-l2",
@@ -1892,8 +1892,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "id": "w55-l4",
-        "audioText": "Mert has a cut on his finger. Put a plaster on it!",
-        "promptTr": "Mert’in parmağı için ne gerekiyor?",
+        "audioText": "Tom has a cut on his finger. Put a plaster on it!",
+        "promptTr": "Tom’un parmağı için ne gerekiyor?",
         "options": [
           "A plaster",
           "A thermometer",
@@ -1901,12 +1901,12 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         ],
         "correctIndex": 0,
         "explanationTr": "\"plaster\" yara bandı anlamına gelir.",
-        "promptEn": "What is needed for Mert's finger?"
+        "promptEn": "What is needed for Tom's finger?"
       },
       {
         "id": "w55-l5",
-        "audioText": "Get well soon, Elif! Stay in bed and drink warm mint and lemon tea.",
-        "promptTr": "Elif’e hangi tavsiye veriliyor?",
+        "audioText": "Get well soon, Lucy! Stay in bed and drink warm mint and lemon tea.",
+        "promptTr": "Lucy’ye hangi tavsiye veriliyor?",
         "options": [
           "To run outside",
           "To stay in bed and drink warm mint and lemon tea",
@@ -1914,37 +1914,37 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         ],
         "correctIndex": 1,
         "explanationTr": "Yatakta kalıp ılık çay içmesi öğütleniyor.",
-        "promptEn": "What advice is given to Elif?"
+        "promptEn": "What advice is given to Lucy?"
       }
     ],
     "reading": {
       "title": "A Day at the Clinic",
-      "textEn": "Today Dr. Kaya sees three young patients. First, Emre comes in with a bad cough and a sore throat. Dr. Kaya says, \"You have the flu. You should stay in bed, keep warm under a blanket, and drink warm tea.\" Next, Selin has a toothache because she eats too many sweets. The doctor tells her to visit a dentist. Finally, Bora has a small cut on his finger, so the nurse puts a plaster on it.",
-      "textTr": "Bugün Dr. Kaya üç genç hastayı muayene ediyor. İlk olarak Emre kötü bir öksürük ve boğaz ağrısıyla geliyor. Dr. Kaya \"Grip olmuşsun. Yatakta kalmalı, battaniyenin altında sıcak durmalı ve ılık çay içmelisin\" diyor. Ardından Selin çok fazla tatlı yediği için diş ağrısı çekiyor. Doktor ona diş hekimine gitmesini söylüyor. Son olarak Bora’nın parmağında küçük bir kesik var, bu yüzden hemşire oraya yara bandı yapıştırıyor.",
+      "textEn": "Today Dr. Kaya sees three young patients. First, Max comes in with a bad cough and a sore throat. Dr. Kaya says, \"You have the flu. You should stay in bed, keep warm under a blanket, and drink warm tea.\" Next, Lily has a toothache because she eats too many sweets. The doctor tells her to visit a dentist. Finally, Jack has a small cut on his finger, so the nurse puts a plaster on it.",
+      "textTr": "Bugün Dr. Kaya üç genç hastayı muayene ediyor. İlk olarak Max kötü bir öksürük ve boğaz ağrısıyla geliyor. Dr. Kaya \"Grip olmuşsun. Yatakta kalmalı, battaniyenin altında sıcak durmalı ve ılık çay içmelisin\" diyor. Ardından Lily çok fazla tatlı yediği için diş ağrısı çekiyor. Doktor ona diş hekimine gitmesini söylüyor. Son olarak Jack’in parmağında küçük bir kesik var, bu yüzden hemşire oraya yara bandı yapıştırıyor.",
       "questions": [
         {
           "id": "w55-r1",
-          "statementEn": "Emre has a stomachache.",
+          "statementEn": "Max has a stomachache.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Emre’nin öksürüğü ve boğaz ağrısı (grip) var."
+          "explanationTr": "Yanlış! Max’ın öksürüğü ve boğaz ağrısı (grip) var."
         },
         {
           "id": "w55-r2",
-          "statementEn": "Dr. Kaya advises Emre to stay in bed.",
+          "statementEn": "Dr. Kaya advises Max to stay in bed.",
           "isTrue": true,
           "explanationTr": "Doğru! Doktor yatakta kalmasını tavsiye ediyor."
         },
         {
           "id": "w55-r3",
-          "statementEn": "Selin has a toothache because she eats too many sweets.",
+          "statementEn": "Lily has a toothache because she eats too many sweets.",
           "isTrue": true,
           "explanationTr": "Doğru! Çok tatlı yediği için dişi ağrıyor."
         },
         {
           "id": "w55-r4",
-          "statementEn": "Bora needs cough syrup.",
+          "statementEn": "Jack needs cough syrup.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Bora’nın parmağındaki kesik için yara bandı (\"plaster\") gerekiyor."
+          "explanationTr": "Yanlış! Jack’in parmağındaki kesik için yara bandı (\"plaster\") gerekiyor."
         }
       ]
     },
@@ -2038,19 +2038,19 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       {
         "id": "w55-g2",
         "before": "What is the",
-        "after": "with Ece? — She has a fever.",
+        "after": "with Kate? — She has a fever.",
         "options": [
           "matter",
           "name",
           "hobby"
         ],
         "answer": "matter",
-        "translationTr": "Ece’nin nesi var? — Ateşi var.",
+        "translationTr": "Kate’in nesi var? — Ateşi var.",
         "explanationTr": "\"What is the matter with...?\" sağlık durumu sorusudur."
       },
       {
         "id": "w55-g3",
-        "before": "Can has a",
+        "before": "Ben has a",
         "after": ", so he should take cough syrup.",
         "options": [
           "toothache",
@@ -2058,7 +2058,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
           "broken arm"
         ],
         "answer": "cough",
-        "translationTr": "Can’ın öksürüğü var, bu yüzden öksürük şurubu içmeli.",
+        "translationTr": "Ben’in öksürüğü var, bu yüzden öksürük şurubu içmeli.",
         "explanationTr": "Şurup (cough syrup) öksürük için alınır."
       },
       {
@@ -2076,7 +2076,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "id": "w55-g5",
-        "before": "Ayşe needs a",
+        "before": "Emma needs a",
         "after": "because she has a cold.",
         "options": [
           "tissue",
@@ -2084,7 +2084,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
           "ball"
         ],
         "answer": "tissue",
-        "translationTr": "Ayşe’nin soğuk algınlığı olduğu için mendile ihtiyacı var.",
+        "translationTr": "Emma’nın soğuk algınlığı olduğu için mendile ihtiyacı var.",
         "explanationTr": "Nezle/soğuk algınlığında kağıt mendil (\"tissue\") gerekir."
       }
     ],
@@ -2337,26 +2337,26 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Friday Movie Night",
-      "textEn": "Every Friday evening, Kerem and his sister Duru watch a movie together. Kerem likes action and sci-fi films because he finds them exciting. Duru prefers animations and comedies. She thinks horror movies are boring and frightening. Tonight, they choose a clever animation about a brave robot who helps his honest friends save their city.",
-      "textTr": "Her cuma akşamı Kerem ve kız kardeşi Duru birlikte film izler. Kerem aksiyon ve bilim kurgu filmlerini sever çünkü onları heyecan verici bulur. Duru ise animasyonları ve komedileri tercih eder. Korku filmlerinin sıkıcı ve korkutucu olduğunu düşünür. Bu akşam, dürüst arkadaşlarının şehrini kurtarmasına yardım eden cesur bir robot hakkındaki zekice bir animasyonu seçiyorlar.",
+      "textEn": "Every Friday evening, Leo and his sister Kate watch a movie together. Leo likes action and sci-fi films because he finds them exciting. Kate prefers animations and comedies. She thinks horror movies are boring and frightening. Tonight, they choose a clever animation about a brave robot who helps his honest friends save their city.",
+      "textTr": "Her cuma akşamı Leo ve kız kardeşi Kate birlikte film izler. Leo aksiyon ve bilim kurgu filmlerini sever çünkü onları heyecan verici bulur. Kate ise animasyonları ve komedileri tercih eder. Korku filmlerinin sıkıcı ve korkutucu olduğunu düşünür. Bu akşam, dürüst arkadaşlarının şehrini kurtarmasına yardım eden cesur bir robot hakkındaki zekice bir animasyonu seçiyorlar.",
       "questions": [
         {
           "id": "w56-r1",
-          "statementEn": "Kerem and Duru watch movies on Friday evenings.",
+          "statementEn": "Leo and Kate watch movies on Friday evenings.",
           "isTrue": true,
           "explanationTr": "Doğru! \"Every Friday evening\" ifadesi parçada geçiyor."
         },
         {
           "id": "w56-r2",
-          "statementEn": "Kerem thinks sci-fi films are boring.",
+          "statementEn": "Leo thinks sci-fi films are boring.",
           "isTrue": false,
           "explanationTr": "Yanlış! Onları heyecan verici (\"exciting\") buluyor."
         },
         {
           "id": "w56-r3",
-          "statementEn": "Duru enjoys watching horror movies.",
+          "statementEn": "Kate enjoys watching horror movies.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Duru korku filmlerini sıkıcı ve korkutucu buluyor."
+          "explanationTr": "Yanlış! Kate korku filmlerini sıkıcı ve korkutucu buluyor."
         },
         {
           "id": "w56-r4",
@@ -2590,8 +2590,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       {
         "en": "gift / present",
         "tr": "hediye",
-        "exampleEn": "I bought a lovely gift for Defne.",
-        "exampleTr": "Defne için hoş bir hediye aldım."
+        "exampleEn": "I bought a lovely gift for Emma.",
+        "exampleTr": "Emma için hoş bir hediye aldım."
       },
       {
         "en": "candles",
@@ -2685,7 +2685,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       },
       {
         "en": "September / October",
-        "tr": "Eylül / Ekim",
+        "tr": "Kate / Ekim",
         "exampleEn": "School starts in September.",
         "exampleTr": "Okul Eylül’de açılır."
       },
@@ -2764,13 +2764,13 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
       }
     ],
     "reading": {
-      "title": "Tuna’s Birthday To-Do List",
-      "textEn": "Tuna’s 11th birthday is on May 14th. He asks his parents, \"May I throw a party in the garden?\" They say, \"Of course!\" Now Tuna has a clear to-do list. First, he must write the invitation cards and give them to his friends. Second, he must buy balloons, party hats, and beverages. His sister Melis will wrap the gifts and help decorate the garden table.",
-      "textTr": "Tuna’nın 11. doğum günü 14 Mayıs’ta. Anne babasına \"Bahçede bir parti verebilir miyim?\" diye soruyor. Onlar da \"Elbette!\" diyor. Şimdi Tuna’nın net bir yapılacaklar listesi var. İlk olarak davetiye kartlarını yazıp arkadaşlarına vermeli. İkinci olarak balon, parti şapkası ve içecek almalı. Kız kardeşi Melis hediyeleri paketleyecek ve bahçe masasını süslemeye yardım edecek.",
+      "title": "Jack’s Birthday To-Do List",
+      "textEn": "Jack’s 11th birthday is on May 14th. He asks his parents, \"May I throw a party in the garden?\" They say, \"Of course!\" Now Jack has a clear to-do list. First, he must write the invitation cards and give them to his friends. Second, he must buy balloons, party hats, and beverages. His sister Lucy will wrap the gifts and help decorate the garden table.",
+      "textTr": "Jack’in 11. doğum günü 14 Mayıs’ta. Anne babasına \"Bahçede bir parti verebilir miyim?\" diye soruyor. Onlar da \"Elbette!\" diyor. Şimdi Jack’in net bir yapılacaklar listesi var. İlk olarak davetiye kartlarını yazıp arkadaşlarına vermeli. İkinci olarak balon, parti şapkası ve içecek almalı. Kız kardeşi Lucy hediyeleri paketleyecek ve bahçe masasını süslemeye yardım edecek.",
       "questions": [
         {
           "id": "w57-r1",
-          "statementEn": "Tuna’s birthday is in June.",
+          "statementEn": "Jack’s birthday is in June.",
           "isTrue": false,
           "explanationTr": "Yanlış! Doğum günü 14 Mayıs (\"May 14th\") tarihindedir."
         },
@@ -2782,15 +2782,15 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         },
         {
           "id": "w57-r3",
-          "statementEn": "Tuna must buy beverages and balloons.",
+          "statementEn": "Jack must buy beverages and balloons.",
           "isTrue": true,
           "explanationTr": "Doğru! Yapılacaklar listesinde bunlar yer alıyor."
         },
         {
           "id": "w57-r4",
-          "statementEn": "Melis is going to order the pizza.",
+          "statementEn": "Lucy is going to order the pizza.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Melis hediyeleri paketleyecek ve masayı süslemeye yardım edecek."
+          "explanationTr": "Yanlış! Lucy hediyeleri paketleyecek ve masayı süslemeye yardım edecek."
         }
       ]
     },
@@ -3090,7 +3090,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         "en": "sounds great",
         "tr": "kulağa harika geliyor",
         "exampleEn": "Cycling by the river? That sounds great!",
-        "exampleTr": "Nehir kenarında bisiklet mi? Kulağa harika geliyor!"
+        "exampleTr": "Emma kenarında bisiklet mi? Kulağa harika geliyor!"
       },
       {
         "en": "I’m afraid I can’t",
@@ -3180,8 +3180,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "Stay Fit Every Day",
-      "textEn": "Doing sports helps us stay fit and happy. Mert and his friends have an active weekend plan. On Saturday morning, they go jogging in the city park for thirty minutes. After resting, they go cycling together. Mert asks, \"How about going ice skating on Sunday?\" His friend Kerem says, \"Sounds great! I love winter sports.\" However, Can can’t join them because he has a horse riding lesson.",
-      "textTr": "Spor yapmak zinde ve mutlu kalmamıza yardımcı olur. Mert ve arkadaşlarının aktif bir hafta sonu planı var. Cumartesi sabahı şehir parkında otuz dakika hafif koşu yapıyorlar. Dinlendikten sonra birlikte bisiklet sürüyorlar. Mert \"Pazar günü buz patenine gitmeye ne dersiniz?\" diye soruyor. Arkadaşı Kerem \"Kulağa harika geliyor! Kış sporlarını severim\" diyor. Ancak Can onlara katılamıyor çünkü ata binme dersi var.",
+      "textEn": "Doing sports helps us stay fit and happy. Tom and his friends have an active weekend plan. On Saturday morning, they go jogging in the city park for thirty minutes. After resting, they go cycling together. Tom asks, \"How about going ice skating on Sunday?\" His friend Leo says, \"Sounds great! I love winter sports.\" However, Ben can’t join them because he has a horse riding lesson.",
+      "textTr": "Spor yapmak zinde ve mutlu kalmamıza yardımcı olur. Tom ve arkadaşlarının aktif bir hafta sonu planı var. Cumartesi sabahı şehir parkında otuz dakika hafif koşu yapıyorlar. Dinlendikten sonra birlikte bisiklet sürüyorlar. Tom \"Pazar günü buz patenine gitmeye ne dersiniz?\" diye soruyor. Arkadaşı Leo \"Kulağa harika geliyor! Kış sporlarını severim\" diyor. Ancak Ben onlara katılamıyor çünkü ata binme dersi var.",
       "questions": [
         {
           "id": "w58-r1",
@@ -3191,15 +3191,15 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         },
         {
           "id": "w58-r2",
-          "statementEn": "Kerem accepts Mert’s offer to go ice skating.",
+          "statementEn": "Leo accepts Tom’s offer to go ice skating.",
           "isTrue": true,
           "explanationTr": "Doğru! \"Sounds great!\" diyerek kabul ediyor."
         },
         {
           "id": "w58-r3",
-          "statementEn": "Can is going to join them for ice skating.",
+          "statementEn": "Ben is going to join them for ice skating.",
           "isTrue": false,
-          "explanationTr": "Yanlış! Can’ın ata binme dersi olduğu için katılamıyor."
+          "explanationTr": "Yanlış! Ben’in ata binme dersi olduğu için katılamıyor."
         },
         {
           "id": "w58-r4",
@@ -3597,8 +3597,8 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
     ],
     "reading": {
       "title": "A Busy Morning at the Shelter",
-      "textEn": "Today Class 5B is visiting the Green Paws Animal Shelter. Everyone is helping! Dr. Yılmaz is examining a small bird with a broken wing. Zeynep and Emre are cleaning the cages and giving fresh water to the dogs. Near the gate, a cute puppy is barking and wagging its tail. Our teacher says, \"We can donate pet food to support them!\"",
-      "textTr": "Bugün 5B sınıfı Yeşil Patiler Hayvan Barınağı’nı ziyaret ediyor. Herkes yardım ediyor! Dr. Yılmaz kanadı kırık küçük bir kuşu muayene ediyor. Zeynep ve Emre kafesleri temizleyip köpeklere taze su veriyor. Kapının yanında sevimli bir yavru köpek havlayıp kuyruğunu sallıyor. Öğretmenimiz \"Onlara destek olmak için evcil hayvan maması bağışlayabiliriz!\" diyor.",
+      "textEn": "Today Class 5B is visiting the Green Paws Animal Shelter. Everyone is helping! Dr. Yılmaz is examining a small bird with a broken wing. Mia and Max are cleaning the cages and giving fresh water to the dogs. Near the gate, a cute puppy is barking and wagging its tail. Our teacher says, \"We can donate pet food to support them!\"",
+      "textTr": "Bugün 5B sınıfı Yeşil Patiler Hayvan Barınağı’nı ziyaret ediyor. Herkes yardım ediyor! Dr. Yılmaz kanadı kırık küçük bir kuşu muayene ediyor. Mia ve Max kafesleri temizleyip köpeklere taze su veriyor. Kapının yanında sevimli bir yavru köpek havlayıp kuyruğunu sallıyor. Öğretmenimiz \"Onlara destek olmak için evcil hayvan maması bağışlayabiliriz!\" diyor.",
       "questions": [
         {
           "id": "w59-r1",
@@ -3608,7 +3608,7 @@ export const WORKSHOP_GRADE_5: WorkshopUnitContent[] = [
         },
         {
           "id": "w59-r2",
-          "statementEn": "Zeynep and Emre are milking the cows.",
+          "statementEn": "Mia and Max are milking the cows.",
           "isTrue": false,
           "explanationTr": "Yanlış! Onlar kafesleri temizleyip köpeklere su veriyorlar."
         },

@@ -34,9 +34,9 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Yeni Okulda İlk Gün',
         lines: [
-          { speaker: 'Beren', en: 'Hi! I am Beren. I am from İzmir. Nice to meet you!', tr: 'Selam! Ben Beren. İzmirliyim. Tanıştığımıza memnun oldum!' },
-          { speaker: 'Alex', en: 'Hello Beren! I am Alex. I am from England. I speak English and a little Turkish.', tr: 'Merhaba Beren! Ben Alex. İngiltereliyim. İngilizce ve biraz Türkçe konuşurum.' },
-          { speaker: 'Beren', en: 'Cool! What are your favorite classes?', tr: 'Harika! En sevdiğin dersler neler?' },
+          { speaker: 'Mia', en: 'Hi! I am Mia. I am from İzmir. Nice to meet you!', tr: 'Selam! Ben Mia. İzmirliyim. Tanıştığımıza memnun oldum!' },
+          { speaker: 'Alex', en: 'Hello Mia! I am Alex. I am from England. I speak English and a little Turkish.', tr: 'Merhaba Mia! Ben Alex. İngiltereliyim. İngilizce ve biraz Türkçe konuşurum.' },
+          { speaker: 'Mia', en: 'Cool! What are your favorite classes?', tr: 'Harika! En sevdiğin dersler neler?' },
           { speaker: 'Alex', en: 'I love Science and P.E., because I like doing experiments and sports!', tr: 'Fen ve Beden Eğitimini çok seviyorum çünkü deney ve spor yapmayı seviyorum!' },
         ],
       },
@@ -70,13 +70,13 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       { id: 'fb51-4', before: 'He', after: 'Maths, so he hates solving problems.', answer: 'dislikes', options: ['dislikes', 'loves', 'speaks'], translationTr: 'O matematiği sevmez, bu yüzden problem çözmekten nefret eder.', explanationTr: '"hates" (nefret eder) dendiği için anlamca "dislikes" doğrudur.' },
     ],
     listening: {
-      title: 'Elif’in Okul Tanıtımı',
-      contextTr: 'Elif’in kendini, konuştuğu dilleri ve ders programını anlattığı kaydı dinle.',
-      script: 'Hello! I am Elif and I am ten years old. I study at Atatürk Secondary School. I speak Turkish and English. On Tuesday, I have double Maths and Science. I love Science because doing experiments is fun! I dislike Art because I am not good at drawing.',
-      scriptTr: 'Merhaba! Ben Elif ve on yaşındayım. Atatürk Ortaokulu’nda okuyorum. Türkçe ve İngilizce konuşurum. Salı günü iki saat Matematik ve Fen dersim var. Deney yapmak eğlenceli olduğu için Feni seviyorum! Çizimde iyi olmadığım için Resim dersini sevmiyorum.',
+      title: 'Lucy’nin Okul Tanıtımı',
+      contextTr: 'Lucy’nin kendini, konuştuğu dilleri ve ders programını anlattığı kaydı dinle.',
+      script: 'Hello! I am Lucy and I am ten years old. I study at Atatürk Secondary School. I speak Turkish and English. On Tuesday, I have double Maths and Science. I love Science because doing experiments is fun! I dislike Art because I am not good at drawing.',
+      scriptTr: 'Merhaba! Ben Lucy ve on yaşındayım. Atatürk Ortaokulu’nda okuyorum. Türkçe ve İngilizce konuşurum. Salı günü iki saat Matematik ve Fen dersim var. Deney yapmak eğlenceli olduğu için Feni seviyorum! Çizimde iyi olmadığım için Resim dersini sevmiyorum.',
       questions: [
-        { id: 'lq51-1', question: 'Why does Elif love Science?', options: ['She likes drawing', 'Doing experiments is fun', 'She likes running'], correctIndex: 1, explanationTr: 'Metinde "because doing experiments is fun" diyor.' },
-        { id: 'lq51-2', question: 'Which classes does Elif have on Tuesday?', options: ['Maths and Science', 'Art and Music', 'P.E. and History'], correctIndex: 0, explanationTr: 'Salı günü çift saat Matematik ve Fen dersi var.' },
+        { id: 'lq51-1', question: 'Why does Lucy love Science?', options: ['She likes drawing', 'Doing experiments is fun', 'She likes running'], correctIndex: 1, explanationTr: 'Metinde "because doing experiments is fun" diyor.' },
+        { id: 'lq51-2', question: 'Which classes does Lucy have on Tuesday?', options: ['Maths and Science', 'Art and Music', 'P.E. and History'], correctIndex: 0, explanationTr: 'Salı günü çift saat Matematik ve Fen dersi var.' },
       ],
       orderTask: {
         id: 'lo51-1',
@@ -124,9 +124,9 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
     },
     quiz: [
       { id: 'q51-1', question: 'A: _____ do you have Science?\nB: On Wednesday and Friday.', options: ['Where', 'When', 'Who', 'How many'], correctIndex: 1, explanationTr: 'Cevap gün adı olduğu için "When" (Ne zaman) sorusu doğrudur.' },
-      { id: 'q51-2', question: 'Arda loves running and playing basketball. His favorite lesson is _____.', options: ['Art', 'Maths', 'P.E.', 'History'], correctIndex: 2, explanationTr: 'Koşma ve basketbol Beden Eğitimi (P.E.) dersiyle ilgilidir.' },
+      { id: 'q51-2', question: 'Leo loves running and playing basketball. His favorite lesson is _____.', options: ['Art', 'Maths', 'P.E.', 'History'], correctIndex: 2, explanationTr: 'Koşma ve basketbol Beden Eğitimi (P.E.) dersiyle ilgilidir.' },
       { id: 'q51-3', question: 'I am good _____ solving puzzles.', options: ['at', 'on', 'with', 'under'], correctIndex: 0, explanationTr: '"good at" kalıbı kullanılır.' },
-      { id: 'q51-4', question: 'A: How many languages does Emre speak?\nB: _____.', options: ['He is Turkish.', 'He is from Ankara.', 'Two: Turkish and French.', 'On Monday.'], correctIndex: 2, explanationTr: '"How many" sayısı sorar, doğru yanıt "Two: Turkish and French."tir.' },
+      { id: 'q51-4', question: 'A: How many languages does Max speak?\nB: _____.', options: ['He is Turkish.', 'He is from Ankara.', 'Two: Turkish and French.', 'On Monday.'], correctIndex: 2, explanationTr: '"How many" sayısı sorar, doğru yanıt "Two: Turkish and French."tir.' },
     ],
   },
 
@@ -160,9 +160,9 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
         title: 'Kasabada Yol Tarifi',
         lines: [
           { speaker: 'Tourist', en: 'Excuse me, where is the museum?', tr: 'Affedersiniz, müze nerede?' },
-          { speaker: 'Mert', en: 'Go straight ahead along King Street. Then turn right.', tr: 'King Caddesi boyunca düz gidin. Sonra sağa dönün.' },
+          { speaker: 'Tom', en: 'Go straight ahead along King Street. Then turn right.', tr: 'King Caddesi boyunca düz gidin. Sonra sağa dönün.' },
           { speaker: 'Tourist', en: 'Is it far from here?', tr: 'Buradan uzak mı?' },
-          { speaker: 'Mert', en: 'No, it is opposite the library and next to the post office.', tr: 'Hayır, kütüphanenin karşısında ve postanenin bitişiğinde.' },
+          { speaker: 'Tom', en: 'No, it is opposite the library and next to the post office.', tr: 'Hayır, kütüphanenin karşısında ve postanenin bitişiğinde.' },
         ],
       },
     },
@@ -280,10 +280,10 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       dialogue: {
         title: 'Okul Sonrası Rutin',
         lines: [
-          { speaker: 'Kaan', en: 'What do you do after school, Selin?', tr: 'Okuldan sonra ne yaparsın Selin?' },
-          { speaker: 'Selin', en: 'I arrive home at quarter to four. First, I have a rest and eat a snack.', tr: 'Saat üçe çeyrek kala eve varırım. Önce dinlenip atıştırmalık yerim.' },
-          { speaker: 'Kaan', en: 'Do you attend any clubs?', tr: 'Herhangi bir kulübe katılıyor musun?' },
-          { speaker: 'Selin', en: 'Yes! I attend the chess club on Wednesdays at half past four.', tr: 'Evet! Çarşamba günleri dört buçukta satranç kulübüne katılıyorum.' },
+          { speaker: 'Max', en: 'What do you do after school, Lily?', tr: 'Okuldan sonra ne yaparsın Lily?' },
+          { speaker: 'Lily', en: 'I arrive home at quarter to four. First, I have a rest and eat a snack.', tr: 'Saat üçe çeyrek kala eve varırım. Önce dinlenip atıştırmalık yerim.' },
+          { speaker: 'Max', en: 'Do you attend any clubs?', tr: 'Herhangi bir kulübe katılıyor musun?' },
+          { speaker: 'Lily', en: 'Yes! I attend the chess club on Wednesdays at half past four.', tr: 'Evet! Çarşamba günleri dört buçukta satranç kulübüne katılıyorum.' },
         ],
       },
     },
@@ -314,12 +314,12 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       { id: 'fb61-4', before: 'After school, I usually', after: 'care of our dog.', answer: 'take', options: ['take', 'run', 'keep'], translationTr: 'Okuldan sonra genellikle köpeğimizle ilgilenirim.', explanationTr: '"take care of" (ilgilenmek/bakmak) sabit fiil grubudur.' },
     ],
     listening: {
-      title: 'Cem’in Cumartesi Programı',
-      contextTr: 'Cem’in hafta sonu rutinini dinle ve saatleri yakala.',
+      title: 'Ben’in Cumartesi Programı',
+      contextTr: 'Ben’in hafta sonu rutinini dinle ve saatleri yakala.',
       script: 'Hello! Saturday is my favorite day. I wake up at nine o’clock and have a big breakfast. At half past ten, I attend my swimming course. In the afternoon, I run errands with my dad and hang around with my cousins. Before sleeping, I keep a diary at ten p.m.',
       scriptTr: 'Merhaba! Cumartesi en sevdiğim gün. Saat dokuzda uyanır ve büyük bir kahvaltı yaparım. On buçukta yüzme kursuma katılırım. Öğleden sonra babamla işleri halleder ve kuzenlerimle vakit geçiririm. Uyumadan önce saat 22.00’de günlük tutarım.',
       questions: [
-        { id: 'lq61-1', question: 'What time does Cem attend his swimming course?', options: ['09:00', '10:30', '16:30'], correctIndex: 1, explanationTr: 'Metinde "At half past ten" (10:30) diyor.' },
+        { id: 'lq61-1', question: 'What time does Ben attend his swimming course?', options: ['09:00', '10:30', '16:30'], correctIndex: 1, explanationTr: 'Metinde "At half past ten" (10:30) diyor.' },
         { id: 'lq61-2', question: 'What does he do before sleeping?', options: ['Watches TV', 'Keeps a diary', 'Takes a nap'], correctIndex: 1, explanationTr: 'Uyumadan önce günlük tuttuğunu söylüyor.' },
       ],
       orderTask: {
@@ -340,9 +340,9 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
       title: 'A Busy Weekday',
       levelLabel: 'A1+',
       paragraphs: [
-        'Asya is a sixth-grade student. On weekdays, she gets up at 7:15 a.m. After breakfast, she catches the school bus at quarter to eight.',
+        'Mia is a sixth-grade student. On weekdays, she gets up at 7:15 a.m. After breakfast, she catches the school bus at quarter to eight.',
         'Her lessons finish at 3:30 p.m. She arrives home tired, so she takes a short nap first. Then she finishes her homework and helps her mother set the table.',
-        'Before going to bed at 10 p.m., Asya always writes about her day in her diary.',
+        'Before going to bed at 10 p.m., Mia always writes about her day in her diary.',
       ],
       glossary: [
         { word: 'weekdays', tr: 'hafta içi günler' },
@@ -351,8 +351,8 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
         { word: 'set the table', tr: 'sofrayı kurmak' },
       ],
       questions: [
-        { id: 'rq61-1', question: 'What time does Asya catch the school bus?', options: ['7:15', '7:45', '8:15'], correctIndex: 1, explanationTr: '"quarter to eight" = 7:45 (sekize çeyrek kala).' },
-        { id: 'rq61-2', question: 'What does Asya do right after arriving home?', options: ['Does homework', 'Takes a short nap', 'Sets the table'], correctIndex: 1, explanationTr: 'Eve yorgun döndüğünde önce kısa bir şekerleme yapıyor.' },
+        { id: 'rq61-1', question: 'What time does Mia catch the school bus?', options: ['7:15', '7:45', '8:15'], correctIndex: 1, explanationTr: '"quarter to eight" = 7:45 (sekize çeyrek kala).' },
+        { id: 'rq61-2', question: 'What does Mia do right after arriving home?', options: ['Does homework', 'Takes a short nap', 'Sets the table'], correctIndex: 1, explanationTr: 'Eve yorgun döndüğünde önce kısa bir şekerleme yapıyor.' },
       ],
     },
     writing: {
@@ -403,9 +403,9 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
         title: 'Pazar Kahvaltısı',
         lines: [
           { speaker: 'Mom', en: 'Good morning! Would you like some pancakes with honey?', tr: 'Günaydın! Ballı pankek ister misin?' },
-          { speaker: 'Ege', en: 'Yummy! Yes, please. Can I also have some orange juice?', tr: 'Nefis! Evet lütfen. Biraz portakal suyu da alabilir miyim?' },
+          { speaker: 'Max', en: 'Yummy! Yes, please. Can I also have some orange juice?', tr: 'Nefis! Evet lütfen. Biraz portakal suyu da alabilir miyim?' },
           { speaker: 'Mom', en: 'Sorry, it is all gone! How about some milk?', tr: 'Üzgünüm, hepsi bitti! Biraz süte ne dersin?' },
-          { speaker: 'Ege', en: 'Okay, milk is healthy and nutritious!', tr: 'Tamam, süt sağlıklı ve besleyicidir!' },
+          { speaker: 'Max', en: 'Okay, milk is healthy and nutritious!', tr: 'Tamam, süt sağlıklı ve besleyicidir!' },
         ],
       },
     },
@@ -438,11 +438,11 @@ export const GRADES_5_TO_6_CONTENT: Record<string, UnitContent> = {
     listening: {
       title: 'Türk ve İngiliz Kahvaltısı',
       contextTr: 'Konuşmayı dinle ve iki kahvaltı arasındaki farkı yakala.',
-      script: 'Hi! My name is Leyla. In Türkiye, we love big family breakfasts with cheese, olives, tomatoes, cucumbers, honey, and warm bagels. We drink black tea. My friend Oliver from England usually has cereal with milk, toast with jam, or beans on toast. Both breakfasts give energy for the day!',
-      scriptTr: 'Selam! Ben Leyla. Türkiye’de peynir, zeytin, domates, salatalık, bal ve sıcak simitli büyük aile kahvaltılarını severiz. Siyah çay içeriz. İngiltereli arkadaşım Oliver genellikle sütlü gevrek, reçelli tost veya fasulyeli tost yer. İki kahvaltı da güne enerji verir!',
+      script: 'Hi! My name is Sarah. In Türkiye, we love big family breakfasts with cheese, olives, tomatoes, cucumbers, honey, and warm bagels. We drink black tea. My friend Oliver from England usually has cereal with milk, toast with jam, or beans on toast. Both breakfasts give energy for the day!',
+      scriptTr: 'Selam! Ben Sarah. Türkiye’de peynir, zeytin, domates, salatalık, bal ve sıcak simitli büyük aile kahvaltılarını severiz. Siyah çay içeriz. İngiltereli arkadaşım Oliver genellikle sütlü gevrek, reçelli tost veya fasulyeli tost yer. İki kahvaltı da güne enerji verir!',
       questions: [
         { id: 'lq62-1', question: 'What does Oliver usually drink or eat?', options: ['Bagel and black tea', 'Cereal with milk', 'Olives and honey'], correctIndex: 1, explanationTr: 'Oliver sütlü gevrek (cereal with milk) yer.' },
-        { id: 'lq62-2', question: 'What do Leyla’s family love for breakfast?', options: ['Junk food', 'Big family breakfasts with tea', 'Only fruit'], correctIndex: 1, explanationTr: 'Çay eşliğinde büyük aile kahvaltılarını seviyorlar.' },
+        { id: 'lq62-2', question: 'What do Sarah’s family love for breakfast?', options: ['Junk food', 'Big family breakfasts with tea', 'Only fruit'], correctIndex: 1, explanationTr: 'Çay eşliğinde büyük aile kahvaltılarını seviyorlar.' },
       ],
       orderTask: {
         id: 'lo62-1',
