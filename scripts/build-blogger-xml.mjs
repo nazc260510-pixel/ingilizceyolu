@@ -162,12 +162,6 @@ jsContent = jsContent.replace(
   (match) => `${PUBLIC_ASSET_ORIGIN}${match}`
 );
 
-// Point /api/neural-tts calls in the standalone Blogger bundle to the public CORS-enabled proxy
-jsContent = jsContent
-  .split('"/api/neural-tts"').join(`"${PUBLIC_ASSET_ORIGIN}/api/neural-tts"`)
-  .split("'/api/neural-tts'").join(`'${PUBLIC_ASSET_ORIGIN}/api/neural-tts'`)
-  .split('`/api/neural-tts`').join(`\`${PUBLIC_ASSET_ORIGIN}/api/neural-tts\``);
-
 // Neutralize /sw.js registration on Blogger so it never creates a 404 or references local /sw.js
 jsContent = jsContent.replace(
   /navigator\.serviceWorker\.register\([`'"][^`'"]*sw\.js[`'"][^)]*\)\.catch\(\(\)=>\{\}\)/g,
