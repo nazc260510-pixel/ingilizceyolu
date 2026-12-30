@@ -94,7 +94,7 @@ export function StorybooksView({
       {/* Compact Header & Single-Row Horizontal Grade Tabs */}
       <div className="mb-4 sm:mb-5">
         <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          İngilizce Hikaye Kitapları
+          İngilizce Hikaye Kitapları <span className="text-sm font-semibold text-slate-500 sm:text-base">/ English Storybooks</span>
         </h1>
         <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
           Sınıfını seçerek seviyene uygun hikayeleri sesli dinle, Türkçe çevirisini incele ve soruları çöz.
@@ -145,7 +145,7 @@ export function StorybooksView({
             </span>
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900 sm:text-xl">
-                {selectedGrade}. Sınıf Kitaplığı
+                {selectedGrade}. Sınıf Kitaplığı <span className="text-sm font-semibold text-slate-500">/ Grade {selectedGrade} Library</span>
               </h2>
               <p className="text-xs text-slate-500">
                 {meta?.stage} · {shelfBooks.length} Hikaye Kitabı
@@ -193,6 +193,7 @@ export function StorybooksView({
                   <div className="relative transition-transform duration-300 group-hover:scale-[1.02]">
                     <StoryBookCover
                       bookTitle={book.title}
+                      bookTitleTr={book.titleTr}
                       unitThemeTr={book.unitThemeTr}
                       coverTone={book.coverTone}
                       isCover={true}
@@ -205,11 +206,11 @@ export function StorybooksView({
                       {book.unitThemeTr}
                     </div>
                     <h3 className="mt-1 font-display text-lg font-bold leading-snug text-slate-900 group-hover:text-emerald-700">
-                      {book.title}
+                      {book.title}{' '}
+                      <span className="text-sm font-semibold text-slate-500">
+                        ({book.titleTr})
+                      </span>
                     </h3>
-                    <div className="text-xs font-semibold text-slate-500">
-                      {book.titleTr}
-                    </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                       {book.subtitleTr}
                     </p>

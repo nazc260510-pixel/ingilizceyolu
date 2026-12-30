@@ -30,6 +30,9 @@ import {
   stopSpeaking,
 } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
+import { formatBilingualTitle } from '@/src/utils/bilingualTitles';
+import { GlossaryDefinitionBox, InteractiveGlossaryText } from '@/src/components/InteractiveGlossaryText';
+import { buildWorkshopGlossary, type GlossaryEntry } from '@/src/utils/glossary';
 
 interface PracticeWorkshopViewProps {
   onCelebrate: () => void;
@@ -80,6 +83,7 @@ export function PracticeWorkshopView({
   const [writingChecked, setWritingChecked] = useState<Record<string, boolean>>({});
   const [grammarAnswers, setGrammarAnswers] = useState<Record<string, string>>({});
   const [speakingAnswers, setSpeakingAnswers] = useState<Record<string, number>>({});
+  const [activeGlossaryWord, setActiveGlossaryWord] = useState<GlossaryEntry | null>(null);
 
   // Track awarded tab completions so XP triggers at most once per unit+tab per session
   const awardedKeysRef = useRef<Set<string>>(new Set());
@@ -99,6 +103,14 @@ export function PracticeWorkshopView({
   const gradeMeta = useMemo(
     () => GRADES_META.find((g) => g.grade === selectedGrade),
     [selectedGrade]
+  );
+
+  const workshopGlossary = useMemo(
+    () =>
+      activeUnit
+        ? buildWorkshopGlossary(activeUnit.unitId, selectedGrade, activeUnit.vocabulary)
+        : [],
+    [activeUnit, selectedGrade]
   );
 
   // Cleanup active speech on unmount
@@ -150,6 +162,7 @@ export function PracticeWorkshopView({
     setActiveTab('vocabulary');
     setVocabFilter('');
     setShowReadingTr(false);
+    setActiveGlossaryWord(null);
   };
 
   const handleSelectUnit = (unitNumber: number) => {
@@ -159,6 +172,7 @@ export function PracticeWorkshopView({
     setSelectedUnitNumber(unitNumber);
     setVocabFilter('');
     setShowReadingTr(false);
+    setActiveGlossaryWord(null);
   };
 
   const handleSwitchTab = (tabId: WorkshopTabId) => {
@@ -166,6 +180,7 @@ export function PracticeWorkshopView({
     setSpeakingKey(null);
     setLoadingKey(null);
     setActiveTab(tabId);
+    setActiveGlossaryWord(null);
   };
 
   const tryAwardTabCompletion = (
@@ -427,7 +442,7 @@ export function PracticeWorkshopView({
             <span>İngilizce Pratikleri</span>
           </div>
           <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Kazanım Etkinlikleri
+            Kazanım Etkinlikleri <span className="text-sm font-semibold text-slate-500 sm:text-base">/ Practice Workshop</span>
           </h1>
         </div>
         <div className="hidden shrink-0 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs font-bold text-emerald-800 sm:block">
@@ -487,7 +502,7 @@ export function PracticeWorkshopView({
                 >
                   {gradeUnits.map((unit) => (
                     <option key={unit.unitId} value={unit.unitNumber}>
-                      Ünite {unit.unitNumber}: {unit.title} ({unit.vocabulary.length} Kelime)
+                      Unit {unit.unitNumber}: {unit.title} / {unit.titleTr} ({unit.vocabulary.length} Kelime)
                     </option>
                   ))}
                 </select>
@@ -506,8 +521,8 @@ export function PracticeWorkshopView({
             {/* 3. Active Unit Summary Line */}
             <div className="pt-0.5">
               <h2 className="font-display text-base font-bold leading-snug text-slate-900 sm:text-xl">
-                {activeUnit.title}{' '}
-                <span className="font-semibold text-slate-500">({activeUnit.titleTr})</span>
+                Unit {activeUnit.unitNumber}: {activeUnit.title}{' '}
+                <span className="font-semibold text-slate-500">/ {activeUnit.titleTr}</span>
               </h2>
               <p className="mt-0.5 text-xs font-medium text-slate-600 line-clamp-2 sm:line-clamp-none">
                 <span className="font-bold text-slate-800">Kazanım Odağı:</span>{' '}
@@ -554,7 +569,7 @@ export function PracticeWorkshopView({
                   <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div>
                       <h3 className="font-display text-lg font-bold text-slate-900">
-                        Ünite Kelime &amp; Kalıp Listesi ({activeUnit.vocabulary.length} Öğe)
+                        Unit Vocabulary / Ünite Kelime &amp; Kalıp Listesi ({activeUnit.vocabulary.length} Öğe)
                       </h3>
                       <p className="text-xs text-slate-500">
                         Ünitede geçen tüm kelimeler, Türkçe anlamları, örnek cümleleri ve sesli telaffuzları.
@@ -652,7 +667,7 @@ export function PracticeWorkshopView({
                 <div className="space-y-5">
                   <div>
                     <h3 className="font-display text-lg font-bold text-slate-900">
-                      Dinleme Pratiği (5 Soru)
+                      Listening Practice / Dinleme Pratiği (5 Soru)
                     </h3>
                     <p className="text-xs text-slate-500">
                       Her sorudaki “Dinle” butonuna bas, duyduğun ifadeye göre doğru seçeneği işaretle.
@@ -759,7 +774,7 @@ export function PracticeWorkshopView({
                           Okuma Parçası
                         </div>
                         <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900 sm:text-xl">
-                          {activeUnit.reading.title}
+                          {formatBilingualTitle(activeUnit.reading.title)}
                         </h3>
                       </div>
 
@@ -785,8 +800,25 @@ export function PracticeWorkshopView({
                     </div>
 
                     <p className="mt-4 rounded-2xl border border-emerald-100 bg-white p-4 text-sm leading-relaxed text-slate-800 sm:text-base">
-                      {activeUnit.reading.textEn}
+                      <InteractiveGlossaryText
+                        text={activeUnit.reading.textEn}
+                        entries={workshopGlossary}
+                        activeWord={activeGlossaryWord}
+                        onSelectWord={(entry) =>
+                          setActiveGlossaryWord((prev) =>
+                            prev?.word.toLowerCase() === entry.word.toLowerCase() ? null : entry
+                          )
+                        }
+                      />
                     </p>
+
+                    <GlossaryDefinitionBox
+                      entry={activeGlossaryWord}
+                      grade={selectedGrade}
+                      onClear={() => setActiveGlossaryWord(null)}
+                      emptyText="Parçadaki vurgulu kelimelere tıklayarak Türkçe anlamını ve telaffuzunu gör."
+                      className="mt-3"
+                    />
 
                     {showReadingTr && (
                       <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -883,7 +915,7 @@ export function PracticeWorkshopView({
                 <div className="space-y-5">
                   <div>
                     <h3 className="font-display text-lg font-bold text-slate-900">
-                      Yazma Pratiği: Karışık Kelimelerden Cümle Kur (5 Etkinlik)
+                      Writing Practice / Yazma Pratiği: Karışık Kelimelerden Cümle Kur (5 Etkinlik)
                     </h3>
                     <p className="text-xs text-slate-500">
                       Aşağıdaki kelime kutucuklarına sırayla dokunarak anlamlı İngilizce cümleyi oluştur ve kontrol et.
@@ -1029,7 +1061,7 @@ export function PracticeWorkshopView({
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                     <div>
                       <h3 className="font-display text-lg font-bold text-slate-900">
-                        Dilbilgisi Pratiği: Boşluk Doldurma (5 Soru)
+                        Grammar Practice / Dilbilgisi Pratiği: Boşluk Doldurma (5 Soru)
                       </h3>
                       <p className="text-xs text-slate-500">
                         Ünite kalıbı: <span className="font-semibold text-emerald-700">{activeUnit.grammarFocusTr}</span>
@@ -1145,7 +1177,7 @@ export function PracticeWorkshopView({
                 <div className="space-y-5">
                   <div>
                     <h3 className="font-display text-lg font-bold text-slate-900">
-                      Konuşma Pratiği: Soru &amp; Cevap Eşleştirme (4 Diyalog)
+                      Speaking Practice / Konuşma Pratiği: Soru &amp; Cevap Eşleştirme (4 Diyalog)
                     </h3>
                     <p className="text-xs text-slate-500">
                       Konuşmacının sorusunu dinle, diyaloğu tamamlayan en uygun cevabı seç.

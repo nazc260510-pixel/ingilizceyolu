@@ -159,11 +159,51 @@ export const BADGES: BadgeDefinition[] = [
 ];
 
 // ──────────────────────────────────────────────────────────────────────────
-// Gemini TTS HTML5 Audio Engine (24kHz 16-bit mono PCM -> 44-byte WAV Blob)
+// Quota-Free MP3 Human Voice Engine (fetch + Blob URL + Single Global Audio)
+// - ZERO window.speechSynthesis, ZERO @google/genai, ZERO API keys, ZERO 429
+// - Grades 2-4: "Joanna" (en-US) | Grades 5-8: "Amy" (en-GB)
+// - Dialogues (A:/B: or Name:): strips labels, alternates "Joanna" & "Matthew"
+// - Punctuation + 180-char chunking, Map Blob URL cache, background prefetch
 // ──────────────────────────────────────────────────────────────────────────
 
 export const LISTENING_NORMAL_RATE = 1.0 as const;
 export const LISTENING_SLOW_RATE = 0.75 as const;
+export const DEFAULT_TTS_RATE = 1.0 as const;
+
+const NEURAL_TTS_PROXY_ENDPOINT = '/api/neural-tts';
+const MAX_TTS_CHUNK_LENGTH = 180;
+
+const NON_SPEAKER_LABELS = new Set([
+  'note',
+  'tip',
+  'example',
+  'hint',
+  'rule',
+  'warning',
+  'http',
+  'https',
+  'title',
+  'vocabulary',
+  'grammar',
+  'dialogue',
+  'question',
+  'answer',
+  'summary',
+  'task',
+  'step',
+  'part',
+  'unit',
+  'lesson',
+  'clock',
+  'time',
+]);
+
+export type NeuralVoiceName = 'Joanna' | 'Amy' | 'Matthew';
+
+export interface TtsSegment {
+  voice: NeuralVoiceName;
+  text: string;
+}
 
 export interface SpeakOptions {
   grade?: 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -173,102 +213,45 @@ export interface SpeakOptions {
   onTimeUpdate?: (currentTime: number, duration: number) => void;
 }
 
-function dispatchTtsError(errorCode: string): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.dispatchEvent(new CustomEvent<string>('ia-tts-error', { detail: errorCode }));
-  } catch {
-    // Ignore if CustomEvent unavailable
-  }
+// Single global HTMLAudioElement shared across all buttons (iPhone Safari safe)
+const ttsPlayer: HTMLAudioElement | null = typeof window !== 'undefined' ? new Audio() : null;
+if (ttsPlayer) {
+  ttsPlayer.preload = 'auto';
+  ttsPlayer.setAttribute('playsinline', '');
 }
 
-function dispatchTtsClear(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.dispatchEvent(new CustomEvent('ia-tts-clear'));
-  } catch {
-    // Ignore
-  }
-}
-
+// In-memory Blob URL cache keyed by `${voice}:${chunkText}` for zero-wait repeat playback
 const ttsBlobUrlCache = new Map<string, string>();
-const inFlightTtsRequests = new Map<string, Promise<string>>();
-
-let activeAudio: HTMLAudioElement | null = null;
+let activeSpeechGrade: 2 | 3 | 4 | 5 | 6 | 7 | 8 = 5;
 let activePlaybackToken = 0;
-let activeGrade: 2 | 3 | 4 | 5 | 6 | 7 | 8 = 5;
+let activeRate: number = DEFAULT_TTS_RATE;
+let activeAbortController: AbortController | null = null;
+let activeSegments: TtsSegment[] = [];
+let activeSegmentWeights: number[] = [];
+let activeTotalWeight = 0;
 let activeEndCallback: (() => void) | null = null;
+let activeStartCallback: (() => void) | null = null;
+let activeTimeUpdateCallback: ((currentTime: number, duration: number) => void) | null = null;
 let activeLoadingCallback: ((loading: boolean) => void) | null = null;
+let activeErrorCallback: ((message: string) => void) | null = null;
 let activeTimeTimer: number | null = null;
-let activeRate = 1.0;
+
+function resolvePlaybackRate(requestedRate: number | undefined, grade: number): number {
+  if (requestedRate === undefined || !Number.isFinite(requestedRate)) {
+    return grade <= 4 ? 0.92 : LISTENING_NORMAL_RATE;
+  }
+  if (requestedRate === 1.0) {
+    return grade <= 4 ? 0.92 : 1.0;
+  }
+  return Math.max(0.5, Math.min(1.5, requestedRate));
+}
 
 export function setActiveSpeechGrade(grade: 2 | 3 | 4 | 5 | 6 | 7 | 8): void {
-  activeGrade = grade;
+  activeSpeechGrade = grade;
 }
 
-/**
- * Converts base64-encoded TTS audio (either headerless 24kHz 16-bit mono L16 PCM from
- * gemini-2.5-flash-preview-tts or a complete RIFF/WAVE file from Gemini 3.8 fallback)
- * into a playable audio/wav Object URL.
- */
-export function pcmBase64ToWavBlobUrl(
-  base64Audio: string,
-  sampleRate: number = 24000,
-  numChannels: number = 1,
-  bitsPerSample: number = 16,
-  mimeType?: string
-): string {
-  const binaryString = window.atob(base64Audio);
-  const byteLength = binaryString.length;
-  const audioBytes = new Uint8Array(byteLength);
-  for (let i = 0; i < byteLength; i += 1) {
-    audioBytes[i] = binaryString.charCodeAt(i);
-  }
-
-  const hasRiffHeader =
-    byteLength >= 12 &&
-    audioBytes[0] === 0x52 && // R
-    audioBytes[1] === 0x49 && // I
-    audioBytes[2] === 0x46 && // F
-    audioBytes[3] === 0x46 && // F
-    audioBytes[8] === 0x57 && // W
-    audioBytes[9] === 0x41 && // A
-    audioBytes[10] === 0x56 && // V
-    audioBytes[11] === 0x45; // E
-
-  if (hasRiffHeader || mimeType?.toLowerCase().includes('audio/wav')) {
-    const blob = new Blob([audioBytes], { type: 'audio/wav' });
-    return URL.createObjectURL(blob);
-  }
-
-  const blockAlign = (numChannels * bitsPerSample) / 8;
-  const byteRate = sampleRate * blockAlign;
-  const wavBuffer = new ArrayBuffer(44 + byteLength);
-  const view = new DataView(wavBuffer);
-
-  const writeAscii = (offset: number, value: string) => {
-    for (let i = 0; i < value.length; i += 1) {
-      view.setUint8(offset + i, value.charCodeAt(i));
-    }
-  };
-
-  writeAscii(0, 'RIFF');
-  view.setUint32(4, 36 + byteLength, true);
-  writeAscii(8, 'WAVE');
-  writeAscii(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, numChannels, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, byteRate, true);
-  view.setUint16(32, blockAlign, true);
-  view.setUint16(34, bitsPerSample, true);
-  writeAscii(36, 'data');
-  view.setUint32(40, byteLength, true);
-  new Uint8Array(wavBuffer, 44).set(audioBytes);
-
-  const blob = new Blob([wavBuffer], { type: 'audio/wav' });
-  return URL.createObjectURL(blob);
+function getSegmentCacheKey(segment: TtsSegment): string {
+  return `${segment.voice}:${segment.text.trim()}`;
 }
 
 export function getTtsCacheKey(text: string, grade: number): string {
@@ -276,41 +259,232 @@ export function getTtsCacheKey(text: string, grade: number): string {
   return `${bucket}:${text.trim()}`;
 }
 
-export function isTtsCached(text: string, grade: number = activeGrade): boolean {
-  return ttsBlobUrlCache.has(getTtsCacheKey(text, grade));
+export function isTtsCached(text: string, grade: number = activeSpeechGrade): boolean {
+  const segments = buildTtsSegments(text, grade);
+  if (segments.length === 0) return false;
+  return segments.every((seg) => ttsBlobUrlCache.has(getSegmentCacheKey(seg)));
+}
+
+/**
+ * Strips parenthetical Turkish translations "( ... )" and normalizes "a.m." / "p.m."
+ * to "A M" / "P M" before speaking while keeping displayed UI text unchanged
+ * and preserving newlines for dialogue detection.
+ */
+export function cleanTextForTts(rawText: string): string {
+  return rawText
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/(\d)\s*(?=(?:a|p)\s*\.\s*m\.?(?![A-Za-z0-9]))/gi, '$1 ')
+    .replace(/(?<![A-Za-z])([ap])\s*\.\s*m\.?(?![A-Za-z0-9])/gi, (_, letter: string) =>
+      letter.toLowerCase() === 'a' ? 'A M' : 'P M'
+    )
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function splitLongTextIntoChunks(text: string): string[] {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (!normalized) return [];
+
+  const sentences = normalized.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [normalized];
+  const chunks: string[] = [];
+
+  for (const sentence of sentences) {
+    const trimmed = sentence.trim();
+    if (!trimmed) continue;
+
+    if (trimmed.length <= MAX_TTS_CHUNK_LENGTH) {
+      chunks.push(trimmed);
+      continue;
+    }
+
+    const words = trimmed.split(/\s+/);
+    let buffer = '';
+    for (const word of words) {
+      if (!word) continue;
+      if (word.length > MAX_TTS_CHUNK_LENGTH) {
+        if (buffer) {
+          chunks.push(buffer);
+          buffer = '';
+        }
+        for (let i = 0; i < word.length; i += MAX_TTS_CHUNK_LENGTH) {
+          chunks.push(word.slice(i, i + MAX_TTS_CHUNK_LENGTH));
+        }
+        continue;
+      }
+
+      const candidate = buffer ? `${buffer} ${word}` : word;
+      if (candidate.length <= MAX_TTS_CHUNK_LENGTH) {
+        buffer = candidate;
+      } else {
+        if (buffer) chunks.push(buffer);
+        buffer = word;
+      }
+    }
+    if (buffer) chunks.push(buffer);
+  }
+
+  return chunks;
+}
+
+export function splitTextIntoTtsChunks(rawText: string): string[] {
+  return splitLongTextIntoChunks(cleanTextForTts(rawText));
+}
+
+/**
+ * Builds ordered { voice, text } MP3 segments:
+ * - Dialogue (2+ speakers like "A: / B:" or "Ali: / Tom:"): strips labels,
+ *   alternates speaker 1 = "Joanna" and speaker 2 = "Matthew".
+ * - Monologue: Grades 2-4 use "Joanna" (en-US), Grades 5-8 use "Amy" (en-GB).
+ * - Splits on '.', '?', '!' and >180-char word boundaries.
+ */
+export function buildTtsSegments(rawText: string, grade: number = activeSpeechGrade): TtsSegment[] {
+  const cleaned = cleanTextForTts(rawText);
+  if (!cleaned) return [];
+
+  let lines = cleaned
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (lines.length < 2) {
+    const inlineSplit = cleaned
+      .replace(/\s+(?=[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü0-9' -]{0,16}:\s+)/g, '\n')
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (inlineSplit.length >= 2) {
+      lines = inlineSplit;
+    }
+  }
+
+  const turnRegex = /^([A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü0-9' -]{0,18}):\s+(.+)$/;
+  const parsedTurns: Array<{ speaker: string; text: string }> = [];
+  const speakerOrder: string[] = [];
+
+  for (const line of lines) {
+    const match = line.match(turnRegex);
+    if (!match) continue;
+    const label = match[1].replace(/\s+/g, ' ').trim();
+    const spoken = match[2].trim();
+    if (!spoken || NON_SPEAKER_LABELS.has(label.toLowerCase())) continue;
+    if (!speakerOrder.includes(label)) {
+      speakerOrder.push(label);
+    }
+    parsedTurns.push({ speaker: label, text: spoken });
+  }
+
+  if (parsedTurns.length >= 2 && speakerOrder.length >= 2) {
+    const segments: TtsSegment[] = [];
+    for (const turn of parsedTurns) {
+      const idx = speakerOrder.indexOf(turn.speaker);
+      const voice: NeuralVoiceName = idx % 2 === 0 ? 'Joanna' : 'Matthew';
+      for (const chunk of splitLongTextIntoChunks(turn.text)) {
+        segments.push({ voice, text: chunk });
+      }
+    }
+    return segments;
+  }
+
+  const voice: NeuralVoiceName = grade <= 4 ? 'Joanna' : 'Amy';
+  return splitLongTextIntoChunks(cleaned).map((chunk) => ({ voice, text: chunk }));
+}
+
+function buildTtsRequestUrl(segment: TtsSegment): string {
+  return `${NEURAL_TTS_PROXY_ENDPOINT}?voice=${encodeURIComponent(segment.voice)}&text=${encodeURIComponent(segment.text)}`;
+}
+
+async function fetchSegmentBlobUrl(
+  segment: TtsSegment,
+  signal?: AbortSignal
+): Promise<string> {
+  const key = getSegmentCacheKey(segment);
+  const cached = ttsBlobUrlCache.get(key);
+  if (cached) return cached;
+
+  const response = await fetch(buildTtsRequestUrl(segment), { signal });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const blob = await response.blob();
+  if (blob.size === 0) {
+    throw new Error('Boş ses yanıtı');
+  }
+
+  const objectUrl = URL.createObjectURL(blob);
+  ttsBlobUrlCache.set(key, objectUrl);
+  return objectUrl;
+}
+
+function prefetchRemainingSegments(token: number, startIdx: number): void {
+  const remaining = activeSegments.slice(startIdx + 1);
+  if (remaining.length === 0) return;
+
+  // Fetch upcoming chunks sequentially in background without blocking current audio
+  (async () => {
+    for (const seg of remaining) {
+      if (token !== activePlaybackToken) return;
+      if (ttsBlobUrlCache.has(getSegmentCacheKey(seg))) continue;
+      try {
+        await fetchSegmentBlobUrl(seg);
+      } catch {
+        // Active playback will handle retry/error when reaching this segment
+      }
+    }
+  })();
+}
+
+function clearProgressTimer(): void {
+  if (activeTimeTimer !== null && typeof window !== 'undefined') {
+    window.clearInterval(activeTimeTimer);
+    activeTimeTimer = null;
+  }
 }
 
 export function setActivePlaybackRate(rate: number): void {
-  const clamped = Math.max(0.5, Math.min(2.0, rate));
-  activeRate = clamped;
-  if (activeAudio) {
-    activeAudio.playbackRate = clamped;
+  const resolved = resolvePlaybackRate(rate, activeSpeechGrade);
+  activeRate = resolved;
+  if (ttsPlayer) {
+    ttsPlayer.playbackRate = resolved;
   }
 }
 
 export function stopSpeaking(): void {
   activePlaybackToken += 1;
-  if (activeTimeTimer !== null) {
-    window.clearInterval(activeTimeTimer);
-    activeTimeTimer = null;
+  clearProgressTimer();
+
+  if (activeAbortController) {
+    activeAbortController.abort();
+    activeAbortController = null;
   }
-  if (activeLoadingCallback) {
-    activeLoadingCallback(false);
-    activeLoadingCallback = null;
-  }
-  if (activeAudio) {
-    activeAudio.onplay = null;
-    activeAudio.onended = null;
-    activeAudio.onerror = null;
-    activeAudio.ontimeupdate = null;
-    activeAudio.pause();
+
+  activeSegments = [];
+  activeSegmentWeights = [];
+  activeTotalWeight = 0;
+  activeStartCallback = null;
+  activeTimeUpdateCallback = null;
+  activeErrorCallback = null;
+  const loadingCb = activeLoadingCallback;
+  activeLoadingCallback = null;
+  loadingCb?.(false);
+
+  if (ttsPlayer) {
+    ttsPlayer.onplay = null;
+    ttsPlayer.onloadedmetadata = null;
+    ttsPlayer.ontimeupdate = null;
+    ttsPlayer.onended = null;
+    ttsPlayer.onerror = null;
     try {
-      activeAudio.currentTime = 0;
+      ttsPlayer.pause();
+      ttsPlayer.currentTime = 0;
     } catch {
       // Ignore if media isn't ready
     }
-    activeAudio = null;
   }
+
   if (activeEndCallback) {
     const cb = activeEndCallback;
     activeEndCallback = null;
@@ -318,180 +492,176 @@ export function stopSpeaking(): void {
   }
 }
 
-async function fetchGeminiTtsBlobUrl(
-  text: string,
-  grade: 2 | 3 | 4 | 5 | 6 | 7 | 8
-): Promise<{
-  url: string;
-  fromCache: boolean;
-}> {
-  const key = getTtsCacheKey(text, grade);
-  const existing = ttsBlobUrlCache.get(key);
-  if (existing) {
-    return { url: existing, fromCache: true };
+function finishPlayback(token: number): void {
+  if (token !== activePlaybackToken) return;
+  clearProgressTimer();
+  activeAbortController = null;
+  activeSegments = [];
+  activeSegmentWeights = [];
+  activeTotalWeight = 0;
+  activeStartCallback = null;
+  activeTimeUpdateCallback = null;
+  activeErrorCallback = null;
+  const loadingCb = activeLoadingCallback;
+  activeLoadingCallback = null;
+  loadingCb?.(false);
+  const cb = activeEndCallback;
+  activeEndCallback = null;
+  cb?.();
+}
+
+function startAudioElement(token: number, idx: number, blobUrl: string): void {
+  if (!ttsPlayer || token !== activePlaybackToken) return;
+
+  const seg = activeSegments[idx];
+  const segWeight = activeSegmentWeights[idx] || Math.max(1, seg.text.length);
+  let elapsedBefore = 0;
+  for (let i = 0; i < idx; i += 1) {
+    elapsedBefore += activeSegmentWeights[i] || 1;
   }
 
-  let promise = inFlightTtsRequests.get(key);
-  if (!promise) {
-    promise = (async () => {
-      const response = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, grade }),
-      });
+  const emitProgress = () => {
+    if (token !== activePlaybackToken || !activeTimeUpdateCallback || activeTotalWeight <= 0) {
+      return;
+    }
+    const dur = ttsPlayer.duration;
+    const frac =
+      Number.isFinite(dur) && dur > 0
+        ? Math.min(0.99, Math.max(0, ttsPlayer.currentTime / dur))
+        : 0;
+    activeTimeUpdateCallback(elapsedBefore + segWeight * frac, activeTotalWeight);
+  };
 
-      const payload = (await response.json().catch(() => ({}))) as {
-        audioData?: string;
-        mimeType?: string;
-        sampleRate?: number;
-        channels?: number;
-        bitDepth?: number;
-        error?: string;
-      };
+  ttsPlayer.src = blobUrl;
+  ttsPlayer.playbackRate = activeRate;
 
-      if (!response.ok || !payload.audioData) {
-        throw new Error(payload.error || `HTTP ${response.status}`);
-      }
+  ttsPlayer.onloadedmetadata = () => {
+    if (token !== activePlaybackToken) return;
+    ttsPlayer.playbackRate = activeRate;
+  };
 
-      const wavUrl = pcmBase64ToWavBlobUrl(
-        payload.audioData,
-        payload.sampleRate || 24000,
-        payload.channels || 1,
-        payload.bitDepth || 16,
-        payload.mimeType
-      );
-      ttsBlobUrlCache.set(key, wavUrl);
-      return wavUrl;
-    })().finally(() => {
-      inFlightTtsRequests.delete(key);
+  ttsPlayer.ontimeupdate = emitProgress;
+
+  ttsPlayer.onplay = () => {
+    if (token !== activePlaybackToken) return;
+    ttsPlayer.playbackRate = activeRate;
+    activeLoadingCallback?.(false);
+    if (idx === 0 && activeStartCallback) {
+      const cb = activeStartCallback;
+      activeStartCallback = null;
+      cb();
+    }
+    clearProgressTimer();
+    if (activeTimeUpdateCallback) {
+      activeTimeTimer = window.setInterval(emitProgress, 120);
+      emitProgress();
+    }
+  };
+
+  ttsPlayer.onended = () => {
+    if (token !== activePlaybackToken) return;
+    clearProgressTimer();
+    if (activeTimeUpdateCallback && activeTotalWeight > 0) {
+      activeTimeUpdateCallback(elapsedBefore + segWeight, activeTotalWeight);
+    }
+    playSegment(token, idx + 1);
+  };
+
+  ttsPlayer.onerror = () => {
+    if (token !== activePlaybackToken) return;
+    clearProgressTimer();
+    activeErrorCallback?.('Ses dosyası oynatılamadı.');
+    finishPlayback(token);
+  };
+
+  const playPromise = ttsPlayer.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch((err: unknown) => {
+      if (token !== activePlaybackToken) return;
+      const errName = err instanceof Error ? err.name : '';
+      if (errName === 'AbortError') return;
+      clearProgressTimer();
+      activeErrorCallback?.(errName || 'playback-error');
+      finishPlayback(token);
     });
-    inFlightTtsRequests.set(key, promise);
+  }
+}
+
+function playSegment(token: number, idx: number): void {
+  if (!ttsPlayer || token !== activePlaybackToken) return;
+  if (idx >= activeSegments.length) {
+    finishPlayback(token);
+    return;
   }
 
-  const url = await promise;
-  return { url, fromCache: false };
+  const seg = activeSegments[idx];
+  const cachedUrl = ttsBlobUrlCache.get(getSegmentCacheKey(seg));
+  if (cachedUrl) {
+    activeLoadingCallback?.(false);
+    startAudioElement(token, idx, cachedUrl);
+    if (idx === 0) prefetchRemainingSegments(token, 0);
+    return;
+  }
+
+  activeLoadingCallback?.(true);
+  const controller = new AbortController();
+  activeAbortController = controller;
+
+  fetchSegmentBlobUrl(seg, controller.signal)
+    .then((blobUrl) => {
+      if (token !== activePlaybackToken) return;
+      activeAbortController = null;
+      startAudioElement(token, idx, blobUrl);
+      if (idx === 0) prefetchRemainingSegments(token, 0);
+    })
+    .catch((err: unknown) => {
+      if (token !== activePlaybackToken) return;
+      if (err instanceof Error && err.name === 'AbortError') return;
+      activeAbortController = null;
+      const msg = err instanceof Error ? err.message : 'Ses sunucusuna bağlanılamadı.';
+      activeErrorCallback?.(msg);
+      finishPlayback(token);
+    });
 }
 
 export function speakEnglish(
   text: string,
-  rate: number = 1.0,
+  rate: number = LISTENING_NORMAL_RATE,
   onStart?: () => void,
   onEnd?: () => void,
   options?: SpeakOptions
 ): boolean {
-  const cleanText = text.trim();
-  if (!cleanText || typeof window === 'undefined') {
+  if (!ttsPlayer || typeof window === 'undefined') {
     onEnd?.();
     return false;
   }
 
-  dispatchTtsClear();
   stopSpeaking();
 
-  const token = activePlaybackToken;
-  const resolvedGrade = options?.grade ?? activeGrade;
-  const clampedRate = Math.max(0.5, Math.min(2.0, rate));
-  const alreadyCached = isTtsCached(cleanText, resolvedGrade);
-
-  activeEndCallback = onEnd ?? null;
-  activeLoadingCallback = options?.onLoadingChange ?? null;
-  activeRate = clampedRate;
-
-  if (!alreadyCached) {
-    options?.onLoadingChange?.(true);
+  const grade = options?.grade ?? activeSpeechGrade;
+  const segments = buildTtsSegments(text, grade);
+  if (segments.length === 0) {
+    onEnd?.();
+    return false;
   }
 
-  fetchGeminiTtsBlobUrl(cleanText, resolvedGrade)
-    .then(({ url, fromCache }) => {
-      if (token !== activePlaybackToken) return;
+  const allCached = segments.every((seg) => ttsBlobUrlCache.has(getSegmentCacheKey(seg)));
+  const token = activePlaybackToken;
 
-      options?.onCached?.(fromCache);
-      if (activeLoadingCallback) {
-        activeLoadingCallback(false);
-        activeLoadingCallback = null;
-      }
+  activeRate = resolvePlaybackRate(rate, grade);
+  activeSegments = segments;
+  activeSegmentWeights = segments.map((s) => Math.max(1, s.text.length));
+  activeTotalWeight = activeSegmentWeights.reduce((sum, w) => sum + w, 0);
+  activeStartCallback = onStart ?? null;
+  activeEndCallback = onEnd ?? null;
+  activeTimeUpdateCallback = options?.onTimeUpdate ?? null;
+  activeLoadingCallback = options?.onLoadingChange ?? null;
+  activeErrorCallback = options?.onError ?? null;
 
-      const audio = new Audio(url);
-      audio.playbackRate = activeRate;
-      audio.preload = 'auto';
-      activeAudio = audio;
+  options?.onCached?.(allCached);
 
-      const emitProgress = () => {
-        if (token !== activePlaybackToken) return;
-        if (options?.onTimeUpdate && Number.isFinite(audio.duration) && audio.duration > 0) {
-          options.onTimeUpdate(audio.currentTime, audio.duration);
-        }
-      };
-
-      audio.ontimeupdate = emitProgress;
-
-      audio.onplay = () => {
-        if (token !== activePlaybackToken) return;
-        if (activeTimeTimer !== null) {
-          window.clearInterval(activeTimeTimer);
-        }
-        if (options?.onTimeUpdate) {
-          activeTimeTimer = window.setInterval(emitProgress, 110);
-        }
-        onStart?.();
-        emitProgress();
-      };
-
-      audio.onended = () => {
-        if (token !== activePlaybackToken) return;
-        if (activeTimeTimer !== null) {
-          window.clearInterval(activeTimeTimer);
-          activeTimeTimer = null;
-        }
-        activeAudio = null;
-        const cb = activeEndCallback;
-        activeEndCallback = null;
-        cb?.();
-      };
-
-      audio.onerror = () => {
-        if (token !== activePlaybackToken) return;
-        if (activeTimeTimer !== null) {
-          window.clearInterval(activeTimeTimer);
-          activeTimeTimer = null;
-        }
-        activeAudio = null;
-        dispatchTtsError('audio-decode-error');
-        options?.onError?.('audio-decode-error');
-        const cb = activeEndCallback;
-        activeEndCallback = null;
-        cb?.();
-      };
-
-      audio.play().catch((err: unknown) => {
-        if (token !== activePlaybackToken) return;
-        if (activeTimeTimer !== null) {
-          window.clearInterval(activeTimeTimer);
-          activeTimeTimer = null;
-        }
-        activeAudio = null;
-        const code = err instanceof Error ? err.name || err.message : 'autoplay-blocked';
-        dispatchTtsError(code);
-        options?.onError?.(code);
-        const cb = activeEndCallback;
-        activeEndCallback = null;
-        cb?.();
-      });
-    })
-    .catch((err: unknown) => {
-      if (token !== activePlaybackToken) return;
-      if (activeLoadingCallback) {
-        activeLoadingCallback(false);
-        activeLoadingCallback = null;
-      }
-      const message = err instanceof Error ? err.message : 'network-error';
-      dispatchTtsError(message);
-      options?.onError?.(message);
-      const cb = activeEndCallback;
-      activeEndCallback = null;
-      cb?.();
-    });
-
+  // Start segment 0 immediately on the single global ttsPlayer
+  playSegment(token, 0);
   return true;
 }
 

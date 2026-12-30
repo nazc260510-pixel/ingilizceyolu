@@ -1,6 +1,5 @@
 {
   "name": "İngilizce Akademi",
   "description": "Öğrenciler için özel hazırlanmış, okul derslerini destekleyici, sesli ve interaktif İngilizce öğrenme platformu.",
-  "requestFramePermissions": ["microphone"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": ["microphone"]
 }

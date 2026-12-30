@@ -8,7 +8,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { QuestionStimulus } from '@/src/components/UnitTestView';
-import { getGradeMeta } from '@/src/data/curriculumData';
+import { getGradeMeta, getUnitMeta } from '@/src/data/curriculumData';
 import type { GradeLevel } from '@/src/types/curriculum';
 import type { MistakeEntry } from '@/src/utils/learningStore';
 import { playTone } from '@/src/utils/soundFx';
@@ -81,7 +81,7 @@ export function MistakesNotebookView({
             <span>Kişisel Tekrar Alanı</span>
           </div>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Hata Defterim
+            Hata Defterim <span className="text-base font-semibold text-slate-500 sm:text-lg">/ Mistakes Notebook</span>
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Testlerde yanlış cevapladığın sorular otomatik olarak buraya kaydedilir. Tekrar çözüp doğrulayarak listeden çıkarabilirsin.
@@ -188,7 +188,7 @@ export function MistakesNotebookView({
                         <span
                           className={`rounded-md px-2 py-0.5 border ${gradeMeta.accentSoft} ${gradeMeta.accentText} ${gradeMeta.accentBorder}`}
                         >
-                          {gradeMeta.title} · Ünite {entry.unitNumber}
+                          {gradeMeta.title} · Unit {entry.unitNumber}{getUnitMeta(`g${entry.grade}-u${entry.unitNumber}`) ? `: ${getUnitMeta(`g${entry.grade}-u${entry.unitNumber}`)!.title} / ${getUnitMeta(`g${entry.grade}-u${entry.unitNumber}`)!.titleTr}` : ''}
                         </span>
                         <span className="rounded-md bg-rose-50 px-2 py-0.5 text-rose-700 border border-rose-200">
                           {entry.topic}

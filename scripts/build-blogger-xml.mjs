@@ -96,7 +96,7 @@ if (!fs.existsSync(heroImgAbsPath)) {
   throw new Error('Missing local hero image: public/assets/aistudio/IMG_4664_924046e3.jpeg');
 }
 const heroWebpBuffer = execSync(
-  `convert "${heroImgAbsPath}" -strip -resize 860x -quality 80 webp:-`,
+  `convert "${heroImgAbsPath}" -strip -resize 720x -quality 72 webp:-`,
   { maxBuffer: 10 * 1024 * 1024 }
 );
 const heroWebpDataUri = `data:image/webp;base64,${heroWebpBuffer.toString('base64')}`;
@@ -156,15 +156,17 @@ for (const item of staticAssetReplacements) {
   }
 }
 
-// Dynamically prefix any /src/assets/images/*.jpg and /api/tts with the public origin so Blogger can reach them
+// Dynamically prefix any /src/assets/images/*.jpg with the public origin so Blogger can load them
 jsContent = jsContent.replace(
   /\/src\/assets\/images\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|svg)/g,
   (match) => `${PUBLIC_ASSET_ORIGIN}${match}`
 );
-jsContent = jsContent.replace(
-  /(["'`])\/api\/tts\1/g,
-  `$1${PUBLIC_ASSET_ORIGIN}/api/tts$1`
-);
+
+// Point /api/neural-tts calls in the standalone Blogger bundle to the public CORS-enabled proxy
+jsContent = jsContent
+  .split('"/api/neural-tts"').join(`"${PUBLIC_ASSET_ORIGIN}/api/neural-tts"`)
+  .split("'/api/neural-tts'").join(`'${PUBLIC_ASSET_ORIGIN}/api/neural-tts'`)
+  .split('`/api/neural-tts`').join(`\`${PUBLIC_ASSET_ORIGIN}/api/neural-tts\``);
 
 // Neutralize /sw.js registration on Blogger so it never creates a 404 or references local /sw.js
 jsContent = jsContent.replace(
@@ -172,8 +174,8 @@ jsContent = jsContent.replace(
   'Promise.resolve()'
 );
 
-// Verify no relative local asset or API paths remain in JS or CSS
-const leftoverPaths = jsContent.match(/["`'](\.?\/(?:assets\/|pwa-|src\/assets\/|api\/tts|sw\.js|manifest\.json|icon\.svg|apple-touch-icon)[^"`']*)["`']/g);
+// Verify no relative local asset paths remain in JS or CSS
+const leftoverPaths = jsContent.match(/["`'](\.?\/(?:assets\/|pwa-|src\/assets\/|sw\.js|manifest\.json|icon\.svg|apple-touch-icon)[^"`']*)["`']/g);
 if (leftoverPaths) {
   throw new Error(`Leftover local paths detected in JS bundle: ${leftoverPaths.join(', ')}`);
 }

@@ -13,7 +13,6 @@ import { MistakesNotebookView } from '@/src/components/MistakesNotebookView';
 import { OfflineIndicator } from '@/src/components/OfflineIndicator';
 import { RoadmapView } from '@/src/components/RoadmapView';
 import { Sidebar, type SidebarActiveSection } from '@/src/components/Sidebar';
-import { SpeechErrorBanner } from '@/src/components/SpeechErrorBanner';
 import { TeacherLoginModal } from '@/src/components/TeacherLoginModal';
 import { TopicAnalyticsView } from '@/src/components/TopicAnalyticsView';
 import { UnitTestView } from '@/src/components/UnitTestView';
@@ -975,7 +974,6 @@ export default function App() {
           onSuccess={handleTeacherLoginSuccess}
         />
         <OfflineIndicator />
-        <SpeechErrorBanner />
       </div>
     </TeacherProvider>
   );

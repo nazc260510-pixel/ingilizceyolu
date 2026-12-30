@@ -325,7 +325,7 @@ export function SentenceArchitectGame({
     return (
       <GameSummaryModal
         gameTitle="Sentence Architect · Cümle Mimarı"
-        subtitle={`${unit.grade}. Sınıf · Ünite ${unit.unitNumber}: ${unit.title}`}
+        subtitle={`${unit.grade}. Sınıf · Unit ${unit.unitNumber}: ${unit.title} / ${unit.titleTr}`}
         stars={stars}
         score={score}
         xpEarned={Math.max(20, Math.round(score / 10))}

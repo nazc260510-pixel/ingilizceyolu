@@ -38,7 +38,7 @@ export function HomeView({
   const modules: ModuleCardItem[] = [
     {
       id: 'vocabulary',
-      title: 'Üniteler & Kelimeler',
+      title: 'Üniteler & Kelimeler / Units & Vocabulary',
       description: 'Konu anlatımları ve sesli kelime pratikleri',
       actionLabel: 'Çalışmaya Geç',
       icon: BookOpen,
@@ -50,7 +50,7 @@ export function HomeView({
     },
     {
       id: 'analytics',
-      title: 'Ünite Testleri & Analiz',
+      title: 'Ünite Testleri & Analiz / Unit Tests & Analytics',
       description: 'Açıklamalı sorular ve konu başarı raporu',
       actionLabel: 'Raporu & Testleri Aç',
       icon: BarChart3,
@@ -62,7 +62,7 @@ export function HomeView({
     },
     {
       id: 'stories',
-      title: 'İngilizce Hikaye Kitapları',
+      title: 'İngilizce Hikaye Kitapları / Storybooks',
       description: 'Seviyeye uygun okuma kitapları ve sözlük',
       actionLabel: 'Kitaplığa Git',
       icon: BookText,
@@ -74,7 +74,7 @@ export function HomeView({
     },
     {
       id: 'contact',
-      title: 'Birebir Özel Ders & İletişim',
+      title: 'Birebir Özel Ders & İletişim / Tutoring & Contact',
       description: 'Birebir özel ders bilgi ve iletişim',
       actionLabel: 'İletişime Geç',
       icon: CalendarCheck,

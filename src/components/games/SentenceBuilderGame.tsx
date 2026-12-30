@@ -310,7 +310,7 @@ export function SentenceBuilderGame({
     return (
       <GameSummaryModal
         gameTitle="Kelime Treni / Cümle Kurma"
-        subtitle={`${unit.grade}. Sınıf · Ünite ${unit.unitNumber}: ${unit.title}`}
+        subtitle={`${unit.grade}. Sınıf · Unit ${unit.unitNumber}: ${unit.title} / ${unit.titleTr}`}
         stars={stars}
         score={score}
         xpEarned={earnedXp}

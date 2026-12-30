@@ -202,7 +202,7 @@ export function SpeedRushGame({
     return (
       <GameSummaryModal
         gameTitle="Speed Rush 60s · Zamana Karşı Kelime Yarışı"
-        subtitle={`${unit.grade}. Sınıf · Ünite ${unit.unitNumber}: ${unit.title}`}
+        subtitle={`${unit.grade}. Sınıf · Unit ${unit.unitNumber}: ${unit.title} / ${unit.titleTr}`}
         stars={stars}
         score={score}
         xpEarned={Math.max(15, Math.min(80, Math.round(score / 8)))}

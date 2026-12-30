@@ -35,6 +35,7 @@ import {
   type LgsExamResultRecord,
   type LgsMockExamDefinition,
 } from '@/src/data/lgsMockExamsData';
+import { getUnitMeta } from '@/src/data/curriculumData';
 import type { UnitQuizQuestion } from '@/src/data/unitQuizData';
 import { playTone } from '@/src/utils/soundFx';
 
@@ -439,7 +440,7 @@ export function LgsMockExamView({
               <span>Okul Derslerini Destekleyici Etkinlik ve Testler</span>
             </div>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              LGS Deneme Sınavları
+              LGS Deneme Sınavları <span className="text-base font-semibold text-slate-500 sm:text-lg">/ Practice Exams</span>
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
               8. sınıf LGS soru tarzını destekleyen grafik, tablo, mesajlaşma ekranı, diyalog, paragraf ve senaryo analizlerinden oluşan 10 soruluk özgün deneme sınavları.
@@ -695,7 +696,7 @@ export function LgsMockExamView({
             </div>
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900 sm:text-xl">
-                Ünite Bazlı Konu Analizi
+                Ünite Bazlı Konu Analizi <span className="text-sm font-semibold text-slate-500">/ Unit Analysis</span>
               </h2>
               <p className="text-xs text-slate-500">
                 {weakUnits.length === 0
@@ -721,7 +722,7 @@ export function LgsMockExamView({
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-900">
-                      Ünite {u.unitNumber} · {u.unitTitle}
+                      Unit {u.unitNumber}: {u.unitTitle}{getUnitMeta(`g8-u${u.unitNumber}`) ? ` / ${getUnitMeta(`g8-u${u.unitNumber}`)!.titleTr}` : ''}
                     </div>
                     <div className="mt-0.5 text-xs text-slate-600 tabular-nums">
                       {u.correct} Doğru · {u.wrong} Yanlış · {u.blank} Boş
@@ -770,7 +771,7 @@ export function LgsMockExamView({
                         Soru {idx + 1}
                       </span>
                       <span className="text-xs font-bold text-slate-700">
-                        Ünite {item.unitNumber} · {item.unitTitle}
+                        Unit {item.unitNumber}: {item.unitTitle}{getUnitMeta(`g8-u${item.unitNumber}`) ? ` / ${getUnitMeta(`g8-u${item.unitNumber}`)!.titleTr}` : ''}
                       </span>
                       <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
                         {item.questionTypeLabel}
@@ -1007,7 +1008,7 @@ export function LgsMockExamView({
               Soru {currentIndex + 1} / {totalCount}
             </span>
             <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-[#0F766E]">
-              Ünite {currentItem.unitNumber} · {currentItem.unitTitle}
+              Unit {currentItem.unitNumber}: {currentItem.unitTitle}{getUnitMeta(`g8-u${currentItem.unitNumber}`) ? ` / ${getUnitMeta(`g8-u${currentItem.unitNumber}`)!.titleTr}` : ''}
             </span>
           </div>
           <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">

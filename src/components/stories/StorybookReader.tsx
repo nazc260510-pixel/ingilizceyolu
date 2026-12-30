@@ -26,6 +26,8 @@ import {
   stopSpeaking,
 } from '@/src/utils/audio';
 import { playPageTurn, playTone, preloadPageFlipAudio } from '@/src/utils/soundFx';
+import { GlossaryDefinitionBox, InteractiveGlossaryText } from '@/src/components/InteractiveGlossaryText';
+import { buildStoryGlossary, type GlossaryEntry } from '@/src/utils/glossary';
 
 interface StorybookReaderProps {
   book: Storybook;
@@ -63,17 +65,20 @@ export function StorybookReader({
   const flipTimerRef = useRef<number | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  // Exact same Gemini TTS player state machine as 5. Dinleme (ListeningModule)
+  // Exact same shared TTS player state machine as 5. Dinleme (ListeningModule)
   const [playbackRate, setPlaybackRate] = useState<0.75 | 1.0>(LISTENING_NORMAL_RATE);
   const [activeSource, setActiveSource] = useState<'page' | 'sentence' | 'word' | null>(null);
   const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [activeSentenceIdx, setActiveSentenceIdx] = useState<number | null>(null);
   const [playingWordKey, setPlayingWordKey] = useState<string | null>(null);
+  const [activeGlossaryWord, setActiveGlossaryWord] = useState<GlossaryEntry | null>(null);
 
   // Comprehension quiz state
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const celebratedRef = useRef(false);
+
+  const storyGlossary = useMemo(() => buildStoryGlossary(book), [book]);
 
   const isStoryPage = spreadIndex < book.pages.length;
   const isDictionaryPage = spreadIndex === book.pages.length;
@@ -101,6 +106,10 @@ export function StorybookReader({
   }, []);
 
   useEffect(() => {
+    setActiveGlossaryWord(null);
+  }, [book.id]);
+
+  useEffect(() => {
     preloadPageFlipAudio();
     return () => {
       if (flipTimerRef.current !== null) {
@@ -116,6 +125,7 @@ export function StorybookReader({
       stopSpeaking();
       resetAudioUi();
       setShowTranslation(false);
+      setActiveGlossaryWord(null);
 
       const dir = targetIdx > spreadIndex ? 'next' : 'prev';
       setLastTurnDir(dir);
@@ -384,16 +394,17 @@ export function StorybookReader({
                   } book-spine-left relative flex flex-col justify-between border-b border-amber-900/10 bg-[#FCF8EE] p-4 sm:p-6 lg:min-h-[460px] lg:border-b-0`}
                 >
                   <div className="mb-3 flex items-center justify-between text-xs font-semibold text-amber-900/60">
-                    <span className="inline-flex items-center gap-1.5">
-                      <BookOpen className="h-3.5 w-3.5 text-emerald-700" />
-                      {book.title}
+                    <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+                      <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                      <span className="truncate">{book.title} ({book.titleTr})</span>
                     </span>
-                    <span className="tabular-nums">Hikaye {currentStoryPage.pageNumber} / {book.pages.length}</span>
+                    <span className="shrink-0 tabular-nums">Hikaye {currentStoryPage.pageNumber} / {book.pages.length}</span>
                   </div>
 
                   <div className="relative my-auto">
                     <StoryBookCover
                       bookTitle={book.title}
+                      bookTitleTr={book.titleTr}
                       unitThemeTr={book.unitThemeTr}
                       coverTone={book.coverTone}
                       pageNumber={currentStoryPage.pageNumber}
@@ -426,7 +437,7 @@ export function StorybookReader({
                   } book-spine-right relative flex flex-col justify-between bg-[#FFFDF7] p-4 sm:p-6 lg:min-h-[460px]`}
                 >
                   <div>
-                    {/* Shared Gemini TTS Player Controls */}
+                    {/* Shared TTS Player Controls */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 pb-3.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <button
@@ -495,15 +506,22 @@ export function StorybookReader({
                       </div>
                     </div>
 
-                    {/* Story Paragraphs with Smooth Active Sentence Highlight */}
+                    {/* Story Paragraphs with Smooth Active Sentence Highlight & Interactive Vocabulary */}
                     <div className="mt-5 space-y-3">
                       {currentStoryPage.sentences.map((sentence, idx) => {
                         const isActive = activeSentenceIdx === idx;
                         return (
-                          <button
+                          <div
                             key={`${currentStoryPage.pageNumber}-s-${idx}`}
-                            type="button"
+                            role="button"
+                            tabIndex={0}
                             onClick={() => handlePlaySingleSentence(sentence, idx)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                handlePlaySingleSentence(sentence, idx);
+                              }
+                            }}
                             className={`group flex w-full items-start gap-2.5 rounded-2xl px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer ${
                               isActive
                                 ? 'bg-emerald-100/90 text-slate-950 ring-1 ring-emerald-400/70 shadow-xs'
@@ -524,12 +542,29 @@ export function StorybookReader({
                                   : 'text-[15px] sm:text-[17px] font-medium'
                               }`}
                             >
-                              {sentence}
+                              <InteractiveGlossaryText
+                                text={sentence}
+                                entries={storyGlossary}
+                                activeWord={activeGlossaryWord}
+                                onSelectWord={(entry) =>
+                                  setActiveGlossaryWord((prev) =>
+                                    prev?.word.toLowerCase() === entry.word.toLowerCase() ? null : entry
+                                  )
+                                }
+                              />
                             </span>
-                          </button>
+                          </div>
                         );
                       })}
                     </div>
+
+                    <GlossaryDefinitionBox
+                      entry={activeGlossaryWord}
+                      grade={book.grade}
+                      onClear={() => setActiveGlossaryWord(null)}
+                      emptyText="Vurgulu kelimelere dokunarak Türkçe anlamını ve telaffuzunu gör."
+                      className="mt-4"
+                    />
 
                     {/* Turkish Translation Toggle & Smooth Drawer Box */}
                     {currentStoryPage.translationTr && (
@@ -611,7 +646,7 @@ export function StorybookReader({
                       Sondan Bir Önceki Sayfa · Kelime Hazinesi
                     </div>
                     <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
-                      Önemli Kelimeler (Mini Sözlük)
+                      Önemli Kelimeler <span className="text-base font-semibold text-slate-500">/ Mini Dictionary</span>
                     </h2>
                     <p className="mt-2 text-sm text-slate-600">
                       Hikayede geçen 6 anahtar kelimeyi sesli dinle, telaffuzlarını pekiştir ve ardından son sayfadaki soruları çöz.
@@ -731,7 +766,7 @@ export function StorybookReader({
                       Reading Comprehension · Bölüm Sonu
                     </div>
                     <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
-                      Hikaye Soruları
+                      Hikaye Soruları <span className="text-base font-semibold text-slate-500">/ Comprehension Quiz</span>
                     </h2>
                     <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                       Hikayeyi ne kadar iyi anladığını test et. Şıkka tıkladığında doğru/yanlış sonucu ve Türkçe açıklaması anında görünür.

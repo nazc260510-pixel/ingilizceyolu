@@ -58,7 +58,7 @@ export function BadgesModal({ isOpen, progress, onClose, onResetProgress }: Badg
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-          <h2 className="font-display text-xl font-bold text-slate-900">Başarılar ve Rozetler</h2>
+          <h2 className="font-display text-xl font-bold text-slate-900">Başarılar ve Rozetler <span className="text-sm font-semibold text-slate-500">/ Achievements &amp; Badges</span></h2>
           <button
             type="button"
             onClick={onClose}
@@ -107,7 +107,7 @@ export function BadgesModal({ isOpen, progress, onClose, onResetProgress }: Badg
           </div>
 
           <h3 className="mb-3 font-display text-base font-bold text-slate-900">
-            Rozet Koleksiyonu ({progress.unlockedBadges.length} / {BADGES.length})
+            Rozet Koleksiyonu / Badge Collection ({progress.unlockedBadges.length} / {BADGES.length})
           </h3>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

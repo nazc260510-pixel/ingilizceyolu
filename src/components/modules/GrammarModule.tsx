@@ -38,7 +38,7 @@ export function GrammarModule({ grade, content, completed, onComplete }: Grammar
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-        <h2 className="font-display text-xl font-bold text-slate-900">Konu Özeti</h2>
+        <h2 className="font-display text-xl font-bold text-slate-900">Konu Özeti <span className="text-sm font-semibold text-slate-500">/ Grammar Summary</span></h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
           {content.summary}
         </p>

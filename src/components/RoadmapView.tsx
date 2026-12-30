@@ -83,7 +83,7 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnit
               {gradeMeta.stage} · İngilizce Öğrenme Yolu
             </div>
             <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900">
-              {gradeMeta.title} Yol Haritası
+              {gradeMeta.title} Yol Haritası <span className="text-lg font-semibold text-slate-500 sm:text-xl">/ Grade {gradeMeta.grade} Roadmap</span>
             </h1>
             <p className="mt-1.5 max-w-xl text-sm text-slate-700">
               {gradeMeta.description}
@@ -178,14 +178,14 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnit
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-semibold text-slate-500 tabular-nums">
-                            Ünite {unit.unitNumber} · {ready ? `${completedCount}/${MODULES.length} modül` : 'Şablon hazır'}
+                            Unit {unit.unitNumber} / Ünite {unit.unitNumber} · {ready ? `${completedCount}/${MODULES.length} modül` : 'Şablon hazır'}
                           </span>
                           <span className="text-xs font-bold text-slate-800 tabular-nums">
                             {ready ? `%${pct}` : 'Yakında'}
                           </span>
                         </div>
                         <h3 className="mt-0.5 truncate font-display text-lg font-bold text-slate-900">
-                          {unit.title}
+                          Unit {unit.unitNumber}: {unit.title}
                         </h3>
                         <p className="truncate text-xs text-slate-600">{unit.titleTr} — {unit.topicFocus}</p>
 
@@ -271,10 +271,10 @@ export function RoadmapView({ grade, progress, onBack, onSelectUnit, onStartUnit
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500 tabular-nums">
-                        <span>Ünite {unit.unitNumber}</span>
+                        <span>Unit {unit.unitNumber} / Ünite {unit.unitNumber}</span>
                         <span>{ready ? `${completedCount}/${MODULES.length} modül · %${pct}` : 'Şablon hazır'}</span>
                       </div>
-                      <h3 className="mt-1 truncate font-display text-xl font-bold text-slate-900">{unit.title}</h3>
+                      <h3 className="mt-1 truncate font-display text-xl font-bold text-slate-900">Unit {unit.unitNumber}: {unit.title}</h3>
                       <div className="mt-0.5 truncate text-sm font-medium text-slate-600">{unit.titleTr}</div>
                     </div>
                   </div>

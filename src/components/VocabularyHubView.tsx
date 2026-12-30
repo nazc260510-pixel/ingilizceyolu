@@ -135,7 +135,7 @@ export function VocabularyHubView({
               const learnedCount = progress.units[u.id]?.learnedVocabIds?.length || 0;
               return (
                 <option key={u.id} value={u.id}>
-                  Ünite {u.unitNumber}: {u.title} ({learnedCount}/{vocabCount} Kelime)
+                  Unit {u.unitNumber}: {u.title} / {u.titleTr} ({learnedCount}/{vocabCount} Kelime)
                 </option>
               );
             })}
@@ -149,10 +149,10 @@ export function VocabularyHubView({
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
           <div className="mb-5 border-b border-slate-100 pb-4">
             <div className={`text-xs font-bold ${gradeMeta.accentText}`}>
-              {gradeMeta.title} · Ünite {activeUnit.unitNumber}
+              {gradeMeta.title} · Unit {activeUnit.unitNumber} / Ünite {activeUnit.unitNumber}
             </div>
             <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900">
-              {activeUnit.title} — {activeUnit.titleTr}
+              Unit {activeUnit.unitNumber}: {activeUnit.title} / {activeUnit.titleTr}
             </h2>
           </div>
 

@@ -3,6 +3,7 @@ import type { BookCoverTone } from '@/src/types/storybook';
 
 interface StoryBookCoverProps {
   bookTitle: string;
+  bookTitleTr?: string;
   unitThemeTr: string;
   coverTone?: BookCoverTone;
   isCover?: boolean;
@@ -90,6 +91,7 @@ const COVER_PALETTES: Record<
 
 export function StoryBookCover({
   bookTitle,
+  bookTitleTr,
   unitThemeTr,
   coverTone = 'emerald',
   isCover = false,
@@ -146,6 +148,15 @@ export function StoryBookCover({
         >
           {bookTitle}
         </div>
+        {bookTitleTr && (
+          <div
+            className={`mt-0.5 max-w-[92%] font-medium leading-snug [text-wrap:balance] ${palette.subtitle} ${
+              isCover ? 'text-[11px] sm:text-xs' : 'text-xs sm:text-sm'
+            }`}
+          >
+            ({bookTitleTr})
+          </div>
+        )}
 
         <div aria-hidden="true" className={`my-2 h-px w-10 rounded-full ${palette.divider}`} />
 

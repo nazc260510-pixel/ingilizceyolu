@@ -14,6 +14,7 @@ import {
 import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { GradeLevel, ListeningContent } from '@/src/types/curriculum';
 import { setActivePlaybackRate, speakEnglish, stopSpeaking } from '@/src/utils/audio';
+import { formatBilingualTitle } from '@/src/utils/bilingualTitles';
 import { playTone } from '@/src/utils/soundFx';
 
 interface ListeningModuleProps {
@@ -23,7 +24,12 @@ interface ListeningModuleProps {
   onComplete: () => void;
 }
 
-export function ListeningModule({ grade, content, completed, onComplete }: ListeningModuleProps) {
+export function ListeningModule({
+  grade,
+  content,
+  completed,
+  onComplete,
+}: ListeningModuleProps) {
   const { isTeacher } = useTeacherMode();
   const [showTeacherKey, setShowTeacherKey] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<0.75 | 1.0>(1.0);
@@ -117,7 +123,7 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-xs font-semibold text-sky-700">Dinleme Parçası</div>
-            <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900">{content.title}</h2>
+            <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900">{formatBilingualTitle(content.title)}</h2>
             <p className="mt-1 text-sm text-slate-600">{content.contextTr}</p>
           </div>
 
@@ -161,7 +167,9 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
               </>
             ) : (
               <>
-                <Volume2 className="h-4 w-4" />
+                <Volume2
+                  className={`h-4 w-4 ${isPlaying && activeSource === 'script' ? 'animate-pulse' : ''}`}
+                />
                 {isPlaying && activeSource === 'script' ? 'Tekrar Başlat' : 'Dinle'}
               </>
             )}
@@ -223,7 +231,7 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
 
       {/* Comprehension Questions */}
       <section className="space-y-4">
-        <h3 className="font-display text-lg font-bold text-slate-900">Dinlediğini Anlama Soruları</h3>
+        <h3 className="font-display text-lg font-bold text-slate-900">Dinlediğini Anlama Soruları <span className="text-sm font-semibold text-slate-500">/ Listening Comprehension</span></h3>
         {content.questions.map((q, qIdx) => {
           const picked = answers[q.id];
           const answered = picked !== undefined;
@@ -279,7 +287,7 @@ export function ListeningModule({ grade, content, completed, onComplete }: Liste
       <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-lg font-bold text-slate-900">Duyduğun Cümleyi Sırala</h3>
+            <h3 className="font-display text-lg font-bold text-slate-900">Duyduğun Cümleyi Sırala <span className="text-sm font-semibold text-slate-500">/ Order the Sentence</span></h3>
             <p className="mt-0.5 text-xs text-slate-600">
               İpucu: {content.orderTask.translationTr}
             </p>
