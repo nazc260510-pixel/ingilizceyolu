@@ -52,7 +52,7 @@ export function TopicAnalyticsView({
           <span>Performans ve Kazanım Özeti</span>
         </div>
         <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Konu Analiz Raporu <span className="text-base font-semibold text-slate-500 sm:text-lg">/ Topic Analytics</span>
+          Konu Analiz Raporu
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           Çözdüğün ünite testlerine göre güçlü olduğun kazanımları ve tekrar etmen gereken konuları tek bakışta gör.
@@ -113,7 +113,7 @@ export function TopicAnalyticsView({
           <section className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-xs">
             <div className="mb-4 flex items-center justify-between gap-2">
               <h2 className="font-display text-lg font-bold text-emerald-950">
-                🌟 Güçlü Olduğun Konular <span className="text-sm font-semibold text-emerald-800/75">/ Strong Topics</span>
+                🌟 Güçlü Olduğun Konular
               </h2>
               <span className="rounded-lg bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 tabular-nums">
                 {strongTopics.length}
@@ -159,7 +159,7 @@ export function TopicAnalyticsView({
           <section className="rounded-3xl border border-amber-200 bg-white p-6 shadow-xs">
             <div className="mb-4 flex items-center justify-between gap-2">
               <h2 className="font-display text-lg font-bold text-amber-950">
-                📚 Tekrar Etmen Gereken Konular <span className="text-sm font-semibold text-amber-900/75">/ Topics to Review</span>
+                📚 Tekrar Etmen Gereken Konular
               </h2>
               <span className="rounded-lg bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 tabular-nums">
                 {weakTopics.length}

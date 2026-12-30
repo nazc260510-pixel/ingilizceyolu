@@ -82,7 +82,7 @@ export function WritingModule({ content, completed, onComplete }: WritingModuleP
       <section className="rounded-3xl border border-slate-200 bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold text-slate-900">Karışık Kelimelerden Cümle Kur <span className="text-sm font-semibold text-slate-500">/ Unscramble Sentences</span></h2>
+            <h2 className="font-display text-xl font-bold text-slate-900">Karışık Kelimelerden Cümle Kur</h2>
             <p className="mt-1 text-sm text-slate-600">
               Türkçesi: <span className="font-semibold text-slate-900">{activeScramble.promptTr}</span>
             </p>
@@ -209,7 +209,7 @@ export function WritingModule({ content, completed, onComplete }: WritingModuleP
 
       {/* Part 2: Turkish to English Translation */}
       <section className="space-y-4">
-        <h2 className="font-display text-xl font-bold text-slate-900">Türkçeden İngilizceye Çevir <span className="text-sm font-semibold text-slate-500">/ Translate into English</span></h2>
+        <h2 className="font-display text-xl font-bold text-slate-900">Türkçeden İngilizceye Çevir</h2>
         {content.translate.map((item, idx) => {
           const res = translateResults[item.id];
           return (

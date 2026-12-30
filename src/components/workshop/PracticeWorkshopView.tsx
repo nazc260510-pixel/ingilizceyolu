@@ -30,7 +30,6 @@ import {
   stopSpeaking,
 } from '@/src/utils/audio';
 import { playTone } from '@/src/utils/soundFx';
-import { formatBilingualTitle } from '@/src/utils/bilingualTitles';
 import { GlossaryDefinitionBox, InteractiveGlossaryText } from '@/src/components/InteractiveGlossaryText';
 import { buildWorkshopGlossary, type GlossaryEntry } from '@/src/utils/glossary';
 
@@ -45,12 +44,12 @@ const WORKSHOP_TABS: {
   shortLabel: string;
   icon: typeof BookOpenCheck;
 }[] = [
-  { id: 'vocabulary', label: 'Vocabulary (Kelimeler)', shortLabel: 'Vocabulary', icon: BookOpenCheck },
-  { id: 'listening', label: 'Listening (Dinleme)', shortLabel: 'Listening', icon: Headphones },
-  { id: 'reading', label: 'Reading (Okuma)', shortLabel: 'Reading', icon: Eye },
-  { id: 'writing', label: 'Writing (Yazma)', shortLabel: 'Writing', icon: PenTool },
-  { id: 'grammar', label: 'Grammar (Dilbilgisi)', shortLabel: 'Grammar', icon: Wrench },
-  { id: 'speaking', label: 'Speaking (Konuşma)', shortLabel: 'Speaking', icon: MessageCircle },
+  { id: 'vocabulary', label: 'Kelimeler', shortLabel: 'Kelimeler', icon: BookOpenCheck },
+  { id: 'listening', label: 'Dinleme', shortLabel: 'Dinleme', icon: Headphones },
+  { id: 'reading', label: 'Okuma', shortLabel: 'Okuma', icon: Eye },
+  { id: 'writing', label: 'Yazma', shortLabel: 'Yazma', icon: PenTool },
+  { id: 'grammar', label: 'Dilbilgisi', shortLabel: 'Dilbilgisi', icon: Wrench },
+  { id: 'speaking', label: 'Konuşma', shortLabel: 'Konuşma', icon: MessageCircle },
 ];
 
 function normalizeSentence(value: string): string {
@@ -77,6 +76,7 @@ export function PracticeWorkshopView({
   // Per-tab interactive states (keyed by unitId + questionId)
   const [vocabFilter, setVocabFilter] = useState('');
   const [listeningAnswers, setListeningAnswers] = useState<Record<string, number>>({});
+  const [openListeningScripts, setOpenListeningScripts] = useState<Record<string, boolean>>({});
   const [readingAnswers, setReadingAnswers] = useState<Record<string, boolean>>({});
   const [showReadingTr, setShowReadingTr] = useState(false);
   const [writingSelectedIndices, setWritingSelectedIndices] = useState<Record<string, number[]>>({});
@@ -442,7 +442,7 @@ export function PracticeWorkshopView({
             <span>İngilizce Pratikleri</span>
           </div>
           <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Kazanım Etkinlikleri <span className="text-sm font-semibold text-slate-500 sm:text-base">/ Practice Workshop</span>
+            Kazanım Etkinlikleri
           </h1>
         </div>
         <div className="hidden shrink-0 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs font-bold text-emerald-800 sm:block">
@@ -502,7 +502,7 @@ export function PracticeWorkshopView({
                 >
                   {gradeUnits.map((unit) => (
                     <option key={unit.unitId} value={unit.unitNumber}>
-                      Unit {unit.unitNumber}: {unit.title} / {unit.titleTr} ({unit.vocabulary.length} Kelime)
+                      {unit.unitNumber}. Ünite: {unit.title} ({unit.vocabulary.length} Kelime)
                     </option>
                   ))}
                 </select>
@@ -521,8 +521,7 @@ export function PracticeWorkshopView({
             {/* 3. Active Unit Summary Line */}
             <div className="pt-0.5">
               <h2 className="font-display text-base font-bold leading-snug text-slate-900 sm:text-xl">
-                Unit {activeUnit.unitNumber}: {activeUnit.title}{' '}
-                <span className="font-semibold text-slate-500">/ {activeUnit.titleTr}</span>
+                {activeUnit.unitNumber}. Ünite: {activeUnit.title}
               </h2>
               <p className="mt-0.5 text-xs font-medium text-slate-600 line-clamp-2 sm:line-clamp-none">
                 <span className="font-bold text-slate-800">Kazanım Odağı:</span>{' '}
@@ -569,7 +568,7 @@ export function PracticeWorkshopView({
                   <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div>
                       <h3 className="font-display text-lg font-bold text-slate-900">
-                        Unit Vocabulary / Ünite Kelime &amp; Kalıp Listesi ({activeUnit.vocabulary.length} Öğe)
+                        Ünite Kelime &amp; Kalıp Listesi ({activeUnit.vocabulary.length} Öğe)
                       </h3>
                       <p className="text-xs text-slate-500">
                         Ünitede geçen tüm kelimeler, Türkçe anlamları, örnek cümleleri ve sesli telaffuzları.
@@ -667,7 +666,7 @@ export function PracticeWorkshopView({
                 <div className="space-y-5">
                   <div>
                     <h3 className="font-display text-lg font-bold text-slate-900">
-                      Listening Practice / Dinleme Pratiği (5 Soru)
+                      Dinleme Pratiği (5 Soru)
                     </h3>
                     <p className="text-xs text-slate-500">
                       Her sorudaki “Dinle” butonuna bas, duyduğun ifadeye göre doğru seçeneği işaretle.
@@ -681,6 +680,12 @@ export function PracticeWorkshopView({
                       const answered = picked !== undefined;
                       const isCorrect = picked === item.correctIndex;
                       const audioKey = `listen:${qKey}`;
+                      const scriptOpen = Boolean(openListeningScripts[qKey]);
+                      const toggleScript = () =>
+                        setOpenListeningScripts((prev) => ({
+                          ...prev,
+                          [qKey]: !prev[qKey],
+                        }));
 
                       return (
                         <div
@@ -688,7 +693,19 @@ export function PracticeWorkshopView({
                           className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div>
+                            <div
+                              role="button"
+                              tabIndex={0}
+                              aria-expanded={scriptOpen}
+                              onClick={toggleScript}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  toggleScript();
+                                }
+                              }}
+                              className="min-w-0 flex-1 cursor-pointer select-none rounded-xl p-1 -m-1 transition-colors hover:bg-slate-100/70"
+                            >
                               <span className="text-xs font-bold text-emerald-700">
                                 Soru {qIdx + 1} / {activeUnit.listening.length}
                               </span>
@@ -696,8 +713,27 @@ export function PracticeWorkshopView({
                                 {item.promptEn}
                               </p>
                             </div>
-                            {renderAudioControl(audioKey, item.audioText, 'Dinle')}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleScript();
+                                }}
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                              >
+                                {scriptOpen ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                                <span>{scriptOpen ? 'Metni Gizle' : 'Metni Göster'}</span>
+                              </button>
+                              {renderAudioControl(audioKey, item.audioText, 'Dinle')}
+                            </div>
                           </div>
+
+                          {scriptOpen && (
+                            <div className="animate-fade-up mt-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 sm:text-sm">
+                              {item.audioText}
+                            </div>
+                          )}
 
                           <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
                             {item.options.map((opt, optIdx) => {
@@ -774,7 +810,7 @@ export function PracticeWorkshopView({
                           Okuma Parçası
                         </div>
                         <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900 sm:text-xl">
-                          {formatBilingualTitle(activeUnit.reading.title)}
+                          {activeUnit.reading.title}
                         </h3>
                       </div>
 
@@ -915,7 +951,7 @@ export function PracticeWorkshopView({
                 <div className="space-y-5">
                   <div>
                     <h3 className="font-display text-lg font-bold text-slate-900">
-                      Writing Practice / Yazma Pratiği: Karışık Kelimelerden Cümle Kur (5 Etkinlik)
+                      Yazma Pratiği: Karışık Kelimelerden Cümle Kur (5 Etkinlik)
                     </h3>
                     <p className="text-xs text-slate-500">
                       Aşağıdaki kelime kutucuklarına sırayla dokunarak anlamlı İngilizce cümleyi oluştur ve kontrol et.
@@ -1061,7 +1097,7 @@ export function PracticeWorkshopView({
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                     <div>
                       <h3 className="font-display text-lg font-bold text-slate-900">
-                        Grammar Practice / Dilbilgisi Pratiği: Boşluk Doldurma (5 Soru)
+                        Dilbilgisi Pratiği: Boşluk Doldurma (5 Soru)
                       </h3>
                       <p className="text-xs text-slate-500">
                         Ünite kalıbı: <span className="font-semibold text-emerald-700">{activeUnit.grammarFocusTr}</span>
@@ -1177,7 +1213,7 @@ export function PracticeWorkshopView({
                 <div className="space-y-5">
                   <div>
                     <h3 className="font-display text-lg font-bold text-slate-900">
-                      Speaking Practice / Konuşma Pratiği: Soru &amp; Cevap Eşleştirme (4 Diyalog)
+                      Konuşma Pratiği: Soru &amp; Cevap Eşleştirme (4 Diyalog)
                     </h3>
                     <p className="text-xs text-slate-500">
                       Konuşmacının sorusunu dinle, diyaloğu tamamlayan en uygun cevabı seç.

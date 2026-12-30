@@ -11,7 +11,6 @@ import {
 import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { GradeLevel, GrammarDialogueLine } from '@/src/types/curriculum';
 import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
-import { formatBilingualTitle } from '@/src/utils/bilingualTitles';
 
 interface InteractiveDialogueCardProps {
   grade?: GradeLevel;
@@ -125,7 +124,7 @@ export function InteractiveDialogueCard({ grade, dialogue }: InteractiveDialogue
               </span>
             </div>
             <h3 className="mt-0.5 font-display text-xl font-bold tracking-tight text-slate-900">
-              {formatBilingualTitle(dialogue.title || 'Diyalog / Okuma')}
+              {dialogue.title || 'Diyalog / Okuma'}
             </h3>
           </div>
         </div>

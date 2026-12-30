@@ -307,8 +307,7 @@ export function StorybookReader({
               <span className="truncate text-slate-500">{book.unitThemeTr}</span>
             </div>
             <h1 className="truncate font-display text-lg font-bold text-slate-900 sm:text-xl">
-              {book.title}{' '}
-              <span className="text-sm font-medium text-slate-500">({book.titleTr})</span>
+              {book.title}
             </h1>
           </div>
         </div>
@@ -396,7 +395,7 @@ export function StorybookReader({
                   <div className="mb-3 flex items-center justify-between text-xs font-semibold text-amber-900/60">
                     <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
                       <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span className="truncate">{book.title} ({book.titleTr})</span>
+                      <span className="truncate">{book.title}</span>
                     </span>
                     <span className="shrink-0 tabular-nums">Hikaye {currentStoryPage.pageNumber} / {book.pages.length}</span>
                   </div>
@@ -404,7 +403,6 @@ export function StorybookReader({
                   <div className="relative my-auto">
                     <StoryBookCover
                       bookTitle={book.title}
-                      bookTitleTr={book.titleTr}
                       unitThemeTr={book.unitThemeTr}
                       coverTone={book.coverTone}
                       pageNumber={currentStoryPage.pageNumber}
@@ -766,7 +764,7 @@ export function StorybookReader({
                       Reading Comprehension · Bölüm Sonu
                     </div>
                     <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
-                      Hikaye Soruları <span className="text-base font-semibold text-slate-500">/ Comprehension Quiz</span>
+                      Hikaye Soruları
                     </h2>
                     <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                       Hikayeyi ne kadar iyi anladığını test et. Şıkka tıkladığında doğru/yanlış sonucu ve Türkçe açıklaması anında görünür.

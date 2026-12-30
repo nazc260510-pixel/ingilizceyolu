@@ -14,7 +14,6 @@ import {
 import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { GradeLevel, ListeningContent } from '@/src/types/curriculum';
 import { setActivePlaybackRate, speakEnglish, stopSpeaking } from '@/src/utils/audio';
-import { formatBilingualTitle } from '@/src/utils/bilingualTitles';
 import { playTone } from '@/src/utils/soundFx';
 
 interface ListeningModuleProps {
@@ -121,9 +120,21 @@ export function ListeningModule({
       {/* Audio Player Card */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+          <div
+            role="button"
+            tabIndex={0}
+            aria-expanded={showScript}
+            onClick={() => setShowScript((s) => !s)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setShowScript((s) => !s);
+              }
+            }}
+            className="min-w-0 flex-1 cursor-pointer select-none rounded-xl transition-colors hover:bg-slate-50/70 p-1 -m-1"
+          >
             <div className="text-xs font-semibold text-sky-700">Dinleme Parçası</div>
-            <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900">{formatBilingualTitle(content.title)}</h2>
+            <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900">{content.title}</h2>
             <p className="mt-1 text-sm text-slate-600">{content.contextTr}</p>
           </div>
 
@@ -131,7 +142,10 @@ export function ListeningModule({
             {isTeacher && (
               <button
                 type="button"
-                onClick={() => setShowTeacherKey((v) => !v)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowTeacherKey((v) => !v);
+                }}
                 className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
                   showTeacherKey
                     ? 'border-amber-300 bg-amber-100 text-amber-950'
@@ -144,7 +158,10 @@ export function ListeningModule({
             )}
             <button
               type="button"
-              onClick={() => setShowScript((s) => !s)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowScript((s) => !s);
+              }}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
             >
               {showScript ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -231,7 +248,7 @@ export function ListeningModule({
 
       {/* Comprehension Questions */}
       <section className="space-y-4">
-        <h3 className="font-display text-lg font-bold text-slate-900">Dinlediğini Anlama Soruları <span className="text-sm font-semibold text-slate-500">/ Listening Comprehension</span></h3>
+        <h3 className="font-display text-lg font-bold text-slate-900">Dinlediğini Anlama Soruları</h3>
         {content.questions.map((q, qIdx) => {
           const picked = answers[q.id];
           const answered = picked !== undefined;
@@ -247,7 +264,7 @@ export function ListeningModule({
                   const right = optIdx === q.correctIndex;
                   return (
                     <button
-                      key={opt}
+                      key={`${q.id}-opt-${optIdx}`}
                       type="button"
                       disabled={answered}
                       onClick={() => handlePickAnswer(q.id, optIdx, q.correctIndex)}
@@ -287,7 +304,7 @@ export function ListeningModule({
       <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-lg font-bold text-slate-900">Duyduğun Cümleyi Sırala <span className="text-sm font-semibold text-slate-500">/ Order the Sentence</span></h3>
+            <h3 className="font-display text-lg font-bold text-slate-900">Duyduğun Cümleyi Sırala</h3>
             <p className="mt-0.5 text-xs text-slate-600">
               İpucu: {content.orderTask.translationTr}
             </p>

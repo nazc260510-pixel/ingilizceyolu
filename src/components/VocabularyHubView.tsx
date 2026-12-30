@@ -66,7 +66,7 @@ export function VocabularyHubView({
             <span>İnteraktif Kelime Çalışması</span>
           </div>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Kelime Kartları (Vocabulary)
+            Kelime Kartları
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Sınıf ve ünite seçerek sesli 3D İngilizce–Türkçe kelime kartlarıyla çalış, öğrendiklerini işaretle.
@@ -135,7 +135,7 @@ export function VocabularyHubView({
               const learnedCount = progress.units[u.id]?.learnedVocabIds?.length || 0;
               return (
                 <option key={u.id} value={u.id}>
-                  Unit {u.unitNumber}: {u.title} / {u.titleTr} ({learnedCount}/{vocabCount} Kelime)
+                  {u.unitNumber}. Ünite: {u.title} ({learnedCount}/{vocabCount} Kelime)
                 </option>
               );
             })}
@@ -149,10 +149,10 @@ export function VocabularyHubView({
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
           <div className="mb-5 border-b border-slate-100 pb-4">
             <div className={`text-xs font-bold ${gradeMeta.accentText}`}>
-              {gradeMeta.title} · Unit {activeUnit.unitNumber} / Ünite {activeUnit.unitNumber}
+              {gradeMeta.title} · {activeUnit.unitNumber}. Ünite
             </div>
             <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900">
-              Unit {activeUnit.unitNumber}: {activeUnit.title} / {activeUnit.titleTr}
+              {activeUnit.unitNumber}. Ünite: {activeUnit.title}
             </h2>
           </div>
 

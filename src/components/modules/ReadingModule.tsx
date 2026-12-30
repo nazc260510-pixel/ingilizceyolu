@@ -3,7 +3,6 @@ import { BookOpen, CheckCircle2, KeyRound, Loader2, Volume2, XCircle } from 'luc
 import { useTeacherMode } from '@/src/context/TeacherContext';
 import type { GradeLevel, ReadingContent } from '@/src/types/curriculum';
 import { LISTENING_NORMAL_RATE, speakEnglish, stopSpeaking } from '@/src/utils/audio';
-import { formatBilingualTitle } from '@/src/utils/bilingualTitles';
 import { playTone } from '@/src/utils/soundFx';
 
 interface ReadingModuleProps {
@@ -76,7 +75,7 @@ export function ReadingModule({ grade, content, completed, onComplete }: Reading
                 Okuma Parçası · {content.levelLabel}
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900">
-                {formatBilingualTitle(content.title)}
+                {content.title}
               </h2>
             </div>
 
@@ -156,7 +155,7 @@ export function ReadingModule({ grade, content, completed, onComplete }: Reading
       {/* Questions Side */}
       <div className="space-y-4 lg:col-span-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-lg font-bold text-slate-900">Okuduğunu Anlama <span className="text-sm font-semibold text-slate-500">/ Reading Comprehension</span></h3>
+          <h3 className="font-display text-lg font-bold text-slate-900">Okuduğunu Anlama</h3>
           {isTeacher && (
             <button
               type="button"

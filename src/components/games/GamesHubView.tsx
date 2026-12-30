@@ -301,7 +301,7 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
             <span className="font-semibold text-slate-900">{activeMeta?.title}</span>
             <span aria-hidden="true"> · </span>
             <span>
-              {currentUnit.grade}. Sınıf · Unit {currentUnit.unitNumber}: {currentUnit.title} / {currentUnit.titleTr}
+              {currentUnit.grade}. Sınıf · {currentUnit.unitNumber}. Ünite: {currentUnit.title}
             </span>
           </div>
         </div>
@@ -444,7 +444,7 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
             </span>
             {currentUnit && (
               <span className="font-semibold text-emerald-700">
-                Seçili: Unit {currentUnit.unitNumber}: {currentUnit.title} / {currentUnit.titleTr}
+                Seçili: {currentUnit.unitNumber}. Ünite: {currentUnit.title}
               </span>
             )}
           </div>
@@ -467,13 +467,10 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
                   <UnitIllustration unitId={u.id} className="h-9 w-9 shrink-0" />
                   <div className="min-w-0">
                     <div className="text-[11px] font-semibold text-slate-500 tabular-nums">
-                      Unit {u.unitNumber}
+                      {u.unitNumber}. Ünite
                     </div>
                     <div className="truncate font-display text-xs font-bold text-slate-900 sm:text-sm">
                       {u.title}
-                    </div>
-                    <div className="truncate text-[10px] font-medium text-slate-500">
-                      {u.titleTr}
                     </div>
                   </div>
                 </button>
@@ -492,7 +489,7 @@ export function GamesHubView({ onBackHome, onCelebrate, onAwardXp }: GamesHubVie
           </span>
           {currentUnit && (
             <span className="font-semibold text-slate-600">
-              Tüm oyunlar: <strong className="text-emerald-700">{currentUnit.grade}. Sınıf · Unit {currentUnit.unitNumber}: {currentUnit.title} / {currentUnit.titleTr}</strong>
+              Tüm oyunlar: <strong className="text-emerald-700">{currentUnit.grade}. Sınıf · {currentUnit.unitNumber}. Ünite: {currentUnit.title}</strong>
             </span>
           )}
         </div>

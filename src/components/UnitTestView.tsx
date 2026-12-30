@@ -454,8 +454,8 @@ export function UnitTestView({
             <Sparkles className={`h-7 w-7 ${gradeMeta.accentText}`} />
           </div>
           <div className={`text-xs font-bold ${gradeMeta.accentText}`}>
-            {gradeMeta.title} · Unit {unitNumber} / Ünite {unitNumber}
-            {unitMeta ? ` · ${unitMeta.title} / ${unitMeta.titleTr}` : ''}
+            {gradeMeta.title} · {unitNumber}. Ünite
+            {unitMeta ? ` · ${unitMeta.title}` : ''}
           </div>
           <h1 className="mt-2 font-display text-2xl font-bold text-slate-900">
             Ünite Testi Hazırlanıyor
@@ -584,8 +584,8 @@ export function UnitTestView({
       <div className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
           <span>
-            {gradeMeta.title} · Unit {unitNumber} / Ünite {unitNumber}
-            {unitMeta ? ` (${unitMeta.title} / ${unitMeta.titleTr})` : ''}
+            {gradeMeta.title} · {unitNumber}. Ünite
+            {unitMeta ? ` (${unitMeta.title})` : ''}
           </span>
           <span className="tabular-nums">Sonuç Ekranı</span>
         </div>
@@ -603,7 +603,7 @@ export function UnitTestView({
             <Trophy className={`h-8 w-8 ${scorePercent >= 60 ? 'text-amber-500' : 'text-slate-500'}`} />
           </div>
           <div className={`text-xs font-bold uppercase tracking-wider ${gradeMeta.accentText}`}>
-            {gradeMeta.title} · Unit {unitNumber} / Ünite {unitNumber}{unitMeta ? ` · ${unitMeta.title} / ${unitMeta.titleTr}` : ''}
+            {gradeMeta.title} · {unitNumber}. Ünite{unitMeta ? ` · ${unitMeta.title}` : ''}
           </div>
           <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900">
             Başarı Karnesi
@@ -795,8 +795,8 @@ export function UnitTestView({
       {/* Top breadcrumb & badge */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold ${gradeMeta.accentSoft} ${gradeMeta.accentText} ${gradeMeta.accentBorder}`}>
-          <span>{gradeMeta.title} · Unit {unitNumber} / Ünite {unitNumber}</span>
-          {unitMeta && <span className="opacity-80">· {unitMeta.title} / {unitMeta.titleTr}</span>}
+          <span>{gradeMeta.title} · {unitNumber}. Ünite</span>
+          {unitMeta && <span className="opacity-80">· {unitMeta.title}</span>}
         </div>
         <div className="text-xs font-bold text-slate-700 tabular-nums">
           Soru {safeQNumber} / {totalQuestions}
