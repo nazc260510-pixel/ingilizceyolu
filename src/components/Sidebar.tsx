@@ -12,6 +12,7 @@ import {
   Mail,
   PanelLeftClose,
   PanelLeftOpen,
+  Sparkles,
   Timer,
   Wrench,
   X,
@@ -29,6 +30,7 @@ export type SidebarActiveSection =
   | 'stories'
   | 'mistakes'
   | 'analytics'
+  | 'askAi'
   | 'contact'
   | 'games';
 
@@ -52,6 +54,7 @@ interface SidebarProps {
   onOpenStories: () => void;
   onOpenMistakes: () => void;
   onOpenAnalytics: () => void;
+  onOpenAskAi: () => void;
   onOpenContact: () => void;
   onOpenGames: () => void;
 }
@@ -76,6 +79,7 @@ export function Sidebar({
   onOpenStories,
   onOpenMistakes,
   onOpenAnalytics,
+  onOpenAskAi,
   onOpenContact,
   onOpenGames,
 }: SidebarProps) {
@@ -347,7 +351,20 @@ export function Sidebar({
             {!isCollapsed && <span className="truncate">Konu Analiz Raporu</span>}
           </button>
 
-          {/* 6. İletişim & Özel Ders */}
+          {/* 6. Yapay Zekâya Soru Sor */}
+          <button
+            type="button"
+            onClick={() => handleNavClick(onOpenAskAi)}
+            title={isCollapsed ? 'Yapay Zekâya Soru Sor' : undefined}
+            className={`${navItemClass(activeSection === 'askAi')} ${
+              isCollapsed ? 'justify-center px-0' : ''
+            }`}
+          >
+            <Sparkles className="h-5 w-5 shrink-0" />
+            {!isCollapsed && <span className="truncate">Yapay Zekâya Soru Sor</span>}
+          </button>
+
+          {/* 7. İletişim & Özel Ders */}
           <button
             type="button"
             onClick={() => handleNavClick(onOpenContact)}

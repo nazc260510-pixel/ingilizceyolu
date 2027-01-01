@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Award, CheckCircle2, LogOut, ShieldCheck, Zap } from 'lucide-react';
+import { AskAiView } from '@/src/components/AskAiView';
 import { BadgesModal } from '@/src/components/BadgesModal';
 import { BrandLogo } from '@/src/components/BrandLogo';
 import { ConfettiCanvas } from '@/src/components/ConfettiCanvas';
@@ -12,6 +13,7 @@ import { LgsMockExamView, type LgsMockItem } from '@/src/components/LgsMockExamV
 import { MistakesNotebookView } from '@/src/components/MistakesNotebookView';
 import { OfflineIndicator } from '@/src/components/OfflineIndicator';
 import { RoadmapView } from '@/src/components/RoadmapView';
+import { ScrollToTopButton } from '@/src/components/ScrollToTopButton';
 import { Sidebar, type SidebarActiveSection } from '@/src/components/Sidebar';
 import { TeacherLoginModal } from '@/src/components/TeacherLoginModal';
 import { TopicAnalyticsView } from '@/src/components/TopicAnalyticsView';
@@ -64,6 +66,7 @@ type ViewState =
   | { kind: 'stories' }
   | { kind: 'mistakes' }
   | { kind: 'analytics' }
+  | { kind: 'askAi' }
   | { kind: 'contact' }
   | { kind: 'games' }
   | { kind: 'roadmap'; grade: GradeLevel }
@@ -235,6 +238,14 @@ export default function App() {
     clearTestQueryParams();
     setTeacherMode(false);
     setView({ kind: 'analytics' });
+    scrollTop();
+  }, []);
+
+  const handleOpenAskAi = useCallback(() => {
+    stopSpeaking();
+    clearTestQueryParams();
+    setTeacherMode(false);
+    setView({ kind: 'askAi' });
     scrollTop();
   }, []);
 
@@ -568,6 +579,7 @@ export default function App() {
       case 'stories': return 'stories';
       case 'mistakes': return 'mistakes';
       case 'analytics': return 'analytics';
+      case 'askAi': return 'askAi';
       case 'contact': return 'contact';
       case 'games': return 'games';
       case 'roadmap':
@@ -648,6 +660,7 @@ export default function App() {
               onOpenStories={handleOpenStories}
               onOpenMistakes={handleOpenMistakes}
               onOpenAnalytics={handleOpenAnalytics}
+              onOpenAskAi={handleOpenAskAi}
               onOpenContact={handleOpenContact}
               onOpenGames={handleOpenGames}
             />
@@ -677,6 +690,7 @@ export default function App() {
               onOpenAnalytics={handleOpenAnalytics}
               onOpenStories={handleOpenStories}
               onOpenContact={handleOpenContact}
+              onOpenAskAi={handleOpenAskAi}
             />
           )}
 
@@ -732,6 +746,8 @@ export default function App() {
               onOpenContact={handleOpenContact}
             />
           )}
+
+          {view.kind === 'askAi' && <AskAiView />}
 
           {view.kind === 'contact' && <ContactView />}
 
@@ -973,6 +989,7 @@ export default function App() {
           onClose={() => setTeacherLoginOpen(false)}
           onSuccess={handleTeacherLoginSuccess}
         />
+        <ScrollToTopButton liftForToast={Boolean(toast)} />
         <OfflineIndicator />
       </div>
     </TeacherProvider>

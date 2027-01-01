@@ -162,6 +162,12 @@ jsContent = jsContent.replace(
   (match) => `${PUBLIC_ASSET_ORIGIN}${match}`
 );
 
+// Point /api/ask-ai calls in the standalone Blogger bundle to the public backend endpoint
+jsContent = jsContent
+  .split('"/api/ask-ai"').join(`"${PUBLIC_ASSET_ORIGIN}/api/ask-ai"`)
+  .split("'/api/ask-ai'").join(`'${PUBLIC_ASSET_ORIGIN}/api/ask-ai'`)
+  .split('`/api/ask-ai`').join(`\`${PUBLIC_ASSET_ORIGIN}/api/ask-ai\``);
+
 // Neutralize /sw.js registration on Blogger so it never creates a 404 or references local /sw.js
 jsContent = jsContent.replace(
   /navigator\.serviceWorker\.register\([`'"][^`'"]*sw\.js[`'"][^)]*\)\.catch\(\(\)=>\{\}\)/g,
