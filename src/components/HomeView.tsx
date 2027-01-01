@@ -4,7 +4,6 @@ import {
   BookOpen,
   BookText,
   CalendarCheck,
-  Sparkles,
 } from 'lucide-react';
 import type { GradeLevel } from '@/src/types/curriculum';
 
@@ -14,7 +13,6 @@ interface HomeViewProps {
   onOpenAnalytics: () => void;
   onOpenStories: () => void;
   onOpenContact: () => void;
-  onOpenAskAi: () => void;
 }
 
 interface ModuleCardItem {
@@ -36,7 +34,6 @@ export function HomeView({
   onOpenAnalytics,
   onOpenStories,
   onOpenContact,
-  onOpenAskAi,
 }: HomeViewProps) {
   const modules: ModuleCardItem[] = [
     {
@@ -176,34 +173,6 @@ export function HomeView({
             );
           })}
         </div>
-      </section>
-
-      {/* Compact Ask AI Assistant Entry Card */}
-      <section aria-label="Yapay zekâ asistanı" className="mt-6">
-        <button
-          type="button"
-          onClick={onOpenAskAi}
-          className="group flex w-full flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200/85 bg-white p-6 text-left shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:p-7"
-        >
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0F766E]">
-              <Sparkles className="h-6 w-6" strokeWidth={2} />
-            </div>
-            <div>
-              <h2 className="font-display text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-[#0F766E] sm:text-xl">
-                Yapay Zekâya Soru Sor
-              </h2>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                İngilizce kelime, cümle veya gramer sorunu yaz; sınıf seviyene uygun, Türkçe ve örnekli anında yanıt al.
-              </p>
-            </div>
-          </div>
-
-          <div className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F766E] transition-colors group-hover:text-[#115E59]">
-            <span>Soru Sor</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-          </div>
-        </button>
       </section>
     </div>
   );

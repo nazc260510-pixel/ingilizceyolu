@@ -199,7 +199,7 @@ export function AskAiView() {
     selectedGrade <= 4 ? QUICK_PROMPTS_BY_LEVEL.elem : QUICK_PROMPTS_BY_LEVEL.mid;
 
   return (
-    <div className="animate-fade-up mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
+    <div id="ask-ai-section" className="animate-fade-up mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
       {/* Header */}
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>

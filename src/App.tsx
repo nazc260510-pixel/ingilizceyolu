@@ -673,11 +673,13 @@ export default function App() {
                 hasTopBanner={showTeacherTopBar}
                 isStoriesActive={view.kind === 'stories'}
                 isWorkshopActive={view.kind === 'workshop'}
+                isAskAiActive={view.kind === 'askAi'}
                 onGoHome={handleGoHome}
                 onOpenMobileMenu={() => setMobileMenuOpen(true)}
                 onSelectUnit={handleSelectUnit}
                 onOpenStories={handleOpenStories}
                 onOpenWorkshop={handleOpenWorkshop}
+                onOpenAskAi={handleOpenAskAi}
                 onOpenBadges={() => setBadgesOpen(true)}
               />
             )}
@@ -690,7 +692,6 @@ export default function App() {
               onOpenAnalytics={handleOpenAnalytics}
               onOpenStories={handleOpenStories}
               onOpenContact={handleOpenContact}
-              onOpenAskAi={handleOpenAskAi}
             />
           )}
 

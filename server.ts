@@ -210,6 +210,13 @@ app.post('/api/ask-ai', async (req: Request, res: Response) => {
   }
 });
 
+app.get('/blogger-tam-ekran-tema.xml', (_req: Request, res: Response) => {
+  const filePath = path.resolve(import.meta.dirname, 'public', 'blogger-tam-ekran-tema.xml');
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="blogger-tam-ekran-tema.xml"');
+  res.sendFile(filePath);
+});
+
 app.use(express.static(path.resolve(import.meta.dirname, 'public')));
 
 async function startServer(): Promise<void> {

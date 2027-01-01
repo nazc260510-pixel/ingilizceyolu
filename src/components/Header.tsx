@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, Flame, Menu, Search, Volume2, VolumeX, X, Zap } from 'lucide-react';
+import { Award, Flame, Menu, Search, Sparkles, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import { searchCurriculum, type SearchResultItem } from '@/src/data/curriculumData';
 import type { ModuleId, UserProgress } from '@/src/types/curriculum';
 import { LISTENING_NORMAL_RATE, speakEnglish } from '@/src/utils/audio';
@@ -16,11 +16,13 @@ interface HeaderProps {
   hasTopBanner?: boolean;
   isStoriesActive?: boolean;
   isWorkshopActive?: boolean;
+  isAskAiActive?: boolean;
   onGoHome: () => void;
   onOpenMobileMenu: () => void;
   onSelectUnit: (unitId: string, initialModule?: ModuleId) => void;
   onOpenStories: () => void;
   onOpenWorkshop: () => void;
+  onOpenAskAi: () => void;
   onOpenBadges: () => void;
 }
 
@@ -29,11 +31,13 @@ export function Header({
   hasTopBanner = false,
   isStoriesActive = false,
   isWorkshopActive = false,
+  isAskAiActive = false,
   onGoHome,
   onOpenMobileMenu,
   onSelectUnit,
   onOpenStories,
   onOpenWorkshop,
+  onOpenAskAi,
   onOpenBadges,
 }: HeaderProps) {
   const [query, setQuery] = useState('');
@@ -172,8 +176,24 @@ export function Header({
           )}
         </div>
 
-        {/* Zone 3: Gamification & Badges */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Zone 3: Ask AI, Gamification & Badges */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenAskAi}
+            aria-label="Yapay Zekâya Soru Sor"
+            aria-current={isAskAiActive ? 'page' : undefined}
+            title="Yapay Zekâya Soru Sor"
+            className={`btn-tactile inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer md:px-3 ${
+              isAskAiActive
+                ? 'border-[#0F766E] bg-[#0F766E] text-white shadow-xs'
+                : 'border-teal-200 bg-teal-50 text-[#0F766E] hover:bg-teal-100'
+            }`}
+          >
+            <Sparkles className="h-4 w-4 shrink-0" />
+            <span className="hidden md:inline">Yapay Zekâya Soru Sor</span>
+          </button>
+
           <div
             title="Toplam Puan (XP)"
             className="hidden xl:flex items-center gap-1 text-sm font-semibold text-slate-800 tabular-nums whitespace-nowrap shrink-0"
